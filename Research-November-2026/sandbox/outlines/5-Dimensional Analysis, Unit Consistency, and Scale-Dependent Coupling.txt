@@ -1,0 +1,17 @@
+# 5-Dimensional Analysis, Unit Consistency, and Scale-Dependent Coupling.nb  (13 cells)
+   1 [Title] OPF Prediction Test 5A  --  Nonlinear Soliton Audit
+   2 [Text] This notebook is a careful, fully structured next-step notebook following Notebooks 3 and 4. It is designed to test the first real 
+nonlinear falsifiability checkpoint:
+   3 [Text] Does the stabilized OPF theory admit finite-energy static localized solutions?08a821be-b21b-cd42-888e-29ab16e24992TextColumnsColumnsIndexedRowsColumnsRows
+   4 [unknown] Does the stabilized OPF theory admit finite-energy static localized solutions?
+   5 [Text] This notebook is intentionally conservative. It does not claim solitons in advance. It derives the static field equations, the 
+energy functional, vacuum conditions, local masses, asymptotic decay 
+co ...
+   6 [Text] It separates clearly between:
+   7 [Item] Computed: directly derived from the action or solved numerically,
+   8 [Item] Conditional: dependent on parameter choices,
+   9 [Item] Exploratory: numerical searches for candidate solutions.
+  10 [Text] Spacer1Spacer1ColumnsRowsColumnsRowsGrid
+  11 [Section] Theory used
+  12 [unknown] We adopt the stabilized potential from Notebook 4:
+  13 [unknown] 

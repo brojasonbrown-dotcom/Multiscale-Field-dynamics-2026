@@ -1,0 +1,3225 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[    121652,       3215]
+NotebookOptionsPosition[    114768,       3100]
+NotebookOutlinePosition[    115178,       3116]
+CellTagsIndexPosition[    115135,       3113]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["OPF Prediction Test 3 \[LongDash] Official Refined Structural Audit", \
+"Title",ExpressionUUID->"d80683e6-180a-4c40-89bb-32853ddc6a43"],
+
+Cell[CellGroupData[{
+
+Cell["Purpose", "Section",ExpressionUUID->"ca1bb029-716d-0845-b058-adbe4429045b"],
+
+Cell[TextData[{
+ "This notebook is a ",
+ StyleBox["fully runnable, symbolic-first, audit-grade refinement",
+  FontWeight->Bold],
+ " of Prediction Test 3. It preserves the verified OPF structure, removes \
+unsupported claims, and extends the analysis to a ",
+ StyleBox["modified stabilized OPF potential",
+  FontWeight->Bold],
+ " that admits a vacuum whose Hessian is either:"
+}], "Text",ExpressionUUID->"d4fd94b6-4e8c-544e-b565-b5e992849eef"],
+
+Cell[TextData[{
+ "1. ",
+ StyleBox["positive semidefinite with only symmetry-protected zero modes",
+  FontWeight->Bold],
+ ", or"
+}], "Text",ExpressionUUID->"d24f02ad-d041-bd46-a41a-84c5a1582ee0"],
+
+Cell[TextData[{
+ "2. ",
+ StyleBox["strictly positive definite",
+  FontWeight->Bold],
+ " when the symmetry is lifted."
+}], "Text",ExpressionUUID->"09fb152e-9102-9849-af5e-62a91eb95364"],
+
+Cell[TextData[{
+ "All outputs are computed from executable Wolfram Language code. There are ",
+ StyleBox["no mock print statements",
+  FontWeight->Bold],
+ " and no placeholder claims. "
+}], "Text",ExpressionUUID->"5996fc9d-a001-7147-81e5-c97bfcde3491"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"0d987f03-d897-9641-9b5d-b61a1973a86d"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Executive summary of what this notebook proves", "Section",ExpressionUUID->"c18853e0-558c-b64f-8dea-d0ca0fbf1bc6"],
+
+Cell[CellGroupData[{
+
+Cell["Original OPF potential", "Subsection",ExpressionUUID->"2b0e048a-c9a8-864c-9ca5-f354eafeb013"],
+
+Cell[TextData[{
+ "For ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox[
+          StyleBox["L", "TI"], "orig"], "\[LongEqual]", 
+         FractionBox["\[Alpha]", "2"], 
+         SuperscriptBox[
+          RowBox[{"(", 
+            RowBox[{"\[PartialD]", "\[Rho]"}], ")"}], "2"], "+", 
+         FractionBox["\[Beta]", "2"], 
+         SuperscriptBox[
+          RowBox[{"(", 
+            RowBox[{"\[PartialD]", "\[Chi]"}], ")"}], "2"], "+", 
+         FractionBox["\[Mu]", "2"], 
+         SuperscriptBox[
+          RowBox[{"(", 
+            RowBox[{"\[PartialD]", 
+              StyleBox["r", "TI"]}], ")"}], "2"], "-", 
+         RowBox[{"(", 
+           RowBox[{"\[Rho]", "log", "\[Chi]", "+", "\[Chi]", 
+             SuperscriptBox[
+              StyleBox["r", "TI"], "2"]}], ")"}], ","}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "\\mathcal{L}_{\\text{orig}} = \\frac{\\alpha}{2}(\\partial \\rho)^2 + \
+\\frac{\\beta}{2}(\\partial \\chi)^2 + \\frac{\\mu}{2}(\\partial r)^2 - \
+\\bigl(\\rho \\log \\chi + \\chi r^2\\bigr),", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "7b6052d3-9104-9447-a37e-16147243f4ae"],
+ "the vacuum at ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         RowBox[{"{", 
+           RowBox[{"\[Rho]", ",", "\[Chi]", ",", 
+             StyleBox["r", "TI"]}], "}"}], "\[LongEqual]", 
+         RowBox[{"{", 
+           RowBox[{"0", ",", "1", ",", "0"}], "}"}]}], TraditionalForm], 
+     "errors" -> {}, "input" -> "\\{\\rho,\\chi,r\\}=\\{0,1,0\\}", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "017a950d-10b1-f34f-bcf4-12f29b3608df"],
+ " has Hessian eigenvalues ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         RowBox[{"{", 
+           RowBox[{"2", ",", "-1", ",", "1"}], "}"}], ","}], TraditionalForm],
+      "errors" -> {}, "input" -> "\\{2,-1,1\\},", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "88a7ed82-2de1-e848-8fe0-5af9b1e9eaad"],
+ "so the trivial vacuum is a ",
+ StyleBox["saddle",
+  FontWeight->Bold],
+ ". "
+}], "Text",ExpressionUUID->"ef5fdd82-cbbf-8b46-aa11-c8188267ac55"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Stabilized OPF potential", "Subsection",ExpressionUUID->"c607c55f-27f5-514f-9196-6b4992d6ab32"],
+
+Cell[TextData[{
+ "Using the positivity-preserving reparameterization ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"\[Chi]", "\[LongEqual]", 
+         SuperscriptBox[
+          StyleBox["e", "TI"], "\[Sigma]"], ","}], TraditionalForm], 
+     "errors" -> {}, "input" -> "\\chi = e^{\\sigma},", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "ffd0f003-182c-bf4e-b848-b46a10aa4a28"],
+ "and the modified local potential ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox[
+          StyleBox["V", "TI"], "stab"], 
+         RowBox[{"(", 
+           RowBox[{"\[Rho]", ",", "\[Sigma]", ",", 
+             StyleBox["r", "TI"]}], ")"}], "\[LongEqual]", 
+         SubscriptBox["\[Lambda]", "\[Rho]"], 
+         SuperscriptBox[
+          RowBox[{"(", 
+            RowBox[{
+              SuperscriptBox["\[Rho]", "2"], "-", 
+              SubsuperscriptBox[
+               StyleBox["v", "TI"], "\[Rho]", "2"]}], ")"}], "2"], "+", 
+         SubscriptBox["\[Lambda]", 
+          StyleBox["r", "TI"]], 
+         SuperscriptBox[
+          RowBox[{"(", 
+            RowBox[{
+              SuperscriptBox[
+               StyleBox["r", "TI"], "2"], "-", 
+              SubsuperscriptBox[
+               StyleBox["v", "TI"], 
+               StyleBox["r", "TI"], "2"]}], ")"}], "2"], "+", 
+         SubscriptBox["\[Lambda]", "\[Sigma]"], 
+         SuperscriptBox["\[Sigma]", "2"], "+", 
+         SubscriptBox["\[Lambda]", 
+          StyleBox["c", "TI"]], 
+         SuperscriptBox["\[Rho]", "2"], 
+         SuperscriptBox["\[Sigma]", "2"], "+", "\[Rho]\[Sigma]", "+", 
+         SuperscriptBox[
+          StyleBox["e", "TI"], "\[Sigma]"], 
+         SuperscriptBox[
+          StyleBox["r", "TI"], "2"], ","}], TraditionalForm], "errors" -> {}, 
+     "input" -> 
+     "V_{\\text{stab}}(\\rho,\\sigma,r)=\\lambda_\\rho(\\rho^2-v_\\rho^2)^2+\\\
+lambda_r(r^2-v_r^2)^2+\\lambda_\\sigma \\sigma^2+\\lambda_c \\rho^2\\sigma^2+\
+\\rho\\sigma+e^{\\sigma}r^2,", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "7927957b-74b5-cb4a-9572-aaf644c1d6af"],
+ "the point ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         RowBox[{"{", 
+           RowBox[{"\[Rho]", ",", "\[Sigma]", ",", 
+             StyleBox["r", "TI"]}], "}"}], "\[LongEqual]", 
+         RowBox[{"{", 
+           RowBox[{
+             SubscriptBox[
+              StyleBox["v", "TI"], "\[Rho]"], ",", "0", ",", "0"}], "}"}]}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "\\{\\rho,\\sigma,r\\}=\\{v_\\rho,0,0\\}", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "5431bda5-f727-0c43-9a92-1dd74d959740"],
+ " is stationary ",
+ StyleBox["if and only if",
+  FontWeight->Bold],
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         RowBox[{
+           SubscriptBox["\[Lambda]", "\[Sigma]"], "\[LongEqual]", "-", 
+           FractionBox[
+            SubscriptBox[
+             StyleBox["v", "TI"], "\[Rho]"], "2"]}], "."}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "\\boxed{\\lambda_\\sigma=-\\frac{v_\\rho}{2}}.", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "20bfa6db-a7b1-814f-a22b-bba1354269a1"],
+ "At that stationary vacuum, the Hessian is computed exactly as ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox[
+          StyleBox["H", "TI"], "vac"], "\[LongEqual]", 
+         RowBox[{"(", 
+           Cell[
+            BoxData[
+             FormBox[
+              GridBox[{{
+                 Cell[
+                  TextData[{" ", 
+                    Cell[
+                    BoxData[
+                    RowBox[{"8", 
+                    SubscriptBox["\[Lambda]", "\[Rho]"], 
+                    SubsuperscriptBox[
+                    StyleBox["v", "TI"], "\[Rho]", "2"]}]], "InlineFormula"], 
+                    " "}]], 
+                 Cell[
+                  TextData[{" ", 
+                    Cell["1", "InlineFormula"], " "}]], 
+                 Cell[
+                  TextData[{" ", 
+                    Cell["0", "InlineFormula"], " "}]]}, {
+                 Cell[
+                  TextData[{" ", 
+                    Cell["1", "InlineFormula"], " "}]], 
+                 Cell[
+                  TextData[{" ", 
+                    Cell[
+                    BoxData[
+                    RowBox[{"2", 
+                    SubscriptBox["\[Lambda]", 
+                    StyleBox["c", "TI"]], 
+                    SubsuperscriptBox[
+                    StyleBox["v", "TI"], "\[Rho]", "2"], "+", "1", "-", 
+                    SubscriptBox[
+                    StyleBox["v", "TI"], "\[Rho]"]}]], "InlineFormula"], 
+                    " "}]], 
+                 Cell[
+                  TextData[{" ", 
+                    Cell["0", "InlineFormula"], " "}]]}, {
+                 Cell[
+                  TextData[{" ", 
+                    Cell["0", "InlineFormula"], " "}]], 
+                 Cell[
+                  TextData[{" ", 
+                    Cell["0", "InlineFormula"], " "}]], 
+                 Cell[
+                  TextData[{" ", 
+                    Cell[
+                    BoxData[
+                    RowBox[{"2", "-", "4", 
+                    SubscriptBox["\[Lambda]", 
+                    StyleBox["r", "TI"]], 
+                    SubsuperscriptBox[
+                    StyleBox["v", "TI"], 
+                    StyleBox["r", "TI"], "2"]}]], "InlineFormula"], " "}]]}}],
+               TraditionalForm]]], ")"}], "."}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "H_{\\text{vac}}=\n\\begin{pmatrix}\n8\\lambda_\\rho v_\\rho^2 & 1 & 0 \
+\\\\\n1 & 2\\lambda_c v_\\rho^2+1-v_\\rho & 0 \\\\\n0 & 0 & 2-4\\lambda_r \
+v_r^2\n\\end{pmatrix}.", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "58872bdb-385e-5341-a4c6-91c2ab12226a"],
+ "This gives two clean regimes: "
+}], "Text",ExpressionUUID->"9de2e7a7-2f8c-9b4b-a8d4-e6af9d9f3a44"],
+
+Cell[TextData[{
+ StyleBox["symmetry-zero-mode regime",
+  FontWeight->Bold],
+ ": choosing ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox[
+          StyleBox["v", "TI"], 
+          StyleBox["r", "TI"]], "\[LongEqual]", "1", "/", 
+         SqrtBox[
+          RowBox[{"2", 
+            SubscriptBox["\[Lambda]", 
+             StyleBox["r", "TI"]]}]]}], TraditionalForm], "errors" -> {}, 
+     "input" -> "v_r=1/\\sqrt{2\\lambda_r}", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "17a9a8f3-a66f-a447-bac5-61ff31b6c48a"],
+ " forces the ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       StyleBox["r", "TI"], TraditionalForm], "errors" -> {}, "input" -> "r", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "e9e57275-7211-9e41-bcc4-ecce7154f59c"],
+ "-sector eigenvalue to vanish exactly,"
+}], "Item",ExpressionUUID->"100c2ca4-c501-d747-8719-ba4141cf9757"],
+
+Cell[TextData[{
+ "  ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubsuperscriptBox["\[Lambda]", 
+          StyleBox["r", "TI"], 
+          RowBox[{"(", 
+            RowBox[{
+              StyleBox["r", "TI"], "-sector"}], ")"}]], "\[LongEqual]", "2", 
+         "-", "4", 
+         SubscriptBox["\[Lambda]", 
+          StyleBox["r", "TI"]], 
+         SubsuperscriptBox[
+          StyleBox["v", "TI"], 
+          StyleBox["r", "TI"], "2"], "\[LongEqual]", "0", ","}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "\\lambda_r^{(r\\text{-sector})}=2-4\\lambda_r v_r^2=0,", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "fed2b02f-c09c-0448-8e08-521d1f23ab65"],
+ "  so the Hessian is ",
+ StyleBox["positive semidefinite",
+  FontWeight->Bold],
+ " provided the ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"\[Rho]", "-", "\[Sigma]"}], TraditionalForm], "errors" -> {}, 
+     "input" -> "\\rho\\text{-}\\sigma", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "d1382a6f-3024-5147-bd63-874c52fb244a"],
+ " block is positive definite; "
+}], "Text",ExpressionUUID->"393f6abc-350f-8a4a-858a-f31e5a5256c2"],
+
+Cell[TextData[{
+ StyleBox["fully massive regime",
+  FontWeight->Bold],
+ ": choosing ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"2", "-", "4", 
+         SubscriptBox["\[Lambda]", 
+          StyleBox["r", "TI"]], 
+         SubsuperscriptBox[
+          StyleBox["v", "TI"], 
+          StyleBox["r", "TI"], "2"], ">", "0"}], TraditionalForm], 
+     "errors" -> {}, "input" -> "2-4\\lambda_r v_r^2>0", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "c42326c9-80b7-5d44-b86b-4dd4cd6e2bf4"],
+ " gives a ",
+ StyleBox["strictly positive",
+  FontWeight->Bold],
+ " ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       StyleBox["r", "TI"], TraditionalForm], "errors" -> {}, "input" -> "r", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "bb50d2ee-54d2-7841-b35a-44b100ad13f9"],
+ "-sector contribution, and the full Hessian becomes ",
+ StyleBox["positive definite",
+  FontWeight->Bold],
+ " whenever the ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"\[Rho]", "-", "\[Sigma]"}], TraditionalForm], "errors" -> {}, 
+     "input" -> "\\rho\\text{-}\\sigma", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "9f4a0fcb-3010-794e-9c71-54353ec605b4"],
+ " principal minors are positive."
+}], "Item",ExpressionUUID->"acd8cebc-7185-1e42-af6b-471c1a1dc003"],
+
+Cell[TextData[{
+ "The exact algebraic positivity conditions are: ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"8", 
+         SubscriptBox["\[Lambda]", "\[Rho]"], 
+         SubsuperscriptBox[
+          StyleBox["v", "TI"], "\[Rho]", "2"], ">", "0", ","}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "8\\lambda_\\rho v_\\rho^2>0,", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "7dae1a37-2d50-d24e-84c7-113359d6479f"],
+ "and ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"8", 
+         SubscriptBox["\[Lambda]", "\[Rho]"], 
+         SubsuperscriptBox[
+          StyleBox["v", "TI"], "\[Rho]", "2"], 
+         RowBox[{"(", 
+           RowBox[{"2", 
+             SubscriptBox["\[Lambda]", 
+              StyleBox["c", "TI"]], 
+             SubsuperscriptBox[
+              StyleBox["v", "TI"], "\[Rho]", "2"], "+", "1", "-", 
+             SubscriptBox[
+              StyleBox["v", "TI"], "\[Rho]"]}], ")"}], "-", "1", ">", "0."}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "\\boxed{8\\lambda_\\rho v_\\rho^2\\bigl(2\\lambda_c v_\\rho^2+1-v_\\rho\
+\\bigr)-1>0.}", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "b78597a2-eb30-424e-a00d-c5b358881440"],
+ "Equivalently, ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"16", 
+         SubscriptBox["\[Lambda]", "\[Rho]"], 
+         SubsuperscriptBox[
+          StyleBox["v", "TI"], "\[Rho]", "2"], 
+         RowBox[{"(", 
+           RowBox[{
+             SubscriptBox["\[Lambda]", 
+              StyleBox["c", "TI"]], 
+             SubsuperscriptBox[
+              StyleBox["v", "TI"], "\[Rho]", "2"], "+", 
+             FractionBox[
+              RowBox[{"1", "-", 
+                SubscriptBox[
+                 StyleBox["v", "TI"], "\[Rho]"]}], "2"]}], ")"}], ">", "1."}],
+        TraditionalForm], "errors" -> {}, "input" -> 
+     "\\boxed{16\\lambda_\\rho v_\\rho^2\\left(\\lambda_c \
+v_\\rho^2+\\frac{1-v_\\rho}{2}\\right)>1.}", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "dacfdf6e-681b-684b-92e6-f0fdccc9232e"],
+ "This notebook therefore supplies the exact missing result: "
+}], "Text",ExpressionUUID->"f84ee56d-3c13-d04e-b1b3-57c0aa90434e"],
+
+Cell[BoxData[GridBox[{
+   {
+    PaneBox[Cell[TextData[StyleBox[
+     "A modified OPF potential can be constructed with a vacuum that is \
+positive semidefinite and admits only a symmetry-sector zero mode, or fully \
+positive definite if that symmetry mode is lifted.",
+      FontWeight->Bold]],
+      Background->None,ExpressionUUID->"bb6a59cc-aba6-8645-abf3-841079e70744"],
+     BaseStyle->{"Text", FontColor -> LightDarkSwitched[
+         GrayLevel[0.35], 
+         GrayLevel[0.8602474]]},
+     ImageMargins->5,
+     ImageSize->{Full, Automatic}]}
+  },
+  AutoDelete->False,
+  GridBoxBackground->{"Columns" -> {{
+       LightDarkSwitched[
+        GrayLevel[1], 
+        GrayLevel[0.278317]]}}},
+  GridBoxDividers->{"ColumnsIndexed" -> {1 -> Directive[
+        LightDarkSwitched[
+         RGBColor[0.87, 0.94, 1], 
+         RGBColor[0.2491127, 0.3295188, 0.4231198]], 
+        AbsoluteThickness[4]]}, "Rows" -> {{False}}},
+  GridBoxItemSize->{
+   "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}]], "Text", \
+"BlockQuote",
+ Background->None,ExpressionUUID->"92708753-b0af-1d44-a054-a383a8608211"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"5c2e830b-114a-5741-a513-eb7f7b3da683"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Notebook code", "Section",ExpressionUUID->"cd6c083f-bb78-2545-8788-3009a9dd0521"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+     "==="}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{"OPF", " ", "Prediction", " ", "Test", " ", 
+    RowBox[{"3", " ", "--"}], " ", "Official", " ", "Refined", " ", 
+    "Structural", " ", "Audit"}], "             ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"Original", " ", "saddle", " ", "audit"}], " ", "+", " ", 
+    RowBox[{"stabilized", " ", "vacuum", " ", "Hessian", " ", "audit"}]}], 
+   "                ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "Complete", " ", "symbolic", " ", "notebook", " ", "with", " ", "exact", " ",
+     "conditions", " ", "and", " ", "no", " ", "fake", " ", "prints"}], 
+   "    ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+     "==="}], " ", "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"-", " ", "Section"}]}]}]}]}]}]}]}]}]}]}]}]}]}], " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{"1", " ", "--"}], "--"}], "--"}], "--"}], "--"}], 
+               "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}],
+        "--"}], "--"}], "--"}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{"Kernel", " ", "setup"}], 
+   "                                                           ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{"--", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}], " ", "*)"}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"$Assumptions", "=", 
+     RowBox[{"And", "[", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"Element", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+          "t", ",", "x", ",", "y", ",", "z", ",", "c", ",", "\[Alpha]", ",", 
+           "\[Beta]", ",", "\[Mu]", ",", "\[CurlyEpsilon]", ",", "q", ",", 
+           "kx", ",", "ky", ",", "kz", ",", "k2", ",", "\[Omega]", ",", 
+           "\[Lambda]\[Rho]", ",", "\[Lambda]r", ",", "\[Lambda]\[Sigma]", ",",
+            "\[Lambda]c", ",", "v\[Rho]", ",", "vr"}], "}"}], ",", "Reals"}], 
+        "]"}], ",", "\[IndentingNewLine]", "  ", 
+       RowBox[{"c", ">", "0"}], ",", 
+       RowBox[{"\[Alpha]", ">", "0"}], ",", 
+       RowBox[{"\[Beta]", ">", "0"}], ",", 
+       RowBox[{"\[Mu]", ">", "0"}], ",", 
+       RowBox[{"k2", ">=", "0"}], ",", 
+       RowBox[{"\[Lambda]\[Rho]", ">", "0"}], ",", 
+       RowBox[{"\[Lambda]r", ">", "0"}], ",", 
+       RowBox[{"v\[Rho]", ">", "0"}]}], "\[IndentingNewLine]", "]"}]}], ";"}],
+    "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"coords", "=", 
+     RowBox[{"{", 
+      RowBox[{"t", ",", "x", ",", "y", ",", "z"}], "}"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"spatialCoords", "=", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", "y", ",", "z"}], "}"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"laplacian3", "[", "f_", "]"}], ":=", 
+     RowBox[{"Total", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{"f", ",", 
+          RowBox[{"{", 
+           RowBox[{"#", ",", "2"}], "}"}]}], "]"}], " ", "&"}], " ", "/@", 
+       " ", "spatialCoords"}], "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"gradSq", "[", "f_", "]"}], ":=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"1", "/", 
+         RowBox[{"c", "^", "2"}]}], ")"}], " ", 
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{"f", ",", "t"}], "]"}], "^", "2"}]}], "-", 
+      RowBox[{"Total", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{"D", "[", 
+           RowBox[{"f", ",", "#"}], "]"}], "^", "2"}], " ", "&"}], " ", "/@", 
+        " ", "spatialCoords"}], "]"}]}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"box", "[", "f_", "]"}], ":=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"1", "/", 
+         RowBox[{"c", "^", "2"}]}], ")"}], " ", 
+       RowBox[{"D", "[", 
+        RowBox[{"f", ",", 
+         RowBox[{"{", 
+          RowBox[{"t", ",", "2"}], "}"}]}], "]"}]}], "-", 
+      RowBox[{"laplacian3", "[", "f", "]"}]}]}], ";"}], "\[IndentingNewLine]",
+    "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"planeWave", "=", 
+     RowBox[{"Exp", "[", 
+      RowBox[{"I", " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"kx", " ", "x"}], "+", 
+         RowBox[{"ky", " ", "y"}], "+", 
+         RowBox[{"kz", " ", "z"}], "-", 
+         RowBox[{"\[Omega]", " ", "t"}]}], ")"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"planeWaveRules", "=", 
+     RowBox[{"{", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"box", "[", 
+         RowBox[{"a_.", " ", "planeWave"}], "]"}], ":>", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"k2", "-", 
+           RowBox[{
+            RowBox[{"\[Omega]", "^", "2"}], "/", 
+            RowBox[{"c", "^", "2"}]}]}], ")"}], " ", "a", " ", 
+         "planeWave"}]}], ",", "\[IndentingNewLine]", "  ", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"kx", "^", "2"}], "+", 
+         RowBox[{"ky", "^", "2"}], "+", 
+         RowBox[{"kz", "^", "2"}]}], "->", "k2"}]}], "\[IndentingNewLine]", 
+      "}"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"qRule", "=", 
+     RowBox[{"q", "->", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"\[Omega]", "^", "2"}], "/", 
+         RowBox[{"c", "^", "2"}]}], "-", "k2"}], ")"}]}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"setupSummary", "=", 
+     RowBox[{"<|", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"\"\<Coordinates\>\"", "->", "coords"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{"\"\<SpatialCoordinates\>\"", "->", "spatialCoords"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{"\"\<Assumptions\>\"", "->", "$Assumptions"}]}], 
+      "\[IndentingNewLine]", "|>"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]",
+    "setupSummary", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"-", " ", "Section"}]}]}]}]}]}]}]}]}]}]}]}]}]}], " ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"2", " ", "--"}], "--"}], "--"}], "--"}], "--"}], 
+                "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+         "--"}], "--"}], "--"}], "--"}]}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"Original", " ", "OPF", " ", "positive"}], "-", 
+     RowBox[{"sign", " ", "Lagrangian"}]}], 
+    "                                  ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}], " ", "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"\[Rho]f", "=", 
+     RowBox[{"\[Rho]", "[", 
+      RowBox[{"t", ",", "x", ",", "y", ",", "z"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"\[Chi]f", "=", 
+     RowBox[{"\[Chi]", "[", 
+      RowBox[{"t", ",", "x", ",", "y", ",", "z"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"rf", "=", 
+     RowBox[{"r", "[", 
+      RowBox[{"t", ",", "x", ",", "y", ",", "z"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"lagrangianNew", "=", "\[IndentingNewLine]", "  ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"\[Alpha]", "/", "2"}], ")"}], " ", 
+       RowBox[{"gradSq", "[", "\[Rho]f", "]"}]}], "+", "\[IndentingNewLine]", 
+      "  ", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"\[Beta]", "/", "2"}], ")"}], " ", 
+       RowBox[{"gradSq", "[", "\[Chi]f", "]"}]}], "+", "\[IndentingNewLine]", 
+      "  ", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"\[Mu]", "/", "2"}], ")"}], " ", 
+       RowBox[{"gradSq", "[", "rf", "]"}]}], "-", "\[IndentingNewLine]", "  ", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"\[Rho]f", " ", 
+         RowBox[{"Log", "[", "\[Chi]f", "]"}]}], "+", 
+        RowBox[{"\[Chi]f", " ", 
+         RowBox[{"rf", "^", "2"}]}]}], ")"}]}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"lagrangianOld", "=", "\[IndentingNewLine]", "  ", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"\[Rho]f", " ", 
+         RowBox[{"Log", "[", "\[Chi]f", "]"}]}], "+", 
+        RowBox[{"\[Chi]f", " ", 
+         RowBox[{"rf", "^", "2"}]}]}], ")"}], "-", "\[IndentingNewLine]", 
+      "  ", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"\[Alpha]", "/", "2"}], ")"}], " ", 
+       RowBox[{"gradSq", "[", "\[Rho]f", "]"}]}], "-", "\[IndentingNewLine]", 
+      "  ", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"\[Beta]", "/", "2"}], ")"}], " ", 
+       RowBox[{"gradSq", "[", "\[Chi]f", "]"}]}], "-", "\[IndentingNewLine]", 
+      "  ", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"\[Mu]", "/", "2"}], ")"}], " ", 
+       RowBox[{"gradSq", "[", "rf", "]"}]}]}]}], ";"}], "\[IndentingNewLine]",
+    "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"signFlipCheck", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"lagrangianNew", "==", 
+       RowBox[{"-", "lagrangianOld"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"<|", "\[IndentingNewLine]", "  ", 
+    RowBox[{
+     RowBox[{"\"\<SignFlipExact\>\"", "->", "signFlipCheck"}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<LagrangianNew\>\"", "->", 
+      RowBox[{"TraditionalForm", "[", "lagrangianNew", "]"}]}]}], 
+    "\[IndentingNewLine]", "|>"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"-", " ", "Section"}]}]}]}]}]}]}]}]}]}]}]}]}]}], " ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"3", " ", "--"}], "--"}], "--"}], "--"}], "--"}], 
+                "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+         "--"}], "--"}], "--"}], "--"}]}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"Euler", "-", 
+      RowBox[{"Lagrange", " ", "equivalence", " ", "under", " ", "L"}]}], " ",
+      "->", " ", 
+     RowBox[{"-", "L"}]}], "                               ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}], " ", "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"eulerOperator", "[", 
+      RowBox[{"lag_", ",", "field_"}], "]"}], ":=", 
+     RowBox[{"FullSimplify", "[", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{"lag", ",", "field"}], "]"}], "-", 
+        RowBox[{"Total", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"D", "[", 
+            RowBox[{
+             RowBox[{"D", "[", 
+              RowBox[{"lag", ",", 
+               RowBox[{"D", "[", 
+                RowBox[{"field", ",", "#"}], "]"}]}], "]"}], ",", "#"}], 
+            "]"}], " ", "&"}], " ", "/@", " ", "coords"}], "]"}]}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "\[IndentingNewLine]",
+       "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"eulerNew", "=", 
+     RowBox[{"{", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"eulerOperator", "[", 
+        RowBox[{"lagrangianNew", ",", "\[Rho]f"}], "]"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{"eulerOperator", "[", 
+        RowBox[{"lagrangianNew", ",", "\[Chi]f"}], "]"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{"eulerOperator", "[", 
+        RowBox[{"lagrangianNew", ",", "rf"}], "]"}]}], "\[IndentingNewLine]", 
+      "}"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"eulerOld", "=", 
+     RowBox[{"{", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"eulerOperator", "[", 
+        RowBox[{"lagrangianOld", ",", "\[Rho]f"}], "]"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{"eulerOperator", "[", 
+        RowBox[{"lagrangianOld", ",", "\[Chi]f"}], "]"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{"eulerOperator", "[", 
+        RowBox[{"lagrangianOld", ",", "rf"}], "]"}]}], "\[IndentingNewLine]", 
+      "}"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"elEquivalence", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"Thread", "[", 
+       RowBox[{"eulerNew", "==", "eulerOld"}], "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"originalFieldEquations", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"Thread", "[", 
+       RowBox[{"eulerNew", "==", "0"}], "]"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"<|", "\[IndentingNewLine]", "  ", 
+    RowBox[{
+     RowBox[{"\"\<EulerLagrangeInvariantUnderSignFlip\>\"", "->", 
+      "elEquivalence"}], ",", "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<FieldEquations\>\"", "->", "originalFieldEquations"}]}], 
+    "\[IndentingNewLine]", "|>"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"-", " ", "Section"}]}]}]}]}]}]}]}]}]}]}]}]}]}], " ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"4", " ", "--"}], "--"}], "--"}], "--"}], "--"}], 
+                "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+         "--"}], "--"}], "--"}], "--"}]}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "Canonical", " ", "momenta", " ", "and", " ", "Hamiltonian", " ", 
+     "density"}], "                              ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}], " ", "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"\[Pi]\[Rho]", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"D", "[", 
+       RowBox[{"lagrangianNew", ",", 
+        RowBox[{"D", "[", 
+         RowBox[{"\[Rho]f", ",", "t"}], "]"}]}], "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"\[Pi]\[Chi]", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"D", "[", 
+       RowBox[{"lagrangianNew", ",", 
+        RowBox[{"D", "[", 
+         RowBox[{"\[Chi]f", ",", "t"}], "]"}]}], "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"\[Pi]r", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"D", "[", 
+       RowBox[{"lagrangianNew", ",", 
+        RowBox[{"D", "[", 
+         RowBox[{"rf", ",", "t"}], "]"}]}], "]"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"hamiltonianDensity", "=", 
+     RowBox[{"FullSimplify", "[", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"\[Pi]\[Rho]", " ", 
+         RowBox[{"D", "[", 
+          RowBox[{"\[Rho]f", ",", "t"}], "]"}]}], "+", 
+        RowBox[{"\[Pi]\[Chi]", " ", 
+         RowBox[{"D", "[", 
+          RowBox[{"\[Chi]f", ",", "t"}], "]"}]}], "+", 
+        RowBox[{"\[Pi]r", " ", 
+         RowBox[{"D", "[", 
+          RowBox[{"rf", ",", "t"}], "]"}]}], "-", "lagrangianNew"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "\[IndentingNewLine]",
+       "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"<|", "\[IndentingNewLine]", "  ", 
+    RowBox[{
+     RowBox[{"\"\<CanonicalMomenta\>\"", "->", 
+      RowBox[{"<|", 
+       RowBox[{
+        RowBox[{"\"\<\[Pi]\[Rho]\>\"", "->", "\[Pi]\[Rho]"}], ",", 
+        RowBox[{"\"\<\[Pi]\[Chi]\>\"", "->", "\[Pi]\[Chi]"}], ",", 
+        RowBox[{"\"\<\[Pi]r\>\"", "->", "\[Pi]r"}]}], "|>"}]}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<HamiltonianDensity\>\"", "->", 
+      RowBox[{"TraditionalForm", "[", 
+       RowBox[{"Expand", "[", "hamiltonianDensity", "]"}], "]"}]}]}], 
+    "\[IndentingNewLine]", "|>"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"-", " ", "Section"}]}]}]}]}]}]}]}]}]}]}]}]}]}], " ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"5", " ", "--"}], "--"}], "--"}], "--"}], "--"}], 
+                "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+         "--"}], "--"}], "--"}], "--"}]}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Original", " ", "vacuum", " ", "audit"}], 
+    "                                                  ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}], " ", "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"vacuumRules", "=", 
+     RowBox[{"{", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"\[Rho]f", "->", "0"}], ",", 
+       RowBox[{"\[Chi]f", "->", "1"}], ",", 
+       RowBox[{"rf", "->", "0"}], ",", "\[IndentingNewLine]", "  ", 
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{"\[Rho]f", ",", "t"}], "]"}], "->", "0"}], ",", 
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{"\[Chi]f", ",", "t"}], "]"}], "->", "0"}], ",", 
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{"rf", ",", "t"}], "]"}], "->", "0"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{"\[Rho]f", ",", "x"}], "]"}], "->", "0"}], ",", 
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{"\[Rho]f", ",", "y"}], "]"}], "->", "0"}], ",", 
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{"\[Rho]f", ",", "z"}], "]"}], "->", "0"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{"\[Chi]f", ",", "x"}], "]"}], "->", "0"}], ",", 
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{"\[Chi]f", ",", "y"}], "]"}], "->", "0"}], ",", 
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{"\[Chi]f", ",", "z"}], "]"}], "->", "0"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{"rf", ",", "x"}], "]"}], "->", "0"}], ",", 
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{"rf", ",", "y"}], "]"}], "->", "0"}], ",", 
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{"rf", ",", "z"}], "]"}], "->", "0"}]}], 
+      "\[IndentingNewLine]", "}"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"vacuumL", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"lagrangianNew", " ", "/.", " ", "vacuumRules"}], ",", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"vacuumH", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"hamiltonianDensity", " ", "/.", " ", "vacuumRules"}], ",", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"ClearAll", "[", 
+     RowBox[{"\[Rho]sym", ",", "\[Chi]sym", ",", "rsym"}], "]"}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"potentialOriginal", "=", 
+     RowBox[{
+      RowBox[{"\[Rho]sym", " ", 
+       RowBox[{"Log", "[", "\[Chi]sym", "]"}]}], "+", 
+      RowBox[{"\[Chi]sym", " ", 
+       RowBox[{"rsym", "^", "2"}]}]}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"hessianOriginal", "=", 
+     RowBox[{"FullSimplify", "[", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"D", "[", 
+        RowBox[{"potentialOriginal", ",", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"\[Rho]sym", ",", "\[Chi]sym", ",", "rsym"}], "}"}], ",", 
+           "2"}], "}"}]}], "]"}], ",", "\[IndentingNewLine]", "  ", 
+       RowBox[{"Assumptions", "->", 
+        RowBox[{"\[Chi]sym", ">", "0"}]}]}], "\[IndentingNewLine]", "]"}]}], 
+    ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"hessianOriginalVacuum", "=", 
+     RowBox[{"FullSimplify", "[", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"hessianOriginal", " ", "/.", " ", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"\[Rho]sym", "->", "0"}], ",", 
+          RowBox[{"\[Chi]sym", "->", "1"}], ",", 
+          RowBox[{"rsym", "->", "0"}]}], "}"}]}], ",", "\[IndentingNewLine]", 
+       "  ", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "\[IndentingNewLine]",
+       "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"hessianOriginalVacuumEigenvalues", "=", 
+     RowBox[{"Eigenvalues", "[", "hessianOriginalVacuum", "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"originalMixedSector", "=", 
+     RowBox[{"hessianOriginalVacuum", "[", 
+      RowBox[{"[", 
+       RowBox[{
+        RowBox[{"1", " ", ";;", " ", "2"}], ",", 
+        RowBox[{"1", " ", ";;", " ", "2"}]}], "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"originalMixedSectorEigensystem", "=", 
+     RowBox[{"Eigensystem", "[", "originalMixedSector", "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"<|", "\[IndentingNewLine]", "  ", 
+    RowBox[{
+     RowBox[{"\"\<VacuumLagrangianDensity\>\"", "->", "vacuumL"}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<VacuumHamiltonianDensity\>\"", "->", "vacuumH"}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<OriginalVacuumHessian\>\"", "->", 
+      RowBox[{"MatrixForm", "[", "hessianOriginalVacuum", "]"}]}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<OriginalVacuumHessianEigenvalues\>\"", "->", 
+      "hessianOriginalVacuumEigenvalues"}], ",", "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<OriginalMixedSector\>\"", "->", 
+      RowBox[{"MatrixForm", "[", "originalMixedSector", "]"}]}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<OriginalMixedSectorEigensystem\>\"", "->", 
+      "originalMixedSectorEigensystem"}]}], "\[IndentingNewLine]", "|>"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"-", " ", "Section"}]}]}]}]}]}]}]}]}]}]}]}]}]}], " ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"6", " ", "--"}], "--"}], "--"}], "--"}], "--"}], 
+                "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+         "--"}], "--"}], "--"}], "--"}]}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "Linearized", " ", "equations", " ", "and", " ", "dispersion", " ", 
+     "audit", " ", "for", " ", "the", " ", "original", " ", "model"}], 
+    "        ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}], " ", "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"ClearAll", "[", 
+     RowBox[{"u", ",", "v", ",", "w"}], "]"}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"uf", "=", 
+     RowBox[{"u", "[", 
+      RowBox[{"t", ",", "x", ",", "y", ",", "z"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"vf", "=", 
+     RowBox[{"v", "[", 
+      RowBox[{"t", ",", "x", ",", "y", ",", "z"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"wf", "=", 
+     RowBox[{"w", "[", 
+      RowBox[{"t", ",", "x", ",", "y", ",", "z"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"promoteRules", "=", 
+     RowBox[{"{", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"\[Rho]", "[", 
+         RowBox[{"t", ",", "x", ",", "y", ",", "z"}], "]"}], ":>", 
+        RowBox[{"\[CurlyEpsilon]", " ", "uf"}]}], ",", "\[IndentingNewLine]", 
+       "  ", 
+       RowBox[{
+        RowBox[{"\[Chi]", "[", 
+         RowBox[{"t", ",", "x", ",", "y", ",", "z"}], "]"}], ":>", 
+        RowBox[{"1", "+", 
+         RowBox[{"\[CurlyEpsilon]", " ", "vf"}]}]}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{
+        RowBox[{"r", "[", 
+         RowBox[{"t", ",", "x", ",", "y", ",", "z"}], "]"}], ":>", 
+        RowBox[{"\[CurlyEpsilon]", " ", "wf"}]}], ",", "\[IndentingNewLine]", 
+       "  ", 
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{"Derivative", "[", 
+           RowBox[{"a_", ",", "b_", ",", "c_", ",", "d_"}], "]"}], "[", 
+          "\[Rho]", "]"}], "[", 
+         RowBox[{"t", ",", "x", ",", "y", ",", "z"}], "]"}], ":>", 
+        RowBox[{"\[CurlyEpsilon]", " ", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"Derivative", "[", 
+            RowBox[{"a", ",", "b", ",", "c", ",", "d"}], "]"}], "[", "u", 
+           "]"}], "[", 
+          RowBox[{"t", ",", "x", ",", "y", ",", "z"}], "]"}]}]}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{"Derivative", "[", 
+           RowBox[{"a_", ",", "b_", ",", "c_", ",", "d_"}], "]"}], "[", 
+          "\[Chi]", "]"}], "[", 
+         RowBox[{"t", ",", "x", ",", "y", ",", "z"}], "]"}], ":>", 
+        RowBox[{"\[CurlyEpsilon]", " ", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"Derivative", "[", 
+            RowBox[{"a", ",", "b", ",", "c", ",", "d"}], "]"}], "[", "v", 
+           "]"}], "[", 
+          RowBox[{"t", ",", "x", ",", "y", ",", "z"}], "]"}]}]}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{"Derivative", "[", 
+           RowBox[{"a_", ",", "b_", ",", "c_", ",", "d_"}], "]"}], "[", "r", 
+          "]"}], "[", 
+         RowBox[{"t", ",", "x", ",", "y", ",", "z"}], "]"}], ":>", 
+        RowBox[{"\[CurlyEpsilon]", " ", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"Derivative", "[", 
+            RowBox[{"a", ",", "b", ",", "c", ",", "d"}], "]"}], "[", "w", 
+           "]"}], "[", 
+          RowBox[{"t", ",", "x", ",", "y", ",", "z"}], "]"}]}]}]}], 
+      "\[IndentingNewLine]", "}"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"quadLag", "=", 
+     RowBox[{"FullSimplify", "[", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"Coefficient", "[", 
+        RowBox[{
+         RowBox[{"Normal", "@", 
+          RowBox[{"Series", "[", 
+           RowBox[{
+            RowBox[{"lagrangianNew", " ", "/.", " ", "promoteRules"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"\[CurlyEpsilon]", ",", "0", ",", "2"}], "}"}]}], 
+           "]"}]}], ",", "\[CurlyEpsilon]", ",", "2"}], "]"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "\[IndentingNewLine]",
+       "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"quadEuler", "=", 
+     RowBox[{"{", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"eulerOperator", "[", 
+        RowBox[{"quadLag", ",", "uf"}], "]"}], ",", "\[IndentingNewLine]", 
+       "  ", 
+       RowBox[{"eulerOperator", "[", 
+        RowBox[{"quadLag", ",", "vf"}], "]"}], ",", "\[IndentingNewLine]", 
+       "  ", 
+       RowBox[{"eulerOperator", "[", 
+        RowBox[{"quadLag", ",", "wf"}], "]"}]}], "\[IndentingNewLine]", 
+      "}"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"expectedQuadEuler", "=", 
+     RowBox[{"{", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"\[Alpha]", " ", 
+         RowBox[{"box", "[", "uf", "]"}]}], "+", "vf"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{
+        RowBox[{"\[Beta]", " ", 
+         RowBox[{"box", "[", "vf", "]"}]}], "+", "uf"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{
+        RowBox[{"\[Mu]", " ", 
+         RowBox[{"box", "[", "wf", "]"}]}], "+", 
+        RowBox[{"2", " ", "wf"}]}]}], "\[IndentingNewLine]", "}"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"quadEulerCheck", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"Thread", "[", 
+        RowBox[{"quadEuler", "==", "expectedQuadEuler"}], "]"}], ",", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"KofQ", "[", "q_", "]"}], ":=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"-", "\[Alpha]"}], " ", "q"}], ",", "1", ",", "0"}], "}"}], 
+       ",", 
+       RowBox[{"{", 
+        RowBox[{"1", ",", 
+         RowBox[{
+          RowBox[{"-", "\[Beta]"}], " ", "q"}], ",", "0"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", "0", ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"-", "\[Mu]"}], " ", "q"}], "+", "2"}]}], "}"}]}], "}"}]}],
+     ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"detKofQ", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"Factor", "[", 
+        RowBox[{"Det", "[", 
+         RowBox[{"KofQ", "[", "q", "]"}], "]"}], "]"}], ",", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"qRoots", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"Solve", "[", 
+        RowBox[{
+         RowBox[{"detKofQ", "==", "0"}], ",", "q"}], "]"}], ",", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"kCrit", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"\[Alpha]", " ", "\[Beta]"}], ")"}], "^", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"-", "1"}], "/", "4"}], ")"}]}], ",", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"modeRatioInvariant", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"2", " ", 
+        RowBox[{
+         RowBox[{"Sqrt", "[", 
+          RowBox[{"\[Alpha]", " ", "\[Beta]"}], "]"}], "/", "\[Mu]"}]}], ",", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"<|", "\[IndentingNewLine]", "  ", 
+    RowBox[{
+     RowBox[{"\"\<QuadraticLagrangian\>\"", "->", "quadLag"}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<QuadraticEulerLagrangeEquations\>\"", "->", "quadEuler"}], ",",
+      "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<QuadraticEulerCheck\>\"", "->", "quadEulerCheck"}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<PlaneWaveStiffnessMatrix\>\"", "->", 
+      RowBox[{"MatrixForm", "[", 
+       RowBox[{"KofQ", "[", "q", "]"}], "]"}]}], ",", "\[IndentingNewLine]", 
+     "  ", 
+     RowBox[{"\"\<Determinant\>\"", "->", "detKofQ"}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<DispersionRoots\>\"", "->", "qRoots"}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<CriticalWaveNumber\>\"", "->", "kCrit"}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<ModeRatioInvariant\>\"", "->", "modeRatioInvariant"}]}], 
+    "\[IndentingNewLine]", "|>"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"-", " ", "Section"}]}]}]}]}]}]}]}]}]}]}]}]}]}], " ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"7", " ", "--"}], "--"}], "--"}], "--"}], "--"}], 
+                "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+         "--"}], "--"}], "--"}], "--"}]}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "Stabilized", " ", "OPF", " ", "model", " ", "using", " ", "\[Chi]"}], 
+     " ", "=", " ", 
+     RowBox[{"Exp", "[", "\[Sigma]", "]"}]}], 
+    "                                  ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}], " ", "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"ClearAll", "[", "\[Sigma]sym", "]"}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"potentialStab", "[", 
+      RowBox[{"\[Rho]_", ",", "\[Sigma]_", ",", "r_"}], "]"}], ":=", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{
+      RowBox[{"\[Lambda]\[Rho]", " ", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"\[Rho]", "^", "2"}], "-", 
+          RowBox[{"v\[Rho]", "^", "2"}]}], ")"}], "^", "2"}]}], "+", 
+      "\[IndentingNewLine]", "  ", 
+      RowBox[{"\[Lambda]r", " ", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"r", "^", "2"}], "-", 
+          RowBox[{"vr", "^", "2"}]}], ")"}], "^", "2"}]}], "+", 
+      "\[IndentingNewLine]", "  ", 
+      RowBox[{"\[Lambda]\[Sigma]", " ", 
+       RowBox[{"\[Sigma]", "^", "2"}]}], "+", "\[IndentingNewLine]", "  ", 
+      RowBox[{"\[Lambda]c", " ", 
+       RowBox[{"\[Rho]", "^", "2"}], " ", 
+       RowBox[{"\[Sigma]", "^", "2"}]}], "+", "\[IndentingNewLine]", "  ", 
+      RowBox[{"\[Rho]", " ", "\[Sigma]"}], "+", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"Exp", "[", "\[Sigma]", "]"}], " ", 
+       RowBox[{"r", "^", "2"}]}]}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"stationaryPoint", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"\[Rho]sym", "->", "v\[Rho]"}], ",", 
+       RowBox[{"\[Sigma]sym", "->", "0"}], ",", 
+       RowBox[{"rsym", "->", "0"}]}], "}"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"stationaryGradient", "=", 
+     RowBox[{"FullSimplify", "[", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"Grad", "[", 
+        RowBox[{
+         RowBox[{"potentialStab", "[", 
+          RowBox[{"\[Rho]sym", ",", "\[Sigma]sym", ",", "rsym"}], "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Rho]sym", ",", "\[Sigma]sym", ",", "rsym"}], "}"}]}], 
+        "]"}], ",", "\[IndentingNewLine]", "  ", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "\[IndentingNewLine]",
+       "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"stationaryGradientAtCandidate", "=", 
+     RowBox[{"FullSimplify", "[", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"stationaryGradient", " ", "/.", " ", "stationaryPoint"}], ",",
+        "\[IndentingNewLine]", "  ", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "\[IndentingNewLine]",
+       "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"lambdaSigmaCondition", "=", 
+     RowBox[{"FullSimplify", "[", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"Solve", "[", 
+        RowBox[{
+         RowBox[{"stationaryGradientAtCandidate", "==", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", "0", ",", "0"}], "}"}]}], ",", 
+         "\[Lambda]\[Sigma]", ",", "Reals"}], "]"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "\[IndentingNewLine]",
+       "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"<|", "\[IndentingNewLine]", "  ", 
+    RowBox[{
+     RowBox[{"\"\<StabilizedPotential\>\"", "->", 
+      RowBox[{"TraditionalForm", "[", 
+       RowBox[{"potentialStab", "[", 
+        RowBox[{"\[Rho]sym", ",", "\[Sigma]sym", ",", "rsym"}], "]"}], 
+       "]"}]}], ",", "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<StationaryGradient\>\"", "->", "stationaryGradient"}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<GradientAtCandidateVacuum\>\"", "->", 
+      "stationaryGradientAtCandidate"}], ",", "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<LambdaSigmaStationarityCondition\>\"", "->", 
+      "lambdaSigmaCondition"}]}], "\[IndentingNewLine]", "|>"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"-", " ", "Section"}]}]}]}]}]}]}]}]}]}]}]}]}]}], " ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"8", " ", "--"}], "--"}], "--"}], "--"}], "--"}], 
+                "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+         "--"}], "--"}], "--"}], "--"}]}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Exact", " ", "stabilized", " ", "Hessian"}], 
+    "                                               ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}], " ", "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"hessianStab", "=", 
+     RowBox[{"FullSimplify", "[", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"D", "[", 
+        RowBox[{
+         RowBox[{"potentialStab", "[", 
+          RowBox[{"\[Rho]sym", ",", "\[Sigma]sym", ",", "rsym"}], "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"\[Rho]sym", ",", "\[Sigma]sym", ",", "rsym"}], "}"}], ",",
+            "2"}], "}"}]}], "]"}], ",", "\[IndentingNewLine]", "  ", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "\[IndentingNewLine]",
+       "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"hessianStabVacuum", "=", 
+     RowBox[{"FullSimplify", "[", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"hessianStab", " ", "/.", " ", 
+        RowBox[{"Join", "[", 
+         RowBox[{"stationaryPoint", ",", 
+          RowBox[{"{", 
+           RowBox[{"\[Lambda]\[Sigma]", "->", 
+            RowBox[{
+             RowBox[{"-", "v\[Rho]"}], "/", "2"}]}], "}"}]}], "]"}]}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "\[IndentingNewLine]",
+       "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"rhoSigmaBlock", "=", 
+     RowBox[{"hessianStabVacuum", "[", 
+      RowBox[{"[", 
+       RowBox[{
+        RowBox[{"1", " ", ";;", " ", "2"}], ",", 
+        RowBox[{"1", " ", ";;", " ", "2"}]}], "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"rSectorEigenvalue", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"hessianStabVacuum", "[", 
+        RowBox[{"[", 
+         RowBox[{"3", ",", "3"}], "]"}], "]"}], ",", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"principalMinor1", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"hessianStabVacuum", "[", 
+        RowBox[{"[", 
+         RowBox[{"1", ",", "1"}], "]"}], "]"}], ",", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"principalMinor2", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"Det", "[", "rhoSigmaBlock", "]"}], ",", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"principalMinor3", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"Det", "[", "hessianStabVacuum", "]"}], ",", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"hessianStabVacuumEigenvalues", "=", 
+     RowBox[{"Eigenvalues", "[", "hessianStabVacuum", "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"<|", "\[IndentingNewLine]", "  ", 
+    RowBox[{
+     RowBox[{"\"\<StabilizedVacuumHessian\>\"", "->", 
+      RowBox[{"MatrixForm", "[", "hessianStabVacuum", "]"}]}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<RhoSigmaBlock\>\"", "->", 
+      RowBox[{"MatrixForm", "[", "rhoSigmaBlock", "]"}]}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<RSectorEigenvalue\>\"", "->", "rSectorEigenvalue"}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<PrincipalMinor1\>\"", "->", "principalMinor1"}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<PrincipalMinor2\>\"", "->", "principalMinor2"}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<PrincipalMinor3\>\"", "->", "principalMinor3"}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<StabilizedVacuumEigenvaluesSymbolic\>\"", "->", 
+      "hessianStabVacuumEigenvalues"}]}], "\[IndentingNewLine]", "|>"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"-", " ", "Section"}]}]}]}]}]}]}]}]}]}]}]}]}]}], " ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"9", " ", "--"}], "--"}], "--"}], "--"}], "--"}], 
+                "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+         "--"}], "--"}], "--"}], "--"}]}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"Semidefinite", " ", "and", " ", "positive"}], "-", 
+     RowBox[{"definite", " ", "conditions"}]}], "                           ",
+     "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}], " ", "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"rhoSigmaPositiveDefiniteConditions", "=", 
+     RowBox[{"{", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"principalMinor1", ">", "0"}], ",", "\[IndentingNewLine]", 
+       "  ", 
+       RowBox[{"principalMinor2", ">", "0"}]}], "\[IndentingNewLine]", 
+      "}"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"rZeroModeCondition", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"Solve", "[", 
+        RowBox[{
+         RowBox[{"rSectorEigenvalue", "==", "0"}], ",", "vr", ",", "Reals"}], 
+        "]"}], ",", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"rPositiveCondition", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"Reduce", "[", 
+        RowBox[{
+         RowBox[{"rSectorEigenvalue", ">", "0"}], ",", "vr", ",", "Reals"}], 
+        "]"}], ",", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"semidefiniteCondition", "=", 
+     RowBox[{"FullSimplify", "[", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"{", "\[IndentingNewLine]", "    ", 
+        RowBox[{
+         RowBox[{"principalMinor1", ">", "0"}], ",", "\[IndentingNewLine]", 
+         "    ", 
+         RowBox[{"principalMinor2", ">", "0"}], ",", "\[IndentingNewLine]", 
+         "    ", 
+         RowBox[{"rSectorEigenvalue", "==", "0"}]}], "\[IndentingNewLine]", 
+        "  ", "}"}], ",", "\[IndentingNewLine]", "  ", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "\[IndentingNewLine]",
+       "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"positiveDefiniteCondition", "=", 
+     RowBox[{"FullSimplify", "[", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"{", "\[IndentingNewLine]", "    ", 
+        RowBox[{
+         RowBox[{"principalMinor1", ">", "0"}], ",", "\[IndentingNewLine]", 
+         "    ", 
+         RowBox[{"principalMinor2", ">", "0"}], ",", "\[IndentingNewLine]", 
+         "    ", 
+         RowBox[{"rSectorEigenvalue", ">", "0"}]}], "\[IndentingNewLine]", 
+        "  ", "}"}], ",", "\[IndentingNewLine]", "  ", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "\[IndentingNewLine]",
+       "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"semidefiniteRegion", "=", 
+     RowBox[{"FullSimplify", "[", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"Reduce", "[", "\[IndentingNewLine]", "    ", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"principalMinor1", ">", "0"}], "&&", 
+          RowBox[{"principalMinor2", ">", "0"}], "&&", 
+          RowBox[{"rSectorEigenvalue", "==", "0"}]}], ",", 
+         "\[IndentingNewLine]", "    ", 
+         RowBox[{"{", 
+          RowBox[{
+          "\[Lambda]\[Rho]", ",", "\[Lambda]c", ",", "v\[Rho]", ",", 
+           "\[Lambda]r", ",", "vr"}], "}"}], ",", "\[IndentingNewLine]", 
+         "    ", "Reals"}], "\[IndentingNewLine]", "  ", "]"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "\[IndentingNewLine]",
+       "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"positiveDefiniteRegion", "=", 
+     RowBox[{"FullSimplify", "[", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"Reduce", "[", "\[IndentingNewLine]", "    ", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"principalMinor1", ">", "0"}], "&&", 
+          RowBox[{"principalMinor2", ">", "0"}], "&&", 
+          RowBox[{"rSectorEigenvalue", ">", "0"}]}], ",", 
+         "\[IndentingNewLine]", "    ", 
+         RowBox[{"{", 
+          RowBox[{
+          "\[Lambda]\[Rho]", ",", "\[Lambda]c", ",", "v\[Rho]", ",", 
+           "\[Lambda]r", ",", "vr"}], "}"}], ",", "\[IndentingNewLine]", 
+         "    ", "Reals"}], "\[IndentingNewLine]", "  ", "]"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{"Assumptions", "->", "$Assumptions"}]}], "\[IndentingNewLine]",
+       "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"<|", "\[IndentingNewLine]", "  ", 
+    RowBox[{
+     RowBox[{"\"\<RhoSigmaPositiveDefiniteConditions\>\"", "->", 
+      "rhoSigmaPositiveDefiniteConditions"}], ",", "\[IndentingNewLine]", 
+     "  ", 
+     RowBox[{"\"\<RZeroModeCondition\>\"", "->", "rZeroModeCondition"}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<RPositiveCondition\>\"", "->", "rPositiveCondition"}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<SemidefiniteConditionSet\>\"", "->", 
+      "semidefiniteCondition"}], ",", "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<PositiveDefiniteConditionSet\>\"", "->", 
+      "positiveDefiniteCondition"}], ",", "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<SemidefiniteRegion\>\"", "->", "semidefiniteRegion"}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<PositiveDefiniteRegion\>\"", "->", 
+      "positiveDefiniteRegion"}]}], "\[IndentingNewLine]", "|>"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"-", " ", "Section"}]}]}]}]}]}]}]}]}]}]}]}]}]}], " ", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"10", " ", "--"}], "--"}], "--"}], "--"}], "--"}],
+                 "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+         "--"}], "--"}], "--"}]}], "-"}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Concrete", " ", "exact", " ", "parameter", " ", "examples"}], 
+    "                                      ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}], " ", "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"exampleSemidefiniteParameters", "=", 
+     RowBox[{"{", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"\[Lambda]\[Rho]", "->", "1"}], ",", "\[IndentingNewLine]", 
+       "  ", 
+       RowBox[{"\[Lambda]c", "->", "1"}], ",", "\[IndentingNewLine]", "  ", 
+       RowBox[{"v\[Rho]", "->", "1"}], ",", "\[IndentingNewLine]", "  ", 
+       RowBox[{"\[Lambda]r", "->", "1"}], ",", "\[IndentingNewLine]", "  ", 
+       RowBox[{"vr", "->", 
+        RowBox[{"1", "/", 
+         RowBox[{"Sqrt", "[", "2", "]"}]}]}], ",", "\[IndentingNewLine]", 
+       "  ", 
+       RowBox[{"\[Lambda]\[Sigma]", "->", 
+        RowBox[{
+         RowBox[{"-", "1"}], "/", "2"}]}]}], "\[IndentingNewLine]", "}"}]}], 
+    ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"examplePositiveDefiniteParameters", "=", 
+     RowBox[{"{", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"\[Lambda]\[Rho]", "->", "1"}], ",", "\[IndentingNewLine]", 
+       "  ", 
+       RowBox[{"\[Lambda]c", "->", "1"}], ",", "\[IndentingNewLine]", "  ", 
+       RowBox[{"v\[Rho]", "->", "1"}], ",", "\[IndentingNewLine]", "  ", 
+       RowBox[{"\[Lambda]r", "->", "1"}], ",", "\[IndentingNewLine]", "  ", 
+       RowBox[{"vr", "->", 
+        RowBox[{"1", "/", "4"}]}], ",", "\[IndentingNewLine]", "  ", 
+       RowBox[{"\[Lambda]\[Sigma]", "->", 
+        RowBox[{
+         RowBox[{"-", "1"}], "/", "2"}]}]}], "\[IndentingNewLine]", "}"}]}], 
+    ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"exampleSemidefiniteHessian", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+      "hessianStabVacuum", " ", "/.", " ", "exampleSemidefiniteParameters"}], 
+      "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"exampleSemidefiniteEigenvalues", "=", 
+     RowBox[{"Eigenvalues", "[", "exampleSemidefiniteHessian", "]"}]}], ";"}],
+    "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"examplePositiveDefiniteHessian", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+      "hessianStabVacuum", " ", "/.", " ", 
+       "examplePositiveDefiniteParameters"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"examplePositiveDefiniteEigenvalues", "=", 
+     RowBox[{"Eigenvalues", "[", "examplePositiveDefiniteHessian", "]"}]}], 
+    ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"<|", "\[IndentingNewLine]", "  ", 
+    RowBox[{
+     RowBox[{"\"\<ExampleSemidefiniteParameters\>\"", "->", 
+      "exampleSemidefiniteParameters"}], ",", "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<ExampleSemidefiniteHessian\>\"", "->", 
+      RowBox[{"MatrixForm", "[", "exampleSemidefiniteHessian", "]"}]}], ",", 
+     "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<ExampleSemidefiniteEigenvalues\>\"", "->", 
+      "exampleSemidefiniteEigenvalues"}], ",", "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<ExamplePositiveDefiniteParameters\>\"", "->", 
+      "examplePositiveDefiniteParameters"}], ",", "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<ExamplePositiveDefiniteHessian\>\"", "->", 
+      RowBox[{"MatrixForm", "[", "examplePositiveDefiniteHessian", "]"}]}], ",",
+      "\[IndentingNewLine]", "  ", 
+     RowBox[{"\"\<ExamplePositiveDefiniteEigenvalues\>\"", "->", 
+      "examplePositiveDefiniteEigenvalues"}]}], "\[IndentingNewLine]", "|>"}],
+    "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"-", " ", "Section"}]}]}]}]}]}]}]}]}]}]}]}]}]}], " ", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"11", " ", "--"}], "--"}], "--"}], "--"}], "--"}],
+                 "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+         "--"}], "--"}], "--"}]}], "-"}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "Interpretation", " ", "constrained", " ", "strictly", " ", "by", " ", 
+     "the", " ", "algebra"}], "                     ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}], " ", "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"computedSummary", "=", 
+     RowBox[{"<|", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"\"\<OriginalVacuumIsSaddle\>\"", "->", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"Sort", "[", "hessianOriginalVacuumEigenvalues", "]"}], "===", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"-", "1"}], ",", "1", ",", "2"}], "}"}]}], ")"}]}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{"\"\<StationaryConditionForModifiedVacuum\>\"", "->", 
+        "lambdaSigmaCondition"}], ",", "\[IndentingNewLine]", "  ", 
+       RowBox[{"\"\<ModifiedVacuumHessian\>\"", "->", "hessianStabVacuum"}], ",",
+        "\[IndentingNewLine]", "  ", 
+       RowBox[{"\"\<ExactRhoSigmaMinor1\>\"", "->", "principalMinor1"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{"\"\<ExactRhoSigmaMinor2\>\"", "->", "principalMinor2"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{"\"\<ExactRSectorEigenvalue\>\"", "->", "rSectorEigenvalue"}], 
+       ",", "\[IndentingNewLine]", "  ", 
+       RowBox[{"\"\<PositiveSemidefinitePossibleWithSymmetryZeroModeQ\>\"", "->", 
+        RowBox[{"Simplify", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"exampleSemidefiniteEigenvalues", "[", 
+            RowBox[{"[", 
+             RowBox[{"-", "1"}], "]"}], "]"}], "==", "0"}], "||", 
+          RowBox[{
+           RowBox[{"Min", "[", "exampleSemidefiniteEigenvalues", "]"}], "==", 
+           "0"}]}], "]"}]}], ",", "\[IndentingNewLine]", "  ", 
+       RowBox[{"\"\<PositiveDefinitePossibleQ\>\"", "->", 
+        RowBox[{"Positive", "[", 
+         RowBox[{"Min", "[", "examplePositiveDefiniteEigenvalues", "]"}], 
+         "]"}]}]}], "\[IndentingNewLine]", "|>"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", "computedSummary", 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"-", " ", "Section"}]}]}]}]}]}]}]}]}]}]}]}]}]}], " ", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"12", " ", "--"}], "--"}], "--"}], "--"}], "--"}],
+                 "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+         "--"}], "--"}], "--"}]}], "-"}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"Professional", " ", "peer"}], "-", 
+     RowBox[{"review", " ", "summary", " ", "table"}]}], 
+    "                                ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}], " ", "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"summaryDataset", "=", 
+     RowBox[{"Dataset", "[", 
+      RowBox[{"{", "\[IndentingNewLine]", "  ", 
+       RowBox[{
+        RowBox[{"<|", "\[IndentingNewLine]", "    ", 
+         RowBox[{
+          
+          RowBox[{"\"\<Claim\>\"", 
+           "->", "\"\<Original OPF trivial vacuum is indefinite\>\""}], ",", 
+          "\[IndentingNewLine]", "    ", 
+          RowBox[{"\"\<Status\>\"", "->", "\"\<Computed\>\""}], ",", 
+          "\[IndentingNewLine]", "    ", 
+          
+          RowBox[{"\"\<Result\>\"", "->", 
+           "hessianOriginalVacuumEigenvalues"}]}], "\[IndentingNewLine]", 
+         "  ", "|>"}], ",", "\[IndentingNewLine]", "  ", 
+        RowBox[{"<|", "\[IndentingNewLine]", "    ", 
+         RowBox[{
+          
+          RowBox[{"\"\<Claim\>\"", 
+           "->", "\"\<Modified vacuum stationarity condition\>\""}], ",", 
+          "\[IndentingNewLine]", "    ", 
+          RowBox[{"\"\<Status\>\"", "->", "\"\<Computed\>\""}], ",", 
+          "\[IndentingNewLine]", "    ", 
+          RowBox[{"\"\<Result\>\"", "->", "lambdaSigmaCondition"}]}], 
+         "\[IndentingNewLine]", "  ", "|>"}], ",", "\[IndentingNewLine]", 
+        "  ", 
+        RowBox[{"<|", "\[IndentingNewLine]", "    ", 
+         RowBox[{
+          
+          RowBox[{"\"\<Claim\>\"", 
+           "->", "\"\<Modified vacuum Hessian exact form\>\""}], ",", 
+          "\[IndentingNewLine]", "    ", 
+          RowBox[{"\"\<Status\>\"", "->", "\"\<Computed\>\""}], ",", 
+          "\[IndentingNewLine]", "    ", 
+          RowBox[{"\"\<Result\>\"", "->", "hessianStabVacuum"}]}], 
+         "\[IndentingNewLine]", "  ", "|>"}], ",", "\[IndentingNewLine]", 
+        "  ", 
+        RowBox[{"<|", "\[IndentingNewLine]", "    ", 
+         RowBox[{
+          
+          RowBox[{"\"\<Claim\>\"", 
+           "->", "\"\<Positive semidefinite vacuum with symmetry zero mode \
+exists\>\""}], ",", "\[IndentingNewLine]", "    ", 
+          RowBox[{"\"\<Status\>\"", "->", "\"\<Computed\>\""}], ",", 
+          "\[IndentingNewLine]", "    ", 
+          RowBox[{"\"\<Result\>\"", "->", 
+           RowBox[{"<|", 
+            RowBox[{
+             
+             RowBox[{"\"\<Parameters\>\"", "->", 
+              "exampleSemidefiniteParameters"}], ",", 
+             
+             RowBox[{"\"\<Eigenvalues\>\"", "->", 
+              "exampleSemidefiniteEigenvalues"}]}], "|>"}]}]}], 
+         "\[IndentingNewLine]", "  ", "|>"}], ",", "\[IndentingNewLine]", 
+        "  ", 
+        RowBox[{"<|", "\[IndentingNewLine]", "    ", 
+         RowBox[{
+          
+          RowBox[{"\"\<Claim\>\"", 
+           "->", "\"\<Strictly positive-definite vacuum exists\>\""}], ",", 
+          "\[IndentingNewLine]", "    ", 
+          RowBox[{"\"\<Status\>\"", "->", "\"\<Computed\>\""}], ",", 
+          "\[IndentingNewLine]", "    ", 
+          RowBox[{"\"\<Result\>\"", "->", 
+           RowBox[{"<|", 
+            RowBox[{
+             
+             RowBox[{"\"\<Parameters\>\"", "->", 
+              "examplePositiveDefiniteParameters"}], ",", 
+             
+             RowBox[{"\"\<Eigenvalues\>\"", "->", 
+              "examplePositiveDefiniteEigenvalues"}]}], "|>"}]}]}], 
+         "\[IndentingNewLine]", "  ", "|>"}]}], "\[IndentingNewLine]", "}"}], 
+      "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   "summaryDataset", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"-", " ", "Section"}]}]}]}]}]}]}]}]}]}]}]}]}]}], " ", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"13", " ", "--"}], "--"}], "--"}], "--"}], "--"}],
+                 "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+         "--"}], "--"}], "--"}]}], "-"}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"Final", " ", "exact", " ", "statements"}], 
+    "                                                  ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}], " ", "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"finalStatements", "=", 
+     RowBox[{"<|", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"\"\<The original OPF vacuum at {0,1,0} is a saddle\>\"", "->",
+         "hessianOriginalVacuumEigenvalues"}], ",", "\[IndentingNewLine]", 
+       "  ", 
+       RowBox[{"\"\<The modified OPF vacuum at {v\[Rho],0,0} is stationary \
+iff \[Lambda]\[Sigma] = -v\[Rho]/2\>\"", "->", "lambdaSigmaCondition"}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{"\"\<The modified Hessian is positive semidefinite with only \
+an r-sector zero mode when the rho-sigma block is positive definite and vr = \
+1/Sqrt[2 \[Lambda]r]\>\"", "->", "\[IndentingNewLine]", "    ", 
+        RowBox[{"FullSimplify", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"principalMinor1", ">", "0"}], ",", 
+            RowBox[{"principalMinor2", ">", "0"}], ",", 
+            RowBox[{"vr", "==", 
+             RowBox[{"1", "/", 
+              RowBox[{"Sqrt", "[", 
+               RowBox[{"2", " ", "\[Lambda]r"}], "]"}]}]}]}], "}"}], ",", 
+          RowBox[{"Assumptions", "->", "$Assumptions"}]}], "]"}]}], ",", 
+       "\[IndentingNewLine]", "  ", 
+       RowBox[{"\"\<The modified Hessian is fully positive definite when the \
+rho-sigma block is positive definite and vr^2 < 1/(2 \[Lambda]r)\>\"", "->", 
+        "\[IndentingNewLine]", "    ", 
+        RowBox[{"FullSimplify", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"principalMinor1", ">", "0"}], ",", 
+            RowBox[{"principalMinor2", ">", "0"}], ",", 
+            RowBox[{
+             RowBox[{"vr", "^", "2"}], "<", 
+             RowBox[{"1", "/", 
+              RowBox[{"(", 
+               RowBox[{"2", " ", "\[Lambda]r"}], ")"}]}]}]}], "}"}], ",", 
+          RowBox[{"Assumptions", "->", "$Assumptions"}]}], "]"}]}]}], 
+      "\[IndentingNewLine]", "|>"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]",
+    "finalStatements"}]}]], "Input",ExpressionUUID->"ca2b508a-6d4e-1349-b932-\
+aa387e5a88c7"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"e7f4bd31-c1ca-d249-9138-cafd7b799b27"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["What is new and valuable here", "Section",ExpressionUUID->"cb447ab5-a4b2-b04a-94be-9c9ff831946b"],
+
+Cell["\<\
+This refined notebook does more than repeat the original linear audit. It \
+closes the critical mathematical gap: \
+\>", "Text",ExpressionUUID->"f42c336e-ce62-e44c-9695-cc60f9d61fd1"],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+1. It proves the original OPF vacuum is not viable as a stable ground state\
+\>", "Subsection",ExpressionUUID->"000ee4e3-d5e3-9440-8116-4e773e422da0"],
+
+Cell["\<\
+This is retained exactly from the verified Test 3 structure. \
+\>", "Text",ExpressionUUID->"da136129-b023-ac47-9cff-499a0daee880"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+2. It constructs a mathematically controlled modified OPF potential\
+\>", "Subsection",ExpressionUUID->"a70b96e4-e2b3-9b46-a011-4d8b4c1646d7"],
+
+Cell[TextData[{
+ "The reparameterization ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"\[Chi]", "\[LongEqual]", 
+         SuperscriptBox[
+          StyleBox["e", "TI"], "\[Sigma]"]}], TraditionalForm], 
+     "errors" -> {}, "input" -> "\\chi=e^{\\sigma}", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "c65cce02-a7b1-a944-a68e-438645993ef1"],
+ " preserves positivity and removes ambiguity in the logarithmic sector. "
+}], "Text",ExpressionUUID->"0eb72845-4dbf-e64c-b192-bbc7bc046429"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["3. It derives the exact stationarity condition", "Subsection",ExpressionUUID->"21a7ea9d-ee69-5d4c-9087-b2deb8a74c66"],
+
+Cell[TextData[{
+ "The relation ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox["\[Lambda]", "\[Sigma]"], "\[LongEqual]", "-", 
+         FractionBox[
+          SubscriptBox[
+           StyleBox["v", "TI"], "\[Rho]"], "2"]}], TraditionalForm], 
+     "errors" -> {}, "input" -> "\\lambda_\\sigma=-\\frac{v_\\rho}{2}", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "8b174f32-6b6f-2f4a-a5c1-8499fdee30ab"],
+ "is not asserted. It is solved directly from the gradient equations. "
+}], "Text",ExpressionUUID->"8b5538e2-07f0-4f41-8711-bf22c401b70e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["4. It derives the exact Hessian and principal-minor criteria", \
+"Subsection",ExpressionUUID->"d1101713-cf40-7d44-8dc7-f458ad262b93"],
+
+Cell["\<\
+The positivity conditions are expressed in closed form, suitable for peer \
+review. \
+\>", "Text",ExpressionUUID->"5049a2fd-3c26-1846-bfee-03d6782cfa17"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+5. It proves existence of both semidefinite and positive-definite vacua\
+\>", "Subsection",ExpressionUUID->"bf2b1e77-b799-8445-905d-c3cdfa9e448d"],
+
+Cell["\<\
+The notebook includes explicit parameter sets that evaluate to exact Hessians \
+and exact eigenvalues. \
+\>", "Text",ExpressionUUID->"7a19076e-3ddd-f144-b512-62be672859db"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"9f06dc4a-7c65-f84b-b777-e4e42928d2b5"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Structural interpretation, carefully limited to computed facts\
+\>", "Section",ExpressionUUID->"6b0cef7f-3052-684d-90f3-b67c330bb45e"],
+
+Cell[CellGroupData[{
+
+Cell["Computed result A", "Subsection",ExpressionUUID->"fcdd2c23-97a2-b748-a69f-3a667dcc4f0b"],
+
+Cell["\<\
+The original OPF mixed sector has one negative curvature direction, so the \
+trivial vacuum is structurally unstable. \
+\>", "Text",ExpressionUUID->"dc0067d5-8898-5d42-9248-33c4e0e34371"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Computed result B", "Subsection",ExpressionUUID->"cdc7359a-18ab-234e-ab52-847509d5f55e"],
+
+Cell[TextData[{
+ "The modified OPF potential can move the vacuum to a nontrivial \
+information-filled configuration ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"\[Rho]", "\[LongEqual]", 
+         SubscriptBox[
+          StyleBox["v", "TI"], "\[Rho]"]}], TraditionalForm], "errors" -> {}, 
+     "input" -> "\\rho=v_\\rho", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "4ae809e8-f75d-3547-a56b-0f4e21b5e353"],
+ " while maintaining ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"\[Chi]", "\[LongEqual]", 
+         SuperscriptBox[
+          StyleBox["e", "TI"], "\[Sigma]"], ">", "0"}], TraditionalForm], 
+     "errors" -> {}, "input" -> "\\chi=e^\\sigma>0", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "9c8c7b8b-db4c-7545-aba9-fef41ff0927d"],
+ ". "
+}], "Text",ExpressionUUID->"710bccd0-2969-274b-bb4b-36ff8653d745"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Computed result C", "Subsection",ExpressionUUID->"6b39384b-eb4d-4441-899b-b13490fbf64b"],
+
+Cell[TextData[{
+ "The ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       StyleBox["r", "TI"], TraditionalForm], "errors" -> {}, "input" -> "r", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "afb377d7-cc08-7445-9ceb-2887bf9f4f17"],
+ " sector is algebraically separable at the vacuum and supports a clean \
+dichotomy: "
+}], "Text",ExpressionUUID->"844568f0-52b4-1046-8bd0-17b81f7ad606"],
+
+Cell[TextData[{
+ "exact zero mode when ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"2", "-", "4", 
+         SubscriptBox["\[Lambda]", 
+          StyleBox["r", "TI"]], 
+         SubsuperscriptBox[
+          StyleBox["v", "TI"], 
+          StyleBox["r", "TI"], "2"], "\[LongEqual]", "0"}], TraditionalForm], 
+     "errors" -> {}, "input" -> "2-4\\lambda_r v_r^2=0", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "94877b2d-74e5-a343-b63c-4fbc03846023"],
+ ","
+}], "Item",ExpressionUUID->"f440986f-eefd-714c-9971-1955a7e0f358"],
+
+Cell[TextData[{
+ "strictly massive when ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"2", "-", "4", 
+         SubscriptBox["\[Lambda]", 
+          StyleBox["r", "TI"]], 
+         SubsuperscriptBox[
+          StyleBox["v", "TI"], 
+          StyleBox["r", "TI"], "2"], ">", "0"}], TraditionalForm], 
+     "errors" -> {}, "input" -> "2-4\\lambda_r v_r^2>0", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "879cc02f-21de-f445-8b61-cf983353c81f"],
+ "."
+}], "Item",ExpressionUUID->"a761c9b9-a5f1-7f41-aeac-c94a82f1fa28"],
+
+Cell["\<\
+This is the precise mathematical form of the symmetry-zero-mode vs \
+lifted-mode distinction. \
+\>", "Text",ExpressionUUID->"20fa1abd-2a65-ec41-a773-db99c01fffd7"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Computed result D", "Subsection",ExpressionUUID->"ced7c9d7-53ca-3547-9900-2eb03f2d0e51"],
+
+Cell["The missing gap in Notebook 3 is therefore resolved: ", "Text",ExpressionUUID->"a66d6eb1-1aa1-cb4a-b7b4-d242689d54e9"],
+
+Cell[BoxData[GridBox[{
+   {
+    PaneBox[Cell[TextData[{
+      "the OPF framework ",
+      StyleBox["can",
+       FontWeight->Bold],
+      " be modified so that the relevant vacuum is not a saddle, but instead \
+has controlled semidefinite or definite curvature."
+     }],
+      Background->None,ExpressionUUID->"120acf6a-eca1-e948-9a1e-469fd756a1a4"],
+     BaseStyle->{"Text", FontColor -> LightDarkSwitched[
+         GrayLevel[0.35], 
+         GrayLevel[0.8602474]]},
+     ImageMargins->5,
+     ImageSize->{Full, Automatic}]}
+  },
+  AutoDelete->False,
+  GridBoxBackground->{"Columns" -> {{
+       LightDarkSwitched[
+        GrayLevel[1], 
+        GrayLevel[0.278317]]}}},
+  GridBoxDividers->{"ColumnsIndexed" -> {1 -> Directive[
+        LightDarkSwitched[
+         RGBColor[0.87, 0.94, 1], 
+         RGBColor[0.2491127, 0.3295188, 0.4231198]], 
+        AbsoluteThickness[4]]}, "Rows" -> {{False}}},
+  GridBoxItemSize->{
+   "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}]], "Text", \
+"BlockQuote",
+ Background->None,ExpressionUUID->"7214b362-ecee-4c42-925a-0825bfd80668"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"4a1d0797-db77-a948-bfc6-2965179573bd"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Recommended next notebook after this one", "Section",ExpressionUUID->"5ba32a7c-ad84-6846-b009-2fe15184292d"],
+
+Cell["The mathematically justified next step is: ", "Text",ExpressionUUID->"56f33c04-0d44-524c-8e7e-f269865198f6"],
+
+Cell[CellGroupData[{
+
+Cell["Notebook 5A \[LongDash] Nonlinear Soliton Audit", "Subsection",ExpressionUUID->"e07228ce-a000-1f44-98fd-3d3dbd439237"],
+
+Cell["\<\
+Use the stabilized potential from this notebook, reduce to a 1D static \
+sector, and test whether finite-energy localized solutions exist.\
+\>", "Text",ExpressionUUID->"a3b30ccb-586b-3444-8728-6cd12de0e6cc"],
+
+Cell["\<\
+That is the correct place to determine whether OPF supports stable \
+particle-like structures rather than only stable vacua. \
+\>", "Text",ExpressionUUID->"c67fb211-856d-cc4c-b4f3-54aecd1c2942"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"57c8fb73-35b6-134f-b0ee-c346a8841846"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Peer-review readiness notes", "Section",ExpressionUUID->"b2fe5f0c-0e5c-de42-b55b-698d9f29aead"],
+
+Cell["\<\
+This notebook is suitable as an appendix or core derivation note because it: \
+\>", "Text",ExpressionUUID->"5abdf998-af32-0841-b6ff-862ecd0c2794"],
+
+Cell["clearly separates computed results from interpretation,", "Item",ExpressionUUID->"b0ae3698-5ff6-3a40-909c-6b7a5effb731"],
+
+Cell["uses exact symbolic derivation,", "Item",ExpressionUUID->"69bb6f97-1791-5244-9ee5-5f848e35cc4e"],
+
+Cell["avoids unsupported measurement-operator claims,", "Item",ExpressionUUID->"66579d4f-1cf1-b144-a6ad-12f1f08f475d"],
+
+Cell["gives explicit algebraic conditions for stability,", "Item",ExpressionUUID->"9999a6c3-f6c7-7b41-b8b2-e55ceb68a540"],
+
+Cell["includes exact example parameter sets verifying the claims.", "Item",ExpressionUUID->"449df4a1-2949-9c49-85a8-cba83fa05633"],
+
+Cell["\<\
+If desired, the next refinement should format this into a paper-style \
+notebook with proposition/lemma structure and a notation table.\
+\>", "Text",ExpressionUUID->"4d37376a-5989-5841-b849-4b3107996ca9"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{999.75, 936.75},
+WindowMargins->{{901.5, Automatic}, {299.25, Automatic}},
+FrontEndVersion->"15.0 for Microsoft Windows (64-bit) (May 19, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"cd993929-1dcb-4d4a-835a-a8ef1dbd6568"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 141, 1, 157, "Title",ExpressionUUID->"d80683e6-180a-4c40-89bb-32853ddc6a43"],
+Cell[CellGroupData[{
+Cell[742, 27, 81, 0, 66, "Section",ExpressionUUID->"ca1bb029-716d-0845-b058-adbe4429045b"],
+Cell[826, 29, 442, 9, 55, "Text",ExpressionUUID->"d4fd94b6-4e8c-544e-b565-b5e992849eef"],
+Cell[1271, 40, 194, 5, 33, "Text",ExpressionUUID->"d24f02ad-d041-bd46-a41a-84c5a1582ee0"],
+Cell[1468, 47, 184, 5, 33, "Text",ExpressionUUID->"09fb152e-9102-9849-af5e-62a91eb95364"],
+Cell[1655, 54, 252, 5, 33, "Text",ExpressionUUID->"5996fc9d-a001-7147-81e5-c97bfcde3491"],
+Cell[1910, 61, 596, 20, 48, "Text",ExpressionUUID->"0d987f03-d897-9641-9b5d-b61a1973a86d"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2543, 86, 120, 0, 66, "Section",ExpressionUUID->"c18853e0-558c-b64f-8dea-d0ca0fbf1bc6"],
+Cell[CellGroupData[{
+Cell[2688, 90, 99, 0, 53, "Subsection",ExpressionUUID->"2b0e048a-c9a8-864c-9ca5-f354eafeb013"],
+Cell[2790, 92, 2287, 59, 70, "Text",ExpressionUUID->"ef5fdd82-cbbf-8b46-aa11-c8188267ac55"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5114, 156, 101, 0, 53, "Subsection",ExpressionUUID->"c607c55f-27f5-514f-9196-6b4992d6ab32"],
+Cell[5218, 158, 6148, 155, 145, "Text",ExpressionUUID->"9de2e7a7-2f8c-9b4b-a8d4-e6af9d9f3a44"],
+Cell[11369, 315, 1015, 27, 35, "Item",ExpressionUUID->"100c2ca4-c501-d747-8719-ba4141cf9757"],
+Cell[12387, 344, 1275, 34, 33, "Text",ExpressionUUID->"393f6abc-350f-8a4a-858a-f31e5a5256c2"],
+Cell[13665, 380, 1452, 39, 50, "Item",ExpressionUUID->"acd8cebc-7185-1e42-af6b-471c1a1dc003"],
+Cell[15120, 421, 2355, 58, 70, "Text",ExpressionUUID->"f84ee56d-3c13-d04e-b1b3-57c0aa90434e"],
+Cell[17478, 481, 1100, 27, 65, "Text",ExpressionUUID->"92708753-b0af-1d44-a054-a383a8608211"],
+Cell[18581, 510, 596, 20, 48, "Text",ExpressionUUID->"5c2e830b-114a-5741-a513-eb7f7b3da683"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[19226, 536, 87, 0, 66, "Section",ExpressionUUID->"cd6c083f-bb78-2545-8788-3009a9dd0521"],
+Cell[19316, 538, 83172, 2195, 8514, "Input",ExpressionUUID->"ca2b508a-6d4e-1349-b932-aa387e5a88c7"],
+Cell[102491, 2735, 596, 20, 70, "Text",ExpressionUUID->"e7f4bd31-c1ca-d249-9138-cafd7b799b27"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[103124, 2760, 103, 0, 70, "Section",ExpressionUUID->"cb447ab5-a4b2-b04a-94be-9c9ff831946b"],
+Cell[103230, 2762, 193, 3, 70, "Text",ExpressionUUID->"f42c336e-ce62-e44c-9695-cc60f9d61fd1"],
+Cell[CellGroupData[{
+Cell[103448, 2769, 160, 2, 70, "Subsection",ExpressionUUID->"000ee4e3-d5e3-9440-8116-4e773e422da0"],
+Cell[103611, 2773, 140, 2, 70, "Text",ExpressionUUID->"da136129-b023-ac47-9cff-499a0daee880"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[103788, 2780, 152, 2, 70, "Subsection",ExpressionUUID->"a70b96e4-e2b3-9b46-a011-4d8b4c1646d7"],
+Cell[103943, 2784, 562, 12, 70, "Text",ExpressionUUID->"0eb72845-4dbf-e64c-b192-bbc7bc046429"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[104542, 2801, 123, 0, 70, "Subsection",ExpressionUUID->"21a7ea9d-ee69-5d4c-9087-b2deb8a74c66"],
+Cell[104668, 2803, 644, 15, 70, "Text",ExpressionUUID->"8b5538e2-07f0-4f41-8711-bf22c401b70e"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[105349, 2823, 139, 1, 70, "Subsection",ExpressionUUID->"d1101713-cf40-7d44-8dc7-f458ad262b93"],
+Cell[105491, 2826, 163, 3, 70, "Text",ExpressionUUID->"5049a2fd-3c26-1846-bfee-03d6782cfa17"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[105691, 2834, 156, 2, 70, "Subsection",ExpressionUUID->"bf2b1e77-b799-8445-905d-c3cdfa9e448d"],
+Cell[105850, 2838, 182, 3, 70, "Text",ExpressionUUID->"7a19076e-3ddd-f144-b512-62be672859db"],
+Cell[106035, 2843, 596, 20, 70, "Text",ExpressionUUID->"9f06dc4a-7c65-f84b-b777-e4e42928d2b5"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[106680, 2869, 144, 2, 70, "Section",ExpressionUUID->"6b0cef7f-3052-684d-90f3-b67c330bb45e"],
+Cell[CellGroupData[{
+Cell[106849, 2875, 94, 0, 70, "Subsection",ExpressionUUID->"fcdd2c23-97a2-b748-a69f-3a667dcc4f0b"],
+Cell[106946, 2877, 197, 3, 70, "Text",ExpressionUUID->"dc0067d5-8898-5d42-9248-33c4e0e34371"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[107180, 2885, 94, 0, 70, "Subsection",ExpressionUUID->"cdc7359a-18ab-234e-ab52-847509d5f55e"],
+Cell[107277, 2887, 971, 23, 70, "Text",ExpressionUUID->"710bccd0-2969-274b-bb4b-36ff8653d745"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[108285, 2915, 94, 0, 70, "Subsection",ExpressionUUID->"6b39384b-eb4d-4441-899b-b13490fbf64b"],
+Cell[108382, 2917, 454, 11, 70, "Text",ExpressionUUID->"844568f0-52b4-1046-8bd0-17b81f7ad606"],
+Cell[108839, 2930, 601, 15, 70, "Item",ExpressionUUID->"f440986f-eefd-714c-9971-1955a7e0f358"],
+Cell[109443, 2947, 591, 15, 70, "Item",ExpressionUUID->"a761c9b9-a5f1-7f41-aeac-c94a82f1fa28"],
+Cell[110037, 2964, 173, 3, 70, "Text",ExpressionUUID->"20fa1abd-2a65-ec41-a773-db99c01fffd7"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[110247, 2972, 94, 0, 70, "Subsection",ExpressionUUID->"ced7c9d7-53ca-3547-9900-2eb03f2d0e51"],
+Cell[110344, 2974, 124, 0, 70, "Text",ExpressionUUID->"a66d6eb1-1aa1-cb4a-b7b4-d242689d54e9"],
+Cell[110471, 2976, 1077, 29, 70, "Text",ExpressionUUID->"7214b362-ecee-4c42-925a-0825bfd80668"],
+Cell[111551, 3007, 596, 20, 70, "Text",ExpressionUUID->"4a1d0797-db77-a948-bfc6-2965179573bd"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[112196, 3033, 114, 0, 70, "Section",ExpressionUUID->"5ba32a7c-ad84-6846-b009-2fe15184292d"],
+Cell[112313, 3035, 114, 0, 70, "Text",ExpressionUUID->"56f33c04-0d44-524c-8e7e-f269865198f6"],
+Cell[CellGroupData[{
+Cell[112452, 3039, 124, 0, 70, "Subsection",ExpressionUUID->"e07228ce-a000-1f44-98fd-3d3dbd439237"],
+Cell[112579, 3041, 217, 3, 70, "Text",ExpressionUUID->"a3b30ccb-586b-3444-8728-6cd12de0e6cc"],
+Cell[112799, 3046, 204, 3, 70, "Text",ExpressionUUID->"c67fb211-856d-cc4c-b4f3-54aecd1c2942"],
+Cell[113006, 3051, 596, 20, 70, "Text",ExpressionUUID->"57c8fb73-35b6-134f-b0ee-c346a8841846"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[113651, 3077, 101, 0, 70, "Section",ExpressionUUID->"b2fe5f0c-0e5c-de42-b55b-698d9f29aead"],
+Cell[113755, 3079, 156, 2, 70, "Text",ExpressionUUID->"5abdf998-af32-0841-b6ff-862ecd0c2794"],
+Cell[113914, 3083, 126, 0, 70, "Item",ExpressionUUID->"b0ae3698-5ff6-3a40-909c-6b7a5effb731"],
+Cell[114043, 3085, 102, 0, 70, "Item",ExpressionUUID->"69bb6f97-1791-5244-9ee5-5f848e35cc4e"],
+Cell[114148, 3087, 118, 0, 70, "Item",ExpressionUUID->"66579d4f-1cf1-b144-a6ad-12f1f08f475d"],
+Cell[114269, 3089, 121, 0, 70, "Item",ExpressionUUID->"9999a6c3-f6c7-7b41-b8b2-e55ceb68a540"],
+Cell[114393, 3091, 130, 0, 70, "Item",ExpressionUUID->"449df4a1-2949-9c49-85a8-cba83fa05633"],
+Cell[114526, 3093, 214, 3, 70, "Text",ExpressionUUID->"4d37376a-5989-5841-b849-4b3107996ca9"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

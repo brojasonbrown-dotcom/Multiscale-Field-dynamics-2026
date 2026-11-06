@@ -1,0 +1,17 @@
+# 4-Positive-Definite Vacuum Design and Stable Dispersion Prototype.nb  (13 cells)
+   1 [Title] OPF Prediction Test 4  --  Fully Audited, Corrected, and Complete
+   2 [Text] This notebook is a fully audited and runnable Notebook 4. It is designed to close the logical gaps between Notebook 3 
+and the stabilized-vacuum analysis while keeping a strict distinction 
+between:
+   3 [Item] Computed results: derived from the implemented action/potential
+   4 [Item] Conditional results: true under explicit assumptions
+   5 [Item] Postulated ideas: interpretive extensions not yet derived from the action
+   6 [Text] It also audits a key issue in the earlier draft of Notebook 4:
+   7 [Text] several quoted Hessian entries and threshold formulas only hold for a specific simplified ansatz and must be checked against the actual implemented potential.f59cbb37-1422-e641-80f7-08198e101953TextCo ...
+   8 [unknown] several quoted Hessian entries and threshold formulas only hold for a specific simplified ansatz and must be checked against the actual implemented potential.
+   9 [Text] This notebook therefore derives everything directly from the chosen 
+stabilized potential.
+  10 [Text] Spacer1Spacer1ColumnsRowsColumnsRowsGrid
+  11 [Section] Design choices used here
+  12 [unknown] We adopt the stabilized local potential suggested by your framework:
+  13 [unknown] 

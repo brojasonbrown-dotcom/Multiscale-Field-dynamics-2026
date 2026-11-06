@@ -1,0 +1,29 @@
+# 2-Energy and linear stability.nb  (27 cells)
+   1 [Title] OPF Prediction Test 2  --  Energy  and Linear Stability
+   2 [Text] This notebook is a corrected, complete, and runnable version of the audit. It replaces placeholder PrintLinkpaclet:ref/Print statements with verified outputs derived from evaluation and fixes the quad ...
+   3 [Section] Executive summary
+   4 [Text] The supplied draft was not yet complete/accurate as written, because its Section 7 quadratic expansion dropped all 
+derivative terms. That happened because fields were substituted as \[CurlyEpsilon] u ...
+   5 [InlineCode] \[CurlyEpsilon] u[...]eff80c64-b627-a14f-95d8-2a7a16e99f20
+   6 [unknown] \[CurlyEpsilon] u[...]
+   7 [InlineCode] 1+\[CurlyEpsilon] v[...]77b19a07-78c6-3749-b38e-246048e6b571
+   8 [unknown] 1+\[CurlyEpsilon] v[...]
+   9 [InlineCode] \[CurlyEpsilon] w[...]d712e480-7900-b14e-b3c2-29e8c2b68763
+  10 [unknown] \[CurlyEpsilon] w[...]
+  11 [Input] -(u[t,x,y,z] v[t,x,y,z])-w[t,x,y,z]^2
+  12 [Output] -u[t,x,y,z] v[t,x,y,z]-w[t,x,y,z]2
+  13 [Text] which is incorrect for a linear-stability audit.
+  14 [Text] The corrected notebook below computes:
+  15 [Item] the positive-sign canonical momenta,
+  16 [Item] the Hamiltonian density,
+  17 [Item] the exact vacuum energy,
+  18 [Item] the correct quadratic Lagrangian and Hamiltonian,
+  19 [Item] the vacuum Hessian and its eigenvalues,
+  20 [Item] the linearized Euler\[Dash]Lagrange equations,
+  21 [Item] the plane-wave stiffness matrix and dispersion roots,
+  22 [Item] the critical threshold and mode ratios.
+  23 [Text] Spacer1Spacer1ColumnsRowsColumnsRowsGrid
+  24 [Section] Corrected and professional runnable notebook
+  25 [Input] (* OPF Prediction Test 2  --  Corrected Energy Functional, Canonical Structure, and Linear Stability Audit *)\[IndentingNewLine]\[IndentingNewLine](* Section 1 : kernel setup *)\[IndentingNewLine]Clea ...
+  26 [Print] "[S1] Setup complete."
+  27 [unknown] "[S2] L = "\[InvisibleSpace]12 \[Mu] (r(1,0,0,0)(t,x,y,z)2c2-r(0,0,0,1)(t,x,y,z)2-r(0,0,1,0)(t,x,y,z)2-r(0,1,0,0)(t,x,y,z)2)+12 \[Alpha] (\[Rho](1,0,0,0)(t,x,y,z)2c2-\[Rho](0,0,0,1)(t,x,y,z)2-\[Rho](0 ...

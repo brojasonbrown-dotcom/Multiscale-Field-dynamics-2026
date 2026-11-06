@@ -1,0 +1,3450 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[    139179,       3440]
+NotebookOptionsPosition[    106507,       2975]
+NotebookOutlinePosition[    106947,       2992]
+CellTagsIndexPosition[    106904,       2989]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["OPF Emergence Notebook", "Title",ExpressionUUID->"673c8972-228d-c442-b71c-db527fa267de"],
+
+Cell[CellGroupData[{
+
+Cell["Rigorous, corrected, and structured formulation", "Section",ExpressionUUID->"9dd84237-318d-b446-92d0-19e2182dc4de"],
+
+Cell[TextData[{
+ "This notebook reorganizes the supplied RHUFT/OPF material into a ",
+ StyleBox["clear separation",
+  FontWeight->Bold],
+ " of:"
+}], "Text",ExpressionUUID->"61e5ba9f-126c-1241-bdfb-377516bfc3ca"],
+
+Cell[TextData[{
+ "1. ",
+ StyleBox["Interpretive ontology",
+  FontWeight->Bold],
+ "2. ",
+ StyleBox["Mathematical definitions that are actually well posed",
+  FontWeight->Bold],
+ "3. ",
+ StyleBox["Derived equations that follow from the definitions",
+  FontWeight->Bold],
+ "4. ",
+ StyleBox["Test structures and surrogate observables",
+  FontWeight->Bold],
+ "5. ",
+ StyleBox["Open conjectures that are not yet derivations",
+  FontWeight->Bold],
+ "It preserves the intended ontology where possible, but it does ",
+ StyleBox["not",
+  FontWeight->Bold],
+ " promote interpretation into theorem. "
+}], "Text",ExpressionUUID->"e92115a5-b7ae-174e-a272-4890886cd123"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"e2949012-9d5e-bc40-b4cd-3478100180d2"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["1. Scope and status", "Title",ExpressionUUID->"4d9a4c38-be89-8e4e-9e84-74e2fcadcc25"],
+
+Cell[CellGroupData[{
+
+Cell["1.1 Epistemic labels", "Section",ExpressionUUID->"ac4f104a-bbe1-2642-81f4-6b5b23ea5d15"],
+
+Cell["We will use the following labels consistently: ", "Text",ExpressionUUID->"881a7519-945f-6846-96ec-5a58d80fb89c"],
+
+Cell[TextData[{
+ StyleBox["[M]",
+  FontWeight->Bold],
+ " mathematical definition or derived result"
+}], "Item",ExpressionUUID->"a016c9b6-5bdf-cb4a-b536-221aac14b851"],
+
+Cell[TextData[{
+ StyleBox["[I]",
+  FontWeight->Bold],
+ " interpretive or ontological statement"
+}], "Item",ExpressionUUID->"b781c620-0db0-ce42-8057-e92ee460ad34"],
+
+Cell[TextData[{
+ StyleBox["[C]",
+  FontWeight->Bold],
+ " conjecture / research direction"
+}], "Item",ExpressionUUID->"a06fb933-280d-5941-b846-6bffb0fd4c0d"],
+
+Cell[TextData[{
+ StyleBox["[T]",
+  FontWeight->Bold],
+ " experimentally testable surrogate"
+}], "Item",ExpressionUUID->"675307a0-d9da-a044-bafc-235840dc2228"],
+
+Cell[TextData[{
+ StyleBox["[OPEN]",
+  FontWeight->Bold],
+ " unresolved mathematical or physical issue"
+}], "Item",ExpressionUUID->"f86f22b6-2050-1a43-a320-2e5dbd8d5173"],
+
+Cell[TextData[{
+ StyleBox["[R]",
+  FontWeight->Bold],
+ " retracted or unsupported claim from prior drafts"
+}], "Item",ExpressionUUID->"a16dc333-efd1-f646-ade7-0a7b94e20b64"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["1.2 Core editorial principle", "Section",ExpressionUUID->"044ff154-9d99-c34e-bc97-054880de0677"],
+
+Cell[TextData[{
+ "A mathematical inconsistency in one realization does ",
+ StyleBox["not",
+  FontWeight->Bold],
+ " by itself refute an ontology."
+}], "Text",ExpressionUUID->"21b97d11-fc25-114b-b376-3940b9afb738"],
+
+Cell[TextData[{
+ "Conversely, an ontology is ",
+ StyleBox["not",
+  FontWeight->Bold],
+ " established as physics merely because a compatible-looking equation is \
+written."
+}], "Text",ExpressionUUID->"676c1d73-626d-3847-b89c-e882f825dffd"],
+
+Cell["A valid bridge requires: ", "Text",ExpressionUUID->"80c41b89-ae3f-044a-9086-0d1d05d4080d"],
+
+Cell["explicit state variables,", "Item",ExpressionUUID->"a596a243-d3b7-7340-82de-1a0716e136d2"],
+
+Cell["explicit dynamics,", "Item",ExpressionUUID->"6d103d95-3017-1b4b-b93e-d6351f748dc0"],
+
+Cell["explicit observables,", "Item",ExpressionUUID->"c923367a-cd19-1947-b301-46caafd38392"],
+
+Cell["reproducible derivations,", "Item",ExpressionUUID->"3c2e0c9a-a2ac-2849-bf0a-f5c64e13f58d"],
+
+Cell["and falsifiable consequences.", "Item",ExpressionUUID->"531e2080-9ceb-1f44-ba26-b26a2b88efef"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"0277fc5d-83b7-014c-9122-3686aae88998"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["2. Ontological layer separation", "Title",ExpressionUUID->"b72934ec-e15b-9d45-b10e-7844a9c717d0"],
+
+Cell[CellGroupData[{
+
+Cell["2.1 Layer 0: unmeasured potential [I]", "Section",ExpressionUUID->"db8fea87-caf2-7e4e-afcc-a93ec476bb94"],
+
+Cell["The intended OPF reading is: ", "Text",ExpressionUUID->"b0a4cfb6-5c9c-114c-b169-97e12538ad4b"],
+
+Cell[TextData[{
+ Cell[BoxData[Cell["0",
+   Background->None,ExpressionUUID->"1370883b-e61c-c148-8d33-8f7be033fb90"]], 
+  "InlineCode",ExpressionUUID->"8deae9f4-f3c1-b346-bb7a-d801804f9afe"],
+ " is ",
+ StyleBox["not",
+  FontWeight->Bold],
+ " measured emptiness,"
+}], "Item",ExpressionUUID->"50eb1720-cfc1-ff4e-bde4-e6eed6845f31"],
+
+Cell[TextData[{
+ "but ",
+ StyleBox["unresolved admissible potential",
+  FontWeight->Bold],
+ ","
+}], "Item",ExpressionUUID->"37559458-e6d3-3e42-bfd1-c592692b5198"],
+
+Cell["prior to stabilized distinction,", "Item",ExpressionUUID->"e0371b76-3886-4640-a825-ae2d29d62d4f"],
+
+Cell["and therefore prior to operational spacetime observables.", "Item",ExpressionUUID->"ea01f68b-8a72-a040-ada2-9f93a2be8694"],
+
+Cell["A careful mathematical surrogate is: ", "Text",ExpressionUUID->"390e55f0-b3df-b342-a1bb-4eeeb136c9a3"],
+
+Cell[TextData[{
+ "Layer 0 is represented ",
+ StyleBox["not",
+  FontWeight->Bold],
+ " as a measurable field configuration,"
+}], "Item",ExpressionUUID->"c04ca122-87eb-f143-a3b9-7ece37a3a2f7"],
+
+Cell[TextData[{
+ "but as a ",
+ StyleBox["boundary/limit class",
+  FontWeight->Bold],
+ " of admissible states for which no readout map has yet been applied."
+}], "Item",ExpressionUUID->"6b440342-7416-0d4d-95bd-4d0386abc443"],
+
+Cell["So in rigorous terms: ", "Text",ExpressionUUID->"45efad07-a16b-6045-be9f-422e1822d5a1"],
+
+Cell[BoxData[GridBox[{
+   {
+    PaneBox["\<\"Layer 0 is best treated as a pre-observable domain, not as \
+an ordinary physical vacuum solution.\"\>",
+     BaseStyle->{"Text", FontColor -> LightDarkSwitched[
+         GrayLevel[0.35], 
+         GrayLevel[0.8602474]]},
+     ImageMargins->5,
+     ImageSize->{Full, Automatic}]}
+  },
+  AutoDelete->False,
+  GridBoxBackground->{"Columns" -> {{
+       LightDarkSwitched[
+        GrayLevel[1], 
+        GrayLevel[0.278317]]}}},
+  GridBoxDividers->{"ColumnsIndexed" -> {1 -> Directive[
+        LightDarkSwitched[
+         RGBColor[0.87, 0.94, 1], 
+         RGBColor[0.2491127, 0.3295188, 0.4231198]], 
+        AbsoluteThickness[4]]}, "Rows" -> {{False}}},
+  GridBoxItemSize->{
+   "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}]], "Text", \
+"BlockQuote",
+ Background->None,ExpressionUUID->"d764e16b-9ea1-0b45-a5d7-af5602dcb2e9"],
+
+Cell["\<\
+This avoids the contradiction of assigning fully measured geometric \
+properties to a sector declared unmeasured. \
+\>", "Text",ExpressionUUID->"790fa962-3522-d24d-aedb-71e4d85ab891"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["2.2 Layer 1: self-coupled proto-field [I] + [M]", "Section",ExpressionUUID->"4aaa111d-3098-6d4c-977e-d7b7a4d12c50"],
+
+Cell["\<\
+The supplied corrected notebook suggests a three-field sector: \
+\>", "Text",ExpressionUUID->"af430af9-84ed-cf46-a02c-1fdbe7538060"],
+
+Cell[TextData[{
+ StyleBox["\[Rho]", "TI"],
+ " : information-density-like scalar"
+}], "Item",ExpressionUUID->"432059af-2e97-6d4d-9d97-b18c330925e7"],
+
+Cell[TextData[{
+ StyleBox["\[Chi]", "TI"],
+ " : complexity / admissibility scalar with domain ",
+ Cell[BoxData[Cell["\[Chi] > 0",
+   Background->None,ExpressionUUID->"f3fcbc06-ea2b-8342-a0b3-8c6049a672b9"]], 
+  "InlineCode",ExpressionUUID->"52ddbf8d-522c-c449-9f55-023dbde30e93"],
+ " because of ",
+ Cell[BoxData[
+  RowBox[{"Log", "[", "\[Chi]", "]"}]], "InlineWL", "Input",
+  ShowAutoStyles->True,
+  ShowSyntaxStyles->True,
+  LanguageCategory->"Input",
+  ShowStringCharacters->True,ExpressionUUID->
+  "f4a00ed1-87d8-1d42-aa30-d666662a2c8c"]
+}], "Item",ExpressionUUID->"fdfcf557-876f-ea4e-a2be-c4acf6c8af3a"],
+
+Cell[TextData[{
+ StyleBox["r", "TI"],
+ " : resolution / reflective coupling scalar"
+}], "Item",ExpressionUUID->"e2ee6ec8-6371-334b-a013-50187c35dfea"],
+
+Cell["Interpretively: ", "Text",ExpressionUUID->"a4748057-5c1b-4f42-b18d-c8632d05001d"],
+
+Cell[TextData[{
+ StyleBox["\[Rho]", "TI"],
+ " encodes distributable informational weight,"
+}], "Item",ExpressionUUID->"9576aea9-a160-534e-9f15-da6b11ab5764"],
+
+Cell[TextData[{
+ StyleBox["\[Chi]", "TI"],
+ " encodes structured complexity / admissibility,"
+}], "Item",ExpressionUUID->"f41b78ec-384a-2b48-817f-95803a4996b3"],
+
+Cell[TextData[{
+ StyleBox["r", "TI"],
+ " encodes reflective or measurement-relevant scale coupling."
+}], "Item",ExpressionUUID->"8bce68f6-59d1-664c-9d93-43ad62276cab"],
+
+Cell["\<\
+Mathematically, these should be treated as scalar fields on a chosen \
+background manifold. \
+\>", "Text",ExpressionUUID->"472902fe-e43b-ed46-8cbf-06733d318df4"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["2.3 Layer 2: stabilized readout sector [I] + [M]", "Section",ExpressionUUID->"2c7a5c76-69b9-7b47-ae59-9c673477075b"],
+
+Cell[TextData[{
+ "Physical reality in the OPF sense is not \[OpenCurlyDoubleQuote]everything \
+possible\[CloseCurlyDoubleQuote], but the ",
+ StyleBox["persistently maintained sector",
+  FontWeight->Bold],
+ " of Layer 1 that: "
+}], "Text",ExpressionUUID->"fec6cb2f-579a-5446-bcd9-30f66e7b1e99"],
+
+Cell["admits stable or metastable solutions,", "Item",ExpressionUUID->"edc88d6f-083d-d540-87cb-7251f1e18f38"],
+
+Cell["supports finite observables,", "Item",ExpressionUUID->"16119367-717b-1942-82e2-dcda6e571fea"],
+
+Cell["and survives under a measurement/readout map.", "Item",ExpressionUUID->"a656deec-f1a8-ec44-98e5-75e3d1a12e99"],
+
+Cell["Thus Layer 2 should be modeled as: ", "Text",ExpressionUUID->"c2a34ca0-3098-e043-a57f-4bd208904155"],
+
+Cell["a subspace of solutions,", "Item",ExpressionUUID->"4ee73bc9-94a1-4b40-a0ad-4269feb4f606"],
+
+Cell["\<\
+selected by regularity, stability, and persistence constraints,\
+\>", "Item",ExpressionUUID->"c52a9223-59c5-bf42-82b3-df6be7838c21"],
+
+Cell["together with explicit observable functionals.", "Item",ExpressionUUID->"c4c72723-f5c0-7e4e-9f40-beda4380a5bd"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"fb0786c7-9fc8-ad44-856b-2409952f8e51"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["3. Correct mathematical foundation", "Title",ExpressionUUID->"f710bac1-eb22-0b4c-9105-a7769e014845"],
+
+Cell[CellGroupData[{
+
+Cell["3.1 Background choice", "Section",ExpressionUUID->"a00ec3a8-b527-2240-8b37-cd9ac54cd9f4"],
+
+Cell["\<\
+A major ambiguity in the supplied notebook is the sign convention in \
+derivative terms.\
+\>", "Text",ExpressionUUID->"f4d40459-3a53-414d-9f4f-8cc5074c970b"],
+
+Cell[TextData[{
+ "If one writes all derivative squares with the same sign over coordinates ",
+ Cell[BoxData[Cell["{t, x, y, z}",
+   Background->None,ExpressionUUID->"a2269cf6-3000-db48-a566-e116ebaef76f"]], 
+  "InlineCode",ExpressionUUID->"5d462b6b-c05c-6048-9de2-9c690a637975"],
+ ", the operator is Euclidean/elliptic, ",
+ StyleBox["not",
+  FontWeight->Bold],
+ " relativistic."
+}], "Text",ExpressionUUID->"29398954-c75a-b241-814e-5770db5f0b0a"],
+
+Cell["We therefore separate two valid formulations. ", "Text",ExpressionUUID->"c9ea0eb4-66b7-b04d-b633-c06a20fbc936"],
+
+Cell[CellGroupData[{
+
+Cell["3.1.1 Euclidean variational model [M]", "Subsection",ExpressionUUID->"b46bc109-feed-f045-a23e-d8e02039a091"],
+
+Cell["Useful for: ", "Text",ExpressionUUID->"dc7cc271-e07a-6c43-80e2-5834ef5954fe"],
+
+Cell["stationarity,", "Item",ExpressionUUID->"57d10584-00f8-6640-a511-e687afbb20e9"],
+
+Cell["equilibrium structures,", "Item",ExpressionUUID->"c2964ca5-07b5-8a4e-97a3-aa65d2779d04"],
+
+Cell["instanton-like analysis,", "Item",ExpressionUUID->"02013583-c775-8f4b-b2b4-55360d50b1d7"],
+
+Cell["scale selection,", "Item",ExpressionUUID->"694a65b6-a1f1-924e-9753-b958ca63673c"],
+
+Cell["coarse-grained free-energy style reasoning.", "Item",ExpressionUUID->"5a4c6fdc-7efa-9e48-aacc-47915d059952"],
+
+Cell[TextData[{
+ "Use coordinates ",
+ Cell[BoxData[Cell["x^\[Mu]",
+   Background->None,ExpressionUUID->"a66094e1-0f8a-2948-bac2-72a02f19018a"]], 
+  "InlineCode",ExpressionUUID->"bd4b6e1c-d1e0-4643-9453-884fd67c51a7"],
+ " on a Riemannian manifold with Laplace operator ",
+ Cell[BoxData[Cell["\[CapitalDelta]",
+   Background->None,ExpressionUUID->"d1933d34-fe20-954f-8514-a8467763eaca"]], 
+  "InlineCode",ExpressionUUID->"bf288131-c390-b049-b18a-4a3ea300dd8c"],
+ ". "
+}], "Text",ExpressionUUID->"9acbe945-ad56-d341-8ea2-4b44c5a63072"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["3.1.2 Lorentzian dynamical model [M]", "Subsection",ExpressionUUID->"c00c9b56-2717-7048-bd8a-7e1a42f77eba"],
+
+Cell["Useful for: ", "Text",ExpressionUUID->"ffd113ca-63dd-6143-8691-d01a91559c24"],
+
+Cell["propagation,", "Item",ExpressionUUID->"b4c2c34b-0107-d943-8e9f-31c4817c3358"],
+
+Cell["dispersion,", "Item",ExpressionUUID->"f0520982-5fdf-4a4c-af83-a0902b972ff4"],
+
+Cell["oscillatory modes,", "Item",ExpressionUUID->"b4b35fa9-918b-8e40-a648-03c19e396791"],
+
+Cell["causal stability analysis.", "Item",ExpressionUUID->"7a2d9110-0cd8-c34a-a6f5-45187c5e6ff0"],
+
+Cell[TextData[{
+ "Use metric signature ",
+ Cell[BoxData[Cell["(+,-,-,-)",
+   Background->None,ExpressionUUID->"7b896166-5ded-8b45-9173-83399ff18677"]], 
+  "InlineCode",ExpressionUUID->"ee46fad4-6fd2-6246-92fe-e5c83f4a7877"],
+ " and the d'Alembertian ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"\[EmptySquare]", "\[LongEqual]", 
+         FractionBox["1", 
+          SuperscriptBox[
+           StyleBox["c", "TI"], "2"]], 
+         SubsuperscriptBox["\[PartialD]", 
+          StyleBox["t", "TI"], "2"], "-", 
+         SuperscriptBox["\[Del]", "2"], "."}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "\\Box = \\frac{1}{c^2}\\partial_t^2 - \\nabla^2.", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "3496cff4-2841-304c-9b03-06a763f7c3fa"],
+ "Any claim about frequencies, resonances, or dynamical emergence should use \
+the Lorentzian model, not the Euclidean one. "
+}], "Text",ExpressionUUID->"0ccace6a-911f-404b-9fe6-8a2bccf6e21b"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"c0e1cc5e-b184-e849-9bae-1753e7617a04"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["4. Minimal corrected OPF field action", "Title",ExpressionUUID->"76b872b3-e0f0-8242-9591-a3737af34f34"],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+4.1 Algebraic potential with mirrored / reflective coupling [M]\
+\>", "Section",ExpressionUUID->"a93a575e-06c4-b840-8860-c3d5eef6d13d"],
+
+Cell[TextData[{
+ "To capture the intended ideas while remaining mathematically explicit, \
+define the local potential ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         StyleBox["V", "TI"], 
+         RowBox[{"(", 
+           RowBox[{"\[Rho]", ",", "\[Chi]", ",", 
+             StyleBox["r", "TI"]}], ")"}], "\[LongEqual]", "-", "\[Rho]", 
+         "log", "\[Chi]", "-", "\[Chi]", 
+         SuperscriptBox[
+          StyleBox["r", "TI"], "2"], "+", 
+         SubscriptBox[
+          StyleBox["U", "TI"], 
+          StyleBox["stab", FontSlant -> "Plain"]], 
+         RowBox[{"(", 
+           RowBox[{"\[Rho]", ",", "\[Chi]", ",", 
+             StyleBox["r", "TI"]}], ")"}], ",    ", "\[Chi]", ">", "0."}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "V(\\rho,\\chi,r) = -\\rho \\log \\chi - \\chi r^2 + U_{\\mathrm{stab}}(\
+\\rho,\\chi,r), \\qquad \\chi > 0.", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "bd2642f0-dc30-a24b-933b-f4716fd14e7e"],
+ "where ",
+ Cell[BoxData[Cell["U_stab",
+   Background->None,ExpressionUUID->"bd6c23c2-8bdd-6d4b-a243-18c5bfeb7172"]], 
+  "InlineCode",ExpressionUUID->"96713239-f63c-394a-beef-b13ff4025ad4"],
+ " is required because the raw term alone does ",
+ StyleBox["not",
+  FontWeight->Bold],
+ " generically provide a bounded-below stable vacuum."
+}], "Text",ExpressionUUID->"7f7d1d0e-d86f-da44-a565-5285b87846ff"],
+
+Cell[TextData[{
+ "A minimal stabilizing choice is ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox[
+          StyleBox["U", "TI"], 
+          StyleBox["stab", FontSlant -> "Plain"]], 
+         RowBox[{"(", 
+           RowBox[{"\[Rho]", ",", "\[Chi]", ",", 
+             StyleBox["r", "TI"]}], ")"}], "\[LongEqual]", 
+         FractionBox[
+          SubscriptBox["\[Lambda]", "\[Rho]"], "4"], 
+         SuperscriptBox[
+          RowBox[{"(", 
+            RowBox[{"\[Rho]", "-", 
+              SubscriptBox["\[Rho]", "0"]}], ")"}], "4"], "+", 
+         FractionBox[
+          SubscriptBox["\[Lambda]", "\[Chi]"], "4"], 
+         SuperscriptBox[
+          RowBox[{"(", 
+            RowBox[{"\[Chi]", "-", "1"}], ")"}], "4"], "+", 
+         FractionBox[
+          SubscriptBox["\[Lambda]", 
+           StyleBox["r", "TI"]], "4"], 
+         SuperscriptBox[
+          StyleBox["r", "TI"], "4"], "+", 
+         FractionBox[
+          SubsuperscriptBox[
+           StyleBox["m", "TI"], "\[Rho]", "2"], "2"], 
+         SuperscriptBox[
+          RowBox[{"(", 
+            RowBox[{"\[Rho]", "-", 
+              SubscriptBox["\[Rho]", "0"]}], ")"}], "2"], "+", 
+         FractionBox[
+          SubsuperscriptBox[
+           StyleBox["m", "TI"], "\[Chi]", "2"], "2"], 
+         SuperscriptBox[
+          RowBox[{"(", 
+            RowBox[{"\[Chi]", "-", "1"}], ")"}], "2"], "+", 
+         FractionBox[
+          SubsuperscriptBox[
+           StyleBox["m", "TI"], 
+           StyleBox["r", "TI"], "2"], "2"], 
+         SuperscriptBox[
+          StyleBox["r", "TI"], "2"], ","}], TraditionalForm], "errors" -> {}, 
+     "input" -> 
+     "U_{\\mathrm{stab}}(\\rho,\\chi,r) = \
+\\frac{\\lambda_\\rho}{4}(\\rho-\\rho_0)^4 + \
+\\frac{\\lambda_\\chi}{4}(\\chi-1)^4 + \\frac{\\lambda_r}{4}r^4 + \
+\\frac{m_\\rho^2}{2}(\\rho-\\rho_0)^2 + \\frac{m_\\chi^2}{2}(\\chi-1)^2 + \
+\\frac{m_r^2}{2}r^2,", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "8d7572d1-a321-fd40-a4cd-f7296d155f46"],
+ "with positive parameters chosen so the Hessian at the intended background \
+is positive definite."
+}], "Text",ExpressionUUID->"70bd9374-1543-ee40-8fee-23c010b2fca2"],
+
+Cell["\<\
+This accomplishes something the earlier raw algebraic form does not: it \
+creates a controllable stabilized sector. \
+\>", "Text",ExpressionUUID->"7e940afd-eeb4-5541-a800-41e982e17e91"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["4.2 Interpretive reading of the mirrored field [I]", "Section",ExpressionUUID->"5a6ce9a8-2a96-8445-a706-b7b1fd19ed5b"],
+
+Cell["\<\
+A careful formal surrogate for the user\[CloseCurlyQuote]s \
+\[OpenCurlyDoubleQuote]measurement is fully reflected\[CloseCurlyDoubleQuote] \
+idea is: \
+\>", "Text",ExpressionUUID->"9da3149e-1884-c44a-ab70-a615db5598d6"],
+
+Cell[TextData[{
+ StyleBox["r", "TI"],
+ " is ",
+ StyleBox["not",
+  FontWeight->Bold],
+ " consciousness itself,"
+}], "Item",ExpressionUUID->"858e692d-30d2-0a4b-aff0-070b0296681e"],
+
+Cell["\<\
+but a scalar measuring the strength of reflective coupling between admissible \
+structure and readout-stabilization.\
+\>", "Item",ExpressionUUID->"419904aa-73ab-f048-8bc0-bb41e3e123fb"],
+
+Cell["Then: ", "Text",ExpressionUUID->"a445779f-0d6b-bc44-9389-8bf537d554de"],
+
+Cell[TextData[{
+ Cell[BoxData[Cell["r = 0",
+   Background->None,ExpressionUUID->"e8f0c38e-aa98-c240-aa66-b06d289d14ac"]], 
+  "InlineCode",ExpressionUUID->"4b43dbd8-5a39-9e42-92b5-dbca107c0c0e"],
+ " corresponds to no active reflective coupling,"
+}], "Item",ExpressionUUID->"307875e1-3b5c-4c4f-b366-9800170b7612"],
+
+Cell[TextData[{
+ Cell[BoxData[Cell["r \\neq 0",
+   Background->None,ExpressionUUID->"53f24873-4a81-7f4a-8f42-f3b85244440d"]], 
+  "InlineCode",ExpressionUUID->"ce99ffdf-665d-354f-a47c-c2389fa43b05"],
+ " corresponds to measurement-relevant self-coupling,"
+}], "Item",ExpressionUUID->"5b01a4ab-2670-414c-aeb2-0a3c4137c133"],
+
+Cell[TextData[{
+ "and recursive self-measurement is modeled by nonlinear backreaction of ",
+ StyleBox["r", "TI"],
+ " on ",
+ StyleBox["\[Chi]", "TI"],
+ " and ",
+ StyleBox["\[Rho]", "TI"],
+ "."
+}], "Item",ExpressionUUID->"63c1305f-acb1-744e-a5ed-7e4276cb61bd"],
+
+Cell["\<\
+That is mathematically defensible; claiming literal consciousness from this \
+alone would still be [C]/[OPEN]. \
+\>", "Text",ExpressionUUID->"8e779d1e-db47-fa49-b74b-38f495a16c9b"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"e4786279-fc7f-934e-8e03-4806b378fbfc"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["5. Euclidean and Lorentzian actions", "Title",ExpressionUUID->"48fef207-6830-5a44-90b5-d8dff065f8f4"],
+
+Cell[CellGroupData[{
+
+Cell["5.1 Euclidean action [M]", "Section",ExpressionUUID->"89cbcc4e-fa5b-8143-a67d-3d9176010172"],
+
+Cell["For equilibrium analysis: ", "CodeText",ExpressionUUID->"618752bd-1829-7840-bf97-9a69c5ca73ad"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"ClearAll", "[", 
+    RowBox[{
+    "\[Rho]", ",", "\[Chi]", ",", "r", ",", "x", ",", "y", ",", "z", ",", "t",
+      ",", "\[Lambda]\[Rho]", ",", "\[Lambda]\[Chi]", ",", "\[Lambda]r", ",", 
+     "m\[Rho]", ",", "m\[Chi]", ",", "mr", ",", "\[Rho]0", ",", 
+     "\[Alpha]\[Rho]", ",", "\[Alpha]\[Chi]", ",", "\[Alpha]r"}], "]"}], 
+   ";"}], "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"uStab", "=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"\[Lambda]\[Rho]", "/", "4"}], ")"}], " ", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"\[Rho]", "[", 
+          RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "]"}], "-", 
+         "\[Rho]0"}], ")"}], "^", "4"}]}], "+", "\[IndentingNewLine]", "   ", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"\[Lambda]\[Chi]", "/", "4"}], ")"}], " ", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"\[Chi]", "[", 
+          RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "]"}], "-", "1"}], 
+        ")"}], "^", "4"}]}], "+", "\[IndentingNewLine]", "   ", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"\[Lambda]r", "/", "4"}], ")"}], " ", 
+      RowBox[{
+       RowBox[{"r", "[", 
+        RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "]"}], "^", "4"}]}], "+",
+      "\[IndentingNewLine]", "   ", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"m\[Rho]", "^", "2"}], "/", "2"}], ")"}], " ", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"\[Rho]", "[", 
+          RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "]"}], "-", 
+         "\[Rho]0"}], ")"}], "^", "2"}]}], "+", "\[IndentingNewLine]", "   ", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"m\[Chi]", "^", "2"}], "/", "2"}], ")"}], " ", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"\[Chi]", "[", 
+          RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "]"}], "-", "1"}], 
+        ")"}], "^", "2"}]}], "+", "\[IndentingNewLine]", "   ", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr", "^", "2"}], "/", "2"}], ")"}], " ", 
+      RowBox[{
+       RowBox[{"r", "[", 
+        RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "]"}], "^", "2"}]}]}]}], 
+   ";"}], "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"vField", "=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", 
+       RowBox[{"\[Rho]", "[", 
+        RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "]"}]}], " ", 
+      RowBox[{"Log", "[", 
+       RowBox[{"\[Chi]", "[", 
+        RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "]"}], "]"}]}], "-", 
+     RowBox[{
+      RowBox[{"\[Chi]", "[", 
+       RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "]"}], " ", 
+      RowBox[{
+       RowBox[{"r", "[", 
+        RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "]"}], "^", "2"}]}], "+",
+      "uStab"}]}], ";"}], "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"lEuclidean", "=", "\[IndentingNewLine]", "   ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"\[Alpha]\[Rho]", "/", "2"}], ")"}], " ", 
+     RowBox[{"Total", "[", 
+      RowBox[{
+       RowBox[{"D", "[", 
+        RowBox[{
+         RowBox[{"\[Rho]", "[", 
+          RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"{", 
+           RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "}"}], "}"}]}], "]"}],
+        "^", "2"}], "]"}]}], "+", "\[IndentingNewLine]", "   ", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"\[Alpha]\[Chi]", "/", "2"}], ")"}], " ", 
+     RowBox[{"Total", "[", 
+      RowBox[{
+       RowBox[{"D", "[", 
+        RowBox[{
+         RowBox[{"\[Chi]", "[", 
+          RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"{", 
+           RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "}"}], "}"}]}], "]"}],
+        "^", "2"}], "]"}]}], "+", "\[IndentingNewLine]", "   ", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"\[Alpha]r", "/", "2"}], ")"}], " ", 
+     RowBox[{"Total", "[", 
+      RowBox[{
+       RowBox[{"D", "[", 
+        RowBox[{
+         RowBox[{"r", "[", 
+          RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"{", 
+           RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "}"}], "}"}]}], "]"}],
+        "^", "2"}], "]"}]}], "+", "\[IndentingNewLine]", "   ", "vField"}]}], 
+  ";"}]}], "Input",ExpressionUUID->"3f4e60d2-9a13-744b-a31b-b91d3f14402f"],
+
+Cell["\<\
+This is an equilibrium/statistical variational ansatz, not yet a relativistic \
+field theory. \
+\>", "Text",ExpressionUUID->"e4d9c999-8a86-884b-8907-171cfdff6eb7"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["5.2 Lorentzian action [M]", "Section",ExpressionUUID->"da1ce8d2-4681-794c-9d46-9f4b6b39e47e"],
+
+Cell["\<\
+For dynamics, the kinetic terms must use the metric signature explicitly: \
+\>", "CodeText",ExpressionUUID->"6be90aef-71e2-ba40-8d0d-4db86c48f5ff"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"ClearAll", "[", 
+    RowBox[{"gradLorentz", ",", "kineticTerm"}], "]"}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"gradLorentz", "[", "f_", "]"}], ":=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"1", "/", 
+        RowBox[{"c", "^", "2"}]}], ")"}], " ", 
+      RowBox[{
+       RowBox[{"D", "[", 
+        RowBox[{"f", ",", "t"}], "]"}], "^", "2"}]}], "-", 
+     RowBox[{
+      RowBox[{"D", "[", 
+       RowBox[{"f", ",", "x"}], "]"}], "^", "2"}], "-", 
+     RowBox[{
+      RowBox[{"D", "[", 
+       RowBox[{"f", ",", "y"}], "]"}], "^", "2"}], "-", 
+     RowBox[{
+      RowBox[{"D", "[", 
+       RowBox[{"f", ",", "z"}], "]"}], "^", "2"}]}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"lLorentz", "=", "\[IndentingNewLine]", "   ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"\[Alpha]\[Rho]", "/", "2"}], ")"}], " ", 
+     RowBox[{"gradLorentz", "[", 
+      RowBox[{"\[Rho]", "[", 
+       RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "]"}], "]"}]}], "+", 
+    "\[IndentingNewLine]", "   ", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"\[Alpha]\[Chi]", "/", "2"}], ")"}], " ", 
+     RowBox[{"gradLorentz", "[", 
+      RowBox[{"\[Chi]", "[", 
+       RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "]"}], "]"}]}], "+", 
+    "\[IndentingNewLine]", "   ", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"\[Alpha]r", "/", "2"}], ")"}], " ", 
+     RowBox[{"gradLorentz", "[", 
+      RowBox[{"r", "[", 
+       RowBox[{"x", ",", "y", ",", "z", ",", "t"}], "]"}], "]"}]}], "-", 
+    "vField"}]}], ";"}]}], "Input",ExpressionUUID->"73a830a4-1be2-4e49-9e0b-\
+4dbe2b41fbd4"],
+
+Cell["\<\
+This is the correct starting point for wave propagation, dispersion, and \
+stability. \
+\>", "Text",ExpressionUUID->"090580b3-9c8a-894c-954d-51d0575b7c3f"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"3c7bb23a-0c36-b241-98b9-6c385d03d69a"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["6. Euler\[Dash]Lagrange equations", "Title",ExpressionUUID->"bcc4acf2-68e8-ad4d-b088-541ca571b301"],
+
+Cell[CellGroupData[{
+
+Cell["6.1 General principle [M]", "Section",ExpressionUUID->"a369fc8a-4236-a441-b0a8-c2956ad74e6d"],
+
+Cell[TextData[{
+ "The field equations follow from variational differentiation. In Wolfram \
+Language, this is most robustly implemented with ",
+ ButtonBox["D",
+  BaseStyle->"Link",
+  ButtonData->"paclet:ref/D"],
+ " or variational operators."
+}], "Text",ExpressionUUID->"eea82a47-a6d7-6741-94cc-3af6e79223e9"],
+
+Cell[TextData[{
+ "For the Lorentzian version, the schematic equations are: ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox["\[Alpha]", "\[Rho]"], "\[EmptySquare]", "\[Rho]", "+", 
+         FractionBox[
+          RowBox[{"\[PartialD]", 
+            StyleBox["V", "TI"]}], 
+          RowBox[{"\[PartialD]", "\[Rho]"}]], "\[LongEqual]", "0", ","}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "\\alpha_\\rho \\Box \\rho + \\frac{\\partial V}{\\partial \\rho} = 0,", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "64c750b1-682d-4c4e-8399-96615489fda4"],
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox["\[Alpha]", "\[Chi]"], "\[EmptySquare]", "\[Chi]", "+", 
+         FractionBox[
+          RowBox[{"\[PartialD]", 
+            StyleBox["V", "TI"]}], 
+          RowBox[{"\[PartialD]", "\[Chi]"}]], "\[LongEqual]", "0", ","}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "\\alpha_\\chi \\Box \\chi + \\frac{\\partial V}{\\partial \\chi} = 0,", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "31416433-1ed2-1e47-afb5-135a898d40a4"],
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox["\[Alpha]", 
+          StyleBox["r", "TI"]], "\[EmptySquare]", 
+         StyleBox["r", "TI"], "+", 
+         FractionBox[
+          RowBox[{"\[PartialD]", 
+            StyleBox["V", "TI"]}], 
+          RowBox[{"\[PartialD]", 
+            StyleBox["r", "TI"]}]], "\[LongEqual]", "0."}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "\\alpha_r \\Box r + \\frac{\\partial V}{\\partial r} = 0.", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "5f2bc25c-892f-8945-b518-e177f6f35375"],
+ "With the chosen ",
+ Cell[BoxData[Cell["V",
+   Background->None,ExpressionUUID->"ba11bbc5-fd05-014b-8115-99ed397dd069"]], 
+  "InlineCode",ExpressionUUID->"d91673e5-ad4b-414f-842f-33a337040287"],
+ " this becomes: ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox["\[Alpha]", "\[Rho]"], "\[EmptySquare]", "\[Rho]", "-", 
+         "log", "\[Chi]", "+", 
+         SubscriptBox["\[PartialD]", "\[Rho]"], 
+         SubscriptBox[
+          StyleBox["U", "TI"], 
+          StyleBox["stab", FontSlant -> "Plain"]], "\[LongEqual]", "0", ","}],
+        TraditionalForm], "errors" -> {}, "input" -> 
+     "\\alpha_\\rho \\Box \\rho - \\log \\chi + \\partial_\\rho \
+U_{\\mathrm{stab}} = 0,", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "c99643f1-4971-0f4a-9621-a00f12200fe0"],
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox["\[Alpha]", "\[Chi]"], "\[EmptySquare]", "\[Chi]", "-", 
+         FractionBox["\[Rho]", "\[Chi]"], "-", 
+         SuperscriptBox[
+          StyleBox["r", "TI"], "2"], "+", 
+         SubscriptBox["\[PartialD]", "\[Chi]"], 
+         SubscriptBox[
+          StyleBox["U", "TI"], 
+          StyleBox["stab", FontSlant -> "Plain"]], "\[LongEqual]", "0", ","}],
+        TraditionalForm], "errors" -> {}, "input" -> 
+     "\\alpha_\\chi \\Box \\chi - \\frac{\\rho}{\\chi} - r^2 + \
+\\partial_\\chi U_{\\mathrm{stab}} = 0,", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "e50227e7-2c70-324e-b53b-80bee56ebe73"],
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox["\[Alpha]", 
+          StyleBox["r", "TI"]], "\[EmptySquare]", 
+         StyleBox["r", "TI"], "-", "2", "\[Chi]", 
+         StyleBox["r", "TI"], "+", 
+         SubscriptBox["\[PartialD]", 
+          StyleBox["r", "TI"]], 
+         SubscriptBox[
+          StyleBox["U", "TI"], 
+          StyleBox["stab", FontSlant -> "Plain"]], "\[LongEqual]", "0."}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "\\alpha_r \\Box r - 2 \\chi r + \\partial_r U_{\\mathrm{stab}} = 0.", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "612907d4-4c75-5544-84cb-bed5d672d2f1"],
+ "These are mathematically well-defined provided ",
+ Cell[BoxData[Cell["\[Chi] > 0",
+   Background->None,ExpressionUUID->"93792e47-dd54-bd4d-894e-ac8710acf561"]], 
+  "InlineCode",ExpressionUUID->"29f96b15-1c3a-af4e-9999-e20ba0d387cb"],
+ ". "
+}], "Text",ExpressionUUID->"6f3b97ea-ad6b-fb4d-9836-f565370d5509"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["6.2 Important correction [R]", "Section",ExpressionUUID->"53cd2214-b5ae-6342-bcf7-e206d12084ac"],
+
+Cell[TextData[{
+ "The earlier unregularized algebraic model has stationary point ",
+ Cell[BoxData[Cell["(\[Rho], \[Chi], r) = (0, 1, 0)",
+   Background->None,ExpressionUUID->"946ab628-d24f-6444-bb67-a4a6374600ae"]], 
+  "InlineCode",ExpressionUUID->"ca51d174-4889-ff4a-9694-d46cd1373f12"],
+ ", but the algebraic Hessian there is indefinite."
+}], "Text",ExpressionUUID->"de37b162-686e-5f47-9c12-31c3ceb23b97"],
+
+Cell["Therefore: ", "Text",ExpressionUUID->"cfac969f-f5e2-044e-a9cf-d5442e1378fe"],
+
+Cell[TextData[{
+ "it is ",
+ StyleBox["not",
+  FontWeight->Bold],
+ " a stable vacuum minimum,"
+}], "Item",ExpressionUUID->"e281b04d-81b0-3843-bb50-dea78688466c"],
+
+Cell["it cannot by itself justify claims of stabilized emergence,", "Item",ExpressionUUID->"b06a7242-6635-cd49-9b1f-c300f70bbc87"],
+
+Cell["\<\
+and any dynamical interpretation must add stabilizing structure or a \
+different potential.\
+\>", "Item",ExpressionUUID->"8014e9b1-4438-3c4b-90d0-9028287a2852"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"cbedac2b-bc22-8f4b-98ad-9e3dce53ec86"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["7. Stationary backgrounds and Hessian test", "Title",ExpressionUUID->"d011a3c3-3478-d64b-972b-6ab9b3d050d4"],
+
+Cell[CellGroupData[{
+
+Cell["7.1 Background equations [M]", "Section",ExpressionUUID->"ffa5c601-195a-c642-9ac2-88d43ac0400f"],
+
+Cell[TextData[{
+ "A homogeneous background ",
+ Cell[BoxData[Cell["(\[Rho]b, \[Chi]b, rb)",
+   Background->None,ExpressionUUID->"d3e36259-3573-8e48-a2a9-88b2e73e9bd0"]], 
+  "InlineCode",ExpressionUUID->"cdee228f-013a-8a40-bc31-bae794ea30c6"],
+ " must satisfy: ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox["\[PartialD]", "\[Rho]"], 
+         StyleBox["V", "TI"], 
+         RowBox[{"(", 
+           RowBox[{
+             SubscriptBox["\[Rho]", 
+              StyleBox["b", "TI"]], ",", 
+             SubscriptBox["\[Chi]", 
+              StyleBox["b", "TI"]], ",", 
+             SubscriptBox[
+              StyleBox["r", "TI"], 
+              StyleBox["b", "TI"]]}], ")"}], "\[LongEqual]", "0", ","}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "\\partial_\\rho V(\\rho_b, \\chi_b, r_b)=0,", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "7db5c8bd-297f-5140-bf0f-88e4c44dbc22"],
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox["\[PartialD]", "\[Chi]"], 
+         StyleBox["V", "TI"], 
+         RowBox[{"(", 
+           RowBox[{
+             SubscriptBox["\[Rho]", 
+              StyleBox["b", "TI"]], ",", 
+             SubscriptBox["\[Chi]", 
+              StyleBox["b", "TI"]], ",", 
+             SubscriptBox[
+              StyleBox["r", "TI"], 
+              StyleBox["b", "TI"]]}], ")"}], "\[LongEqual]", "0", ","}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "\\partial_\\chi V(\\rho_b, \\chi_b, r_b)=0,", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "df059a18-a33c-5843-8c39-4dbb0c290b7a"],
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox["\[PartialD]", 
+          StyleBox["r", "TI"]], 
+         StyleBox["V", "TI"], 
+         RowBox[{"(", 
+           RowBox[{
+             SubscriptBox["\[Rho]", 
+              StyleBox["b", "TI"]], ",", 
+             SubscriptBox["\[Chi]", 
+              StyleBox["b", "TI"]], ",", 
+             SubscriptBox[
+              StyleBox["r", "TI"], 
+              StyleBox["b", "TI"]]}], ")"}], "\[LongEqual]", "0."}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "\\partial_r V(\\rho_b, \\chi_b, r_b)=0.", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "8fa5107a-ec50-e841-8d73-70dafdf2ac59"],
+ "This is the correct notion of a candidate stabilized Layer-2 sector. "
+}], "Text",ExpressionUUID->"bc2cc107-a4c5-4441-9d1f-610510b96e97"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["7.2 Hessian classification [M]", "Section",ExpressionUUID->"4793fe75-b299-ff43-85d5-aef2d933aa3e"],
+
+Cell["\<\
+A background is locally stable only if the Hessian of the potential is \
+positive definite.\
+\>", "Text",ExpressionUUID->"55dedb53-39b9-2d4e-9c47-05ff9cb3d501"],
+
+Cell[TextData[{
+ "This can be checked with ",
+ ButtonBox["Grad",
+  BaseStyle->"Link",
+  ButtonData->"paclet:ref/Grad"],
+ " and ",
+ ButtonBox["PositiveDefiniteMatrixQ",
+  BaseStyle->"Link",
+  ButtonData->"paclet:ref/PositiveDefiniteMatrixQ"],
+ ". "
+}], "Text",ExpressionUUID->"9f4a722f-75e6-e243-879b-a5120274cfd3"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"ClearAll", "[", 
+    RowBox[{"v0", ",", "vars", ",", "gradV", ",", "hessianV"}], "]"}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"v0", "[", 
+     RowBox[{"\[Rho]0sym_", ",", "\[Chi]0sym_", ",", "r0sym_"}], "]"}], ":=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "\[Rho]0sym"}], " ", 
+      RowBox[{"Log", "[", "\[Chi]0sym", "]"}]}], "-", 
+     RowBox[{"\[Chi]0sym", " ", 
+      RowBox[{"r0sym", "^", "2"}]}], "+", "\[IndentingNewLine]", "   ", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"\[Lambda]\[Rho]", "/", "4"}], ")"}], " ", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"\[Rho]0sym", "-", "\[Rho]0"}], ")"}], "^", "4"}]}], "+", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"\[Lambda]\[Chi]", "/", "4"}], ")"}], " ", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"\[Chi]0sym", "-", "1"}], ")"}], "^", "4"}]}], "+", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"\[Lambda]r", "/", "4"}], ")"}], " ", 
+      RowBox[{"r0sym", "^", "4"}]}], "+", "\[IndentingNewLine]", "   ", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"m\[Rho]", "^", "2"}], "/", "2"}], ")"}], " ", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"\[Rho]0sym", "-", "\[Rho]0"}], ")"}], "^", "2"}]}], "+", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"m\[Chi]", "^", "2"}], "/", "2"}], ")"}], " ", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"\[Chi]0sym", "-", "1"}], ")"}], "^", "2"}]}], "+", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr", "^", "2"}], "/", "2"}], ")"}], " ", 
+      RowBox[{"r0sym", "^", "2"}]}]}]}], ";"}], "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"vars", "=", 
+   RowBox[{"{", 
+    RowBox[{"\[Rho]b", ",", "\[Chi]b", ",", "rb"}], "}"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"gradV", "=", 
+   RowBox[{"Grad", "[", 
+    RowBox[{
+     RowBox[{"v0", "[", 
+      RowBox[{"\[Rho]b", ",", "\[Chi]b", ",", "rb"}], "]"}], ",", "vars"}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"hessianV", "=", 
+   RowBox[{"Grad", "[", 
+    RowBox[{"gradV", ",", "vars"}], "]"}]}], ";"}]}], "Input",ExpressionUUID->\
+"05cf5ed7-a480-6642-88d4-5e1f01408cc3"],
+
+Cell["Then classify candidate backgrounds using: ", "CodeText",ExpressionUUID->"6a11f325-2e00-4b49-beab-42953cb5a62a"],
+
+Cell[BoxData[
+ RowBox[{"PositiveDefiniteMatrixQ", "[", 
+  RowBox[{"hessianV", " ", "/.", " ", "solution"}], "]"}]], "Input",Expression\
+UUID->"0226aeee-5fb4-a34d-b202-251737a5216e"],
+
+Cell["and, if needed, ", "Text",ExpressionUUID->"714e888c-838f-1941-9f45-5f2eb3b21d11"],
+
+Cell[TextData[ButtonBox["NegativeDefiniteMatrixQ",
+ BaseStyle->"Link",
+ ButtonData->"paclet:ref/NegativeDefiniteMatrixQ"]], "Item",ExpressionUUID->\
+"2b9da75a-ad6b-a24c-ab5e-886011ec4c49"],
+
+Cell[TextData[ButtonBox["IndefiniteMatrixQ",
+ BaseStyle->"Link",
+ ButtonData->"paclet:ref/IndefiniteMatrixQ"]], "Item",ExpressionUUID->\
+"d09f9acf-af11-e94d-aa8e-c6e561c5fa7f"],
+
+Cell["This gives a rigorous local stability classification. ", "Text",ExpressionUUID->"18d891b7-0863-b14a-9712-3114691b5717"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"98f813e4-4bce-8942-912b-64ff114ee35c"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["8. Linearization and multiscale mode structure", "Title",ExpressionUUID->"95a1f15b-fb7a-6643-b2a7-8e97e2a748e2"],
+
+Cell[CellGroupData[{
+
+Cell["8.1 Perturbative expansion [M]", "Section",ExpressionUUID->"b52be2b6-9410-2e46-8634-7d5e1d176dca"],
+
+Cell[TextData[{
+ "Write ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"\[Rho]", "\[LongEqual]", 
+         SubscriptBox["\[Rho]", 
+          StyleBox["b", "TI"]], "+", "\[Delta]\[Rho]", ",    ", "\[Chi]", 
+         "\[LongEqual]", 
+         SubscriptBox["\[Chi]", 
+          StyleBox["b", "TI"]], "+", "\[Delta]\[Chi]", ",    ", 
+         StyleBox["r", "TI"], "\[LongEqual]", 
+         SubscriptBox[
+          StyleBox["r", "TI"], 
+          StyleBox["b", "TI"]], "+", "\[Delta]", 
+         StyleBox["r", "TI"], "."}], TraditionalForm], "errors" -> {}, 
+     "input" -> 
+     "\\rho = \\rho_b + \\delta \\rho,\n\\qquad\n\\chi = \\chi_b + \\delta \
+\\chi,\n\\qquad\nr = r_b + \\delta r.", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "13ca5e31-e79d-b149-95d9-921385a5e7f5"],
+ "Linearizing gives a coupled Klein\[Dash]Gordon-type system: ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         StyleBox["K", "TI"], "\[EmptySquare]", "\[Delta]\[CapitalPhi]", "+", 
+         StyleBox["M", "TI"], "\[Delta]\[CapitalPhi]", "\[LongEqual]", "0", 
+         ","}], TraditionalForm], "errors" -> {}, "input" -> 
+     "K \\Box \\delta \\Phi + M \\delta \\Phi = 0,", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "2f8b011d-f935-4644-85c1-09ae0bce1983"],
+ "where "
+}], "Text",ExpressionUUID->"71f0f3de-2c5a-0647-94bb-1c4530ecf88d"],
+
+Cell[TextData[Cell[BoxData[Cell["\[Delta]\[CapitalPhi] = (\[Delta]\[Rho], \
+\[Delta]\[Chi], \[Delta]r)^T",
+  Background->None,ExpressionUUID->
+  "94124ebc-3fe9-5b42-a622-82e876cf854c"]], \
+"InlineCode",ExpressionUUID->"2f220f2a-e885-ec47-8f78-dd8635ca2b4c"]], "Item",\
+ExpressionUUID->"01d96c2c-eee7-6f4d-9d72-1b78e37c48f8"],
+
+Cell[TextData[Cell[BoxData[Cell["K = Diag[\[Alpha]\[Rho], \[Alpha]\[Chi], \
+\[Alpha]r]",
+  Background->None,ExpressionUUID->
+  "7e807d16-e0f5-a045-8b23-acf2d7b28527"]], \
+"InlineCode",ExpressionUUID->"85ac25e0-bf4c-8c4b-ac8f-456fe7876dda"]], "Item",\
+ExpressionUUID->"a9da6bd5-f26a-ae44-be0f-4a5a79568b8d"],
+
+Cell[TextData[{
+ Cell[BoxData[Cell["M",
+   Background->None,ExpressionUUID->"d0cf93e8-33f2-2f47-84e9-b737187d1484"]], 
+  "InlineCode",ExpressionUUID->"cb19cb1c-fe21-c343-b5fd-caef49c20d40"],
+ " is the Hessian of ",
+ Cell[BoxData[Cell["V",
+   Background->None,ExpressionUUID->"4079688e-af0a-f445-be24-7c86c669fa91"]], 
+  "InlineCode",ExpressionUUID->"a3e2239b-8a6d-4b43-bdeb-1c8532334435"],
+ " at the background."
+}], "Item",ExpressionUUID->"5790cf6c-12c3-2a4e-9837-9cd96da726de"],
+
+Cell["\<\
+This is the mathematically correct replacement for vague statements about \
+\[OpenCurlyDoubleQuote]all-scale self-measurement frequencies\
+\[CloseCurlyDoubleQuote]. \
+\>", "Text",ExpressionUUID->"a7591d18-53eb-864e-90fd-073be38e1c3e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["8.2 Stable resonance criterion [M]", "Section",ExpressionUUID->"8f2173f4-fc28-7248-8eea-c16c73eb2d7e"],
+
+Cell[TextData[{
+ "For plane-wave modes, ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"\[Delta]\[CapitalPhi]\[Tilde]", 
+         StyleBox["u", "TI"], " ", 
+         SuperscriptBox[
+          StyleBox["e", "TI"], 
+          RowBox[{
+            StyleBox["i", "TI"], "(", 
+            RowBox[{
+              StyleBox["k", "TI"], "\[CenterDot]", 
+              StyleBox["x", "TI"], "-", "\[Omega]", 
+              StyleBox["t", "TI"]}], ")"}]], ","}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "\\delta \\Phi \\sim u\\, e^{i(k\\cdot x - \\omega t)},", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "1bd3ded8-e8e6-c748-8007-25f6222afc18"],
+ "one gets ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"det", "\[NegativeThinSpace]", 
+         RowBox[{"(", 
+           RowBox[{
+             StyleBox["M", "TI"], "-", 
+             StyleBox["K", "TI"], 
+             RowBox[{"(", 
+               RowBox[{
+                 FractionBox[
+                  SuperscriptBox["\[Omega]", "2"], 
+                  SuperscriptBox[
+                   StyleBox["c", "TI"], "2"]], "-", "|", 
+                 StyleBox["k", "TI"], 
+                 SuperscriptBox["|", "2"]}], ")"}]}], ")"}], "\[LongEqual]", 
+         "0."}], TraditionalForm], "errors" -> {}, "input" -> 
+     "\\det\\!\\left(M - K\\left(\\frac{\\omega^2}{c^2} - \
+|k|^2\\right)\\right)=0.", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "726cab88-25b7-fa41-a25d-c34749ec7082"],
+ "Stable oscillatory modes require real ",
+ StyleBox["\[Omega]", "TI"],
+ " and no exponentially growing amplitude at the linear level."
+}], "Text",ExpressionUUID->"c833d3ef-dae4-e446-9aa1-773e6aeff54b"],
+
+Cell["\<\
+This is the proper dynamical interpretation of a \
+\[OpenCurlyDoubleQuote]stable frequency sector\[CloseCurlyDoubleQuote]. \
+\>", "Text",ExpressionUUID->"4046a14b-1738-124b-9b18-4d3913cec28a"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["8.3 PDE classification note [M]", "Section",ExpressionUUID->"4eade6b0-46c0-dc46-a1d0-7221b355ea86"],
+
+Cell["\<\
+If the principal part uses Lorentzian signature, the system is hyperbolic in \
+the standard PDE sense.\
+\>", "Text",ExpressionUUID->"a88bb9c8-1fb7-354e-9ef9-a3ed05d73478"],
+
+Cell["\<\
+If all second derivatives enter with the same sign, it is elliptic. This \
+distinction matters critically for interpretation.\
+\>", "Text",ExpressionUUID->"ccbfffeb-21bd-eb40-8530-428c7c4a08dc"],
+
+Cell[TextData[{
+ "See the classification discussion in ",
+ ButtonBox["Symbolic Solutions of PDEs",
+  BaseStyle->"Link",
+  ButtonData->"paclet:tutorial/SymbolicSolutionsOfPDEs"],
+ ". "
+}], "Text",ExpressionUUID->"8cbe4949-52d4-4a4d-affd-cc3c03bc4bf6"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"e126990b-149b-814b-88ca-2af68e8a4d55"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["9. Measurement, reflection, and readout map", "Title",ExpressionUUID->"f9a6d39c-fea2-684e-8cf9-ee4915b06ffe"],
+
+Cell[CellGroupData[{
+
+Cell["9.1 What can be made rigorous [M]", "Section",ExpressionUUID->"e08fd2f9-a2eb-2240-8fb4-f57ec35929a3"],
+
+Cell[TextData[{
+ "The safest mathematical notion of \[OpenCurlyDoubleQuote]measurement\
+\[CloseCurlyDoubleQuote] here is ",
+ StyleBox["not",
+  FontWeight->Bold],
+ " collapse by declaration, but a readout functional ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         StyleBox["M", "TI"], 
+         RowBox[{"[", 
+           RowBox[{"\[Rho]", ",", "\[Chi]", ",", 
+             StyleBox["r", "TI"]}], "]"}], "\[LongEqual]", 
+         RowBox[{"{", 
+           RowBox[{
+             SubscriptBox[
+              StyleBox["O", "TI"], "1"], ",", 
+             SubscriptBox[
+              StyleBox["O", "TI"], "2"], ",", "\[Ellipsis]"}], "}"}]}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "\\mathcal{M}[\\rho,\\chi,r] = \
+\\{\\mathcal{O}_1,\\mathcal{O}_2,\\dots\\}", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "9b2f6887-fb28-b049-af23-c79dca1e1ac5"],
+ "where each observable is a functional of field configurations."
+}], "Text",ExpressionUUID->"34de5433-6ad0-8145-9745-e3822c346572"],
+
+Cell[TextData[{
+ "Examples: ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox[
+          StyleBox["O", "TI"], "\[Rho]"], 
+         RowBox[{"(", "\[CapitalOmega]", ")"}], "\[LongEqual]", 
+         SubscriptBox["\[Integral]", "\[CapitalOmega]"], "\[Rho]", 
+         RowBox[{"(", 
+           StyleBox["x", "TI"], ")"}], "\[DifferentialD]", "\[Mu]", ","}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "\\mathcal{O}_{\\rho}(\\Omega) = \\int_\\Omega \\rho(x)\\, d\\mu,", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "b76aa885-4093-1f42-b1dd-5679b54eeed4"],
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox[
+          StyleBox["O", "TI"], "\[Chi]"], 
+         RowBox[{"(", "\[CapitalOmega]", ")"}], "\[LongEqual]", 
+         SubscriptBox["\[Integral]", "\[CapitalOmega]"], "log", "\[Chi]", 
+         RowBox[{"(", 
+           StyleBox["x", "TI"], ")"}], "\[DifferentialD]", "\[Mu]", ","}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "\\mathcal{O}_{\\chi}(\\Omega) = \\int_\\Omega \\log\\chi(x)\\, d\\mu,", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "c4f5a036-6359-3341-a095-813dafaf994f"],
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox[
+          StyleBox["O", "TI"], 
+          StyleBox["r", "TI"]], 
+         RowBox[{"(", "\[CapitalOmega]", ")"}], "\[LongEqual]", 
+         SubscriptBox["\[Integral]", "\[CapitalOmega]"], 
+         StyleBox["r", "TI"], 
+         SuperscriptBox[
+          RowBox[{"(", 
+            StyleBox["x", "TI"], ")"}], "2"], "\[DifferentialD]", "\[Mu]", 
+         "."}], TraditionalForm], "errors" -> {}, "input" -> 
+     "\\mathcal{O}_{r}(\\Omega) = \\int_\\Omega r(x)^2\\, d\\mu.", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "80fbaecd-4d7e-f34d-843e-95e898866112"],
+ "These are measurable surrogates for information load, admissibility \
+structure, and reflective coupling strength. "
+}], "Text",ExpressionUUID->"406c1623-7a91-e146-8bbe-2dc9f1c5dd25"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["9.2 Stabilization operator [C] -> [M] surrogate", "Section",ExpressionUUID->"800b40f8-fc4b-ef47-ae04-95d264c7dbdf"],
+
+Cell[TextData[{
+ "The user\[CloseCurlyQuote]s idea that mention/observation stabilizes \
+structure can be modeled, without overclaiming, by a dissipative maintenance \
+equation for a coarse-grained observable field ",
+ StyleBox["s", "TI"],
+ ": ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox["\[PartialD]", 
+          StyleBox["t", "TI"]], 
+         StyleBox["s", "TI"], "\[LongEqual]", "-", "\[CapitalGamma]", 
+         FractionBox[
+          RowBox[{"\[Delta]", 
+            StyleBox["F", "TI"]}], 
+          RowBox[{"\[Delta]", 
+            StyleBox["s", "TI"]}]], "+", 
+         SubscriptBox[
+          StyleBox["J", "TI"], 
+          StyleBox["readout", FontSlant -> "Plain"]], ","}], TraditionalForm],
+      "errors" -> {}, "input" -> 
+     "\\partial_t s = -\\Gamma \\frac{\\delta \\mathcal{F}}{\\delta s} + \
+J_{\\mathrm{readout}},", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "84ec0918-5062-9044-992e-28b56a6a14fc"],
+ "or in simpler OPF-style notation, ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox["\[PartialD]", 
+          StyleBox["t", "TI"]], 
+         StyleBox["q", "TI"], "+", "\[CapitalGamma]", 
+         StyleBox["q", "TI"], "\[LongEqual]", 
+         StyleBox["S", "TI"], 
+         RowBox[{"[", 
+           RowBox[{"\[Rho]", ",", "\[Chi]", ",", 
+             StyleBox["r", "TI"]}], "]"}], "."}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "\\partial_t q + \\Gamma q = \\mathcal{S}[\\rho,\\chi,r].", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "687e6b36-8447-b543-9e19-8894b098ae11"],
+ "This does ",
+ StyleBox["not",
+  FontWeight->Bold],
+ " prove consciousness creates reality; it gives a mathematically explicit \
+mechanism for persistence under continual coupling. "
+}], "Text",ExpressionUUID->"7a2df5dc-5512-6b40-b231-b1b484047d22"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["9.3 Mirrored measurement interpretation [I]", "Section",ExpressionUUID->"05f71613-e40a-5640-b0b6-325361c46d8d"],
+
+Cell["A disciplined interpretation is: ", "Text",ExpressionUUID->"771fad7c-4d38-aa41-8316-31f925cb985f"],
+
+Cell["unmeasured potential is not absent, but unprojected,", "Item",ExpressionUUID->"ccbf759f-3cd4-f547-b5c6-41d8ae88e123"],
+
+Cell["\<\
+measurement is a reflective constraint that selects and stabilizes admissible \
+sectors,\
+\>", "Item",ExpressionUUID->"9fb49629-1fd5-cf47-b857-7b538542bf1c"],
+
+Cell[TextData[{
+ "recursive self-measurement is encoded by backreaction loops among ",
+ StyleBox["\[Rho]", "TI"],
+ ", ",
+ StyleBox["\[Chi]", "TI"],
+ ", and ",
+ StyleBox["r", "TI"],
+ ","
+}], "Item",ExpressionUUID->"5dc0e540-a99d-f94c-a986-3167eb2d2553"],
+
+Cell["\<\
+and decohered spacetime corresponds to a stable readout-supporting subset.\
+\>", "Item",ExpressionUUID->"29268402-1848-024a-bc6c-70664e68fcac"],
+
+Cell["\<\
+That is coherent as ontology once the underlying operators are kept explicit. \
+\>", "Text",ExpressionUUID->"2642d066-0c9b-6241-b40c-64899fd973da"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"5cbe71eb-0db9-274c-afdc-a0a0fa6f75f3"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["10. Emergent spacetime as a surrogate construction", "Title",ExpressionUUID->"a5551885-493d-d44a-8e95-6bf11a8041ac"],
+
+Cell[CellGroupData[{
+
+Cell["10.1 Conservative formulation [C]", "Section",ExpressionUUID->"53cace26-bc04-2b42-a871-a773df03a93d"],
+
+Cell[TextData[{
+ "The supplied material wants spacetime to emerge from the stabilized sector. \
+This is ",
+ StyleBox["not yet derived",
+  FontWeight->Bold],
+ " from the three-field model alone."
+}], "Text",ExpressionUUID->"0c3f726c-290d-724d-b8e5-dbb70b6e7782"],
+
+Cell[TextData[{
+ "A rigorous surrogate is to define an effective metric functional from \
+slowly varying backgrounds: ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubsuperscriptBox[
+          StyleBox["g", "TI"], "\[Mu]\[Nu]", 
+          StyleBox["eff", FontSlant -> "Plain"]], "\[LongEqual]", 
+         SubsuperscriptBox[
+          StyleBox["g", "TI"], "\[Mu]\[Nu]", 
+          RowBox[{"(", "0", ")"}]], "+", 
+         StyleBox["A", "TI"], " ", 
+         SubscriptBox["\[PartialD]", "\[Mu]"], "\[Chi] ", 
+         SubscriptBox["\[PartialD]", "\[Nu]"], "\[Chi]", "+", 
+         StyleBox["B", "TI"], " ", 
+         SubscriptBox["\[PartialD]", "\[Mu]"], "\[Rho] ", 
+         SubscriptBox["\[PartialD]", "\[Nu]"], "\[Rho]", "+", 
+         StyleBox["C", "TI"], " ", 
+         SubscriptBox["\[PartialD]", "\[Mu]"], 
+         StyleBox["r", "TI"], " ", 
+         SubscriptBox["\[PartialD]", "\[Nu]"], 
+         StyleBox["r", "TI"], "."}], TraditionalForm], "errors" -> {}, 
+     "input" -> 
+     "g^{\\mathrm{eff}}_{\\mu\\nu} = g_{\\mu\\nu}^{(0)} + A\\,\\partial_\\mu \
+\\chi\\,\\partial_\\nu \\chi + B\\,\\partial_\\mu \\rho\\,\\partial_\\nu \
+\\rho + C\\,\\partial_\\mu r\\,\\partial_\\nu r.", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "28ebace5-cc0d-f242-b70a-56cf47481e57"],
+ "Then ask whether perturbations propagate as if on this effective geometry."
+}], "Text",ExpressionUUID->"31c95cab-d9ae-a04c-94ca-033de22ed9f6"],
+
+Cell["\<\
+This is an analogue-gravity style construction, not yet a derivation of GR. \
+\>", "Text",ExpressionUUID->"052c9ec1-e5c2-f34c-a97c-f489bee87d21"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["10.2 Testable consequence [T]", "Section",ExpressionUUID->"4f1d6f0f-f931-f848-b5cc-761df937b1de"],
+
+Cell["A measurable surrogate would be: ", "Text",ExpressionUUID->"5ff9e598-73d7-c84d-827a-b64623d9e6dd"],
+
+Cell["background-dependent propagation speed,", "Item",ExpressionUUID->"f1f2e75d-613e-aa42-91e5-c92e570f0636"],
+
+Cell["scale-dependent effective refractive structure,", "Item",ExpressionUUID->"010a68db-c2fa-664f-9e32-1ad217aaf1e6"],
+
+Cell[TextData[{
+ "or modified dispersion in regions of strong ",
+ StyleBox["\[Chi]", "TI"],
+ " or ",
+ StyleBox["r", "TI"],
+ " gradients."
+}], "Item",ExpressionUUID->"362b172c-2d17-a444-b708-2752cb52daf7"],
+
+Cell["\<\
+This could be compared to analogue-gravity or emergent-medium test systems. \
+\>", "Text",ExpressionUUID->"438b9f80-1aa8-3c43-b3fa-ff5ea494d009"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"dc30635d-7779-4949-a1ab-25ae416cb6cf"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["11. Double-slit and scale-relative decoherence", "Title",ExpressionUUID->"4bccf338-498b-3241-9c86-5569e5f45188"],
+
+Cell[CellGroupData[{
+
+Cell["11.1 Double-slit interpretation [I] + [T]", "Section",ExpressionUUID->"8409df78-6a0b-1e48-bd4b-4fafa54c0223"],
+
+Cell["A disciplined OPF-compatible reading of double-slit is: ", "Text",ExpressionUUID->"205f89f7-7640-a746-bf85-f8346ae0fdbb"],
+
+Cell["\<\
+interference corresponds to evolution in a weakly stabilized superpositional \
+sector,\
+\>", "Item",ExpressionUUID->"091c75e3-7ac0-a640-9b0c-98571a4d3490"],
+
+Cell[TextData[{
+ "path readout increases coupling to the reflective variable ",
+ StyleBox["r", "TI"],
+ ","
+}], "Item",ExpressionUUID->"fe8d439f-245f-da4f-8d91-291bd850b0b3"],
+
+Cell["\<\
+and sufficiently strong readout suppresses interference visibility.\
+\>", "Item",ExpressionUUID->"7552f962-b5aa-894a-849c-55cb3e9e411e"],
+
+Cell[TextData[{
+ "A surrogate phenomenological equation for fringe visibility ",
+ Cell[BoxData[Cell["V",
+   Background->None,ExpressionUUID->"e57d992e-973b-0649-a8cc-d7bdaa0c4910"]], 
+  "InlineCode",ExpressionUUID->"c276c335-ad67-ef42-be03-d9c527ead5cb"],
+ " is ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         StyleBox["V", "TI"], "\[Tilde]", 
+         SuperscriptBox[
+          StyleBox["e", "TI"], 
+          RowBox[{"-", "\[Kappa]", "\[Integral]", 
+            StyleBox["r", "TI"], 
+            SuperscriptBox[
+             RowBox[{"(", 
+               RowBox[{
+                 StyleBox["x", "TI"], ",", 
+                 StyleBox["t", "TI"]}], ")"}], "2"], "\[DifferentialD]", 
+            StyleBox["t", "TI"]}]], ","}], TraditionalForm], "errors" -> {}, 
+     "input" -> "V \\sim e^{-\\kappa \\int r(x,t)^2\\,dt},", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "54a710e8-d391-df49-be28-abc5e508501d"],
+ "with ",
+ Cell[BoxData[Cell["\[Kappa] > 0",
+   Background->None,ExpressionUUID->"ab5e9197-eb7b-fb4a-9dcf-ebaf1f2fd63b"]], 
+  "InlineCode",ExpressionUUID->"98f8d71e-c146-9e47-80f9-096f0fb4ab93"],
+ " an effective coupling."
+}], "Text",ExpressionUUID->"0d131b0a-faaf-d441-acb5-011780f01f8f"],
+
+Cell["\<\
+This is not derived from the full field theory yet, but it is a clear test \
+target. \
+\>", "Text",ExpressionUUID->"bccee0df-779f-ae41-b5ef-d0c6ee7d9b30"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["11.2 Scale-relative decoherence [C] -> [T]", "Section",ExpressionUUID->"8d7fb4bb-a092-0a41-b358-99b2693cb879"],
+
+Cell[TextData[{
+ "If decoherence strength depends on coarse-grained reflective coupling, ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox["\[Gamma]", 
+          StyleBox["dec", FontSlant -> "Plain"]], 
+         RowBox[{"(", 
+           StyleBox["L", "TI"], ")"}], "\[LongEqual]", 
+         SubscriptBox["\[Gamma]", "0"], "+", 
+         SubscriptBox["\[Gamma]", "1"], 
+         SubscriptBox[
+          OverscriptBox[
+           SuperscriptBox[
+            StyleBox["r", "TI"], "2"], "_"], 
+          StyleBox["L", "TI"]], "+", 
+         SubscriptBox["\[Gamma]", "2"], 
+         SubscriptBox[
+          OverscriptBox[
+           RowBox[{"|", "\[Del]", "\[Chi]", 
+             SuperscriptBox["|", "2"]}], "_"], 
+          StyleBox["L", "TI"]], ","}], TraditionalForm], "errors" -> {}, 
+     "input" -> 
+     "\\gamma_{\\mathrm{dec}}(L) = \\gamma_0 + \\gamma_1 \\overline{r^2}_L + \
+\\gamma_2 \\overline{|\\nabla \\chi|^2}_L,", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "29b5230a-2072-6c4f-bde6-596f5c428532"],
+ "then one can compare different scales ",
+ Cell[BoxData[Cell["L",
+   Background->None,ExpressionUUID->"50481840-28c4-6b4c-8793-a1c4e5821e4a"]], 
+  "InlineCode",ExpressionUUID->"cb7156d6-08c6-884c-859e-cf4a0ffe6bf4"],
+ " and ask whether decoherence is emergent and scale-relative rather than \
+absolute."
+}], "Text",ExpressionUUID->"feb6093b-0b2e-5d40-8fb6-d35af5dafc67"],
+
+Cell["That is a meaningful research programme. ", "Text",ExpressionUUID->"2b158453-9af1-4c44-bc2e-68608ebc07ab"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"817a3d9b-563e-da41-a436-a3b89f6710f7"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["12. Multiscale analysis strategy", "Title",ExpressionUUID->"fc8668e8-1ce0-d446-9456-3aac1c67d846"],
+
+Cell[CellGroupData[{
+
+Cell["12.1 Nondimensionalization [M]", "Section",ExpressionUUID->"2fc0b45f-2125-ab4f-a037-9626fa469e7a"],
+
+Cell["\<\
+Any serious multiscale field model should be nondimensionalized before \
+parameter comparison.\
+\>", "Text",ExpressionUUID->"93473397-99db-fd4d-9a63-67ffe7730590"],
+
+Cell[TextData[{
+ "Use ",
+ ButtonBox["NondimensionalizationTransform",
+  BaseStyle->"Link",
+  ButtonData->"paclet:ref/NondimensionalizationTransform"],
+ " to convert the equations into scale-free form."
+}], "Text",ExpressionUUID->"9c3682a3-a267-114b-ad5d-5efeba3aed6d"],
+
+Cell[TextData[{
+ "This is essential if ",
+ StyleBox["\[Rho]", "TI"],
+ ", ",
+ StyleBox["\[Chi]", "TI"],
+ ", and ",
+ StyleBox["r", "TI"],
+ " are to be compared across microscopic and macroscopic sectors. "
+}], "Text",ExpressionUUID->"c6239418-d43f-5449-9532-6915d6dbcb91"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["12.2 Coarse-graining hierarchy [M]", "Section",ExpressionUUID->"8fbb6226-05f3-224d-b0b4-866a840db0e0"],
+
+Cell[TextData[{
+ "Define scale-dependent fields ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox["\[Rho]", 
+          StyleBox["L", "TI"]], "\[LongEqual]", 
+         SubscriptBox[
+          StyleBox["G", "TI"], 
+          StyleBox["L", "TI"]], "*", "\[Rho]", ",    ", 
+         SubscriptBox["\[Chi]", 
+          StyleBox["L", "TI"]], "\[LongEqual]", 
+         SubscriptBox[
+          StyleBox["G", "TI"], 
+          StyleBox["L", "TI"]], "*", "\[Chi]", ",    ", 
+         SubscriptBox[
+          StyleBox["r", "TI"], 
+          StyleBox["L", "TI"]], "\[LongEqual]", 
+         SubscriptBox[
+          StyleBox["G", "TI"], 
+          StyleBox["L", "TI"]], "*", 
+         StyleBox["r", "TI"], ","}], TraditionalForm], "errors" -> {}, 
+     "input" -> 
+     "\\rho_L = G_L * \\rho,\n\\qquad\n\\chi_L = G_L * \\chi,\n\\qquad\nr_L = \
+G_L * r,", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "90fdffdb-338f-1f47-843c-326c6f828e6f"],
+ "for a smoothing kernel ",
+ Cell[BoxData[Cell["G_L",
+   Background->None,ExpressionUUID->"a5734ce7-51cb-bb43-9065-993fc83c5257"]], 
+  "InlineCode",ExpressionUUID->"cfdd7e85-92e9-7a48-b637-8465184c53a8"],
+ "."
+}], "Text",ExpressionUUID->"0ca3c75a-cbd3-4741-b540-932bb6738427"],
+
+Cell[TextData[{
+ "Then define the effective scale action ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox["\[CapitalGamma]", 
+          StyleBox["L", "TI"]], 
+         RowBox[{"[", 
+           RowBox[{
+             SubscriptBox["\[Rho]", 
+              StyleBox["L", "TI"]], ",", 
+             SubscriptBox["\[Chi]", 
+              StyleBox["L", "TI"]], ",", 
+             SubscriptBox[
+              StyleBox["r", "TI"], 
+              StyleBox["L", "TI"]]}], "]"}], "."}], TraditionalForm], 
+     "errors" -> {}, "input" -> "\\Gamma_L[\\rho_L,\\chi_L,r_L].", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "221ae520-9518-1144-9995-7094245a7eaa"],
+ "A genuine OPF multiscale programme should track: "
+}], "Text",ExpressionUUID->"591b5567-5635-c042-8a9f-1bc4452e93fc"],
+
+Cell["fixed points,", "Item",ExpressionUUID->"a3628439-e32e-494d-b5f0-8c0f4bf57206"],
+
+Cell["relevant couplings,", "Item",ExpressionUUID->"43dd56ba-93ed-e34d-b292-675d4d709e23"],
+
+Cell["stability changes with scale,", "Item",ExpressionUUID->"272f23c3-58ff-b941-8d08-0b4aef3b6ce3"],
+
+Cell["\<\
+and whether readout-stable sectors persist under renormalized flow.\
+\>", "Item",ExpressionUUID->"968b7b97-09d3-2544-a7b8-6343106e82da"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"482c1f4a-a443-8f47-bac5-2b60b36855c0"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["13. Missing variables and completion logic", "Title",ExpressionUUID->"53bb7305-fb89-a949-a115-2de848febb97"],
+
+Cell[CellGroupData[{
+
+Cell["13.1 What \[OpenCurlyDoubleQuote]missing variables\
+\[CloseCurlyDoubleQuote] should mean rigorously [M]", "Section",ExpressionUUID\
+->"655a6d7a-4149-5340-999a-f198d25a40fd"],
+
+Cell["\<\
+Rather than comparing to \[OpenCurlyDoubleQuote]Standard Model constants\
+\[CloseCurlyDoubleQuote] directly, the proper completion task is:\
+\>", "Text",ExpressionUUID->"df899b5c-1998-2a46-b381-52bc383050b3"],
+
+Cell["1. list all field variables,", "Text",ExpressionUUID->"38a19b14-cda6-104d-be39-81f49f55e661"],
+
+Cell["2. list all couplings and background scales,", "Text",ExpressionUUID->"d0f6f7a9-96ae-0c4b-8f61-26d850a6a077"],
+
+Cell["3. identify which are fixed by symmetry,", "Text",ExpressionUUID->"585db087-1414-d440-a540-4ff62680dd51"],
+
+Cell["4. identify which require experiment,", "Text",ExpressionUUID->"46c961c2-2b47-9149-b3c9-c8145a5d7794"],
+
+Cell["5. solve consistency constraints.", "Text",ExpressionUUID->"5b04b777-c87b-ce40-afbd-36dc3cbae4cc"],
+
+Cell[TextData[{
+ "For this model, the minimal parameter set is ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         RowBox[{"{", 
+           RowBox[{
+             SubscriptBox["\[Alpha]", "\[Rho]"], ",", 
+             SubscriptBox["\[Alpha]", "\[Chi]"], ",", 
+             SubscriptBox["\[Alpha]", 
+              StyleBox["r", "TI"]], ",", 
+             SubscriptBox[
+              StyleBox["m", "TI"], "\[Rho]"], ",", 
+             SubscriptBox[
+              StyleBox["m", "TI"], "\[Chi]"], ",", 
+             SubscriptBox[
+              StyleBox["m", "TI"], 
+              StyleBox["r", "TI"]], ",", 
+             SubscriptBox["\[Lambda]", "\[Rho]"], ",", 
+             SubscriptBox["\[Lambda]", "\[Chi]"], ",", 
+             SubscriptBox["\[Lambda]", 
+              StyleBox["r", "TI"]], ",", 
+             SubscriptBox["\[Rho]", "0"]}], "}"}], "."}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "\\{\\alpha_\\rho, \\alpha_\\chi, \\alpha_r, m_\\rho, m_\\chi, m_r, \
+\\lambda_\\rho, \\lambda_\\chi, \\lambda_r, \\rho_0\\}.", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "fbffd4d2-055a-4146-bbe2-d366cb39bd76"],
+ "Anything beyond that is an extension, not a derived necessity. "
+}], "Text",ExpressionUUID->"d3551169-3f60-654f-91b9-1ca965012c34"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["13.2 Solve strategy [M]", "Section",ExpressionUUID->"7070b678-8946-c745-9328-19434f3fd4d5"],
+
+Cell["Use symbolic solving where possible: ", "CodeText",ExpressionUUID->"f622abee-3480-4545-86f2-f5fd2e540505"],
+
+Cell[BoxData[
+ RowBox[{"Reduce", "[", 
+  RowBox[{
+   RowBox[{"Thread", "[", 
+    RowBox[{"gradV", "==", "0"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"\[Rho]b", ",", "\[Chi]b", ",", "rb"}], "}"}], ",", "Reals", ",", 
+   RowBox[{"MaxExtraConditions", "->", "All"}]}], "]"}]], "Input",ExpressionUU\
+ID->"80dd82da-913e-5240-b530-c6ebfc294744"],
+
+Cell["Then test candidate solutions with Hessian classification. ", "Text",ExpressionUUID->"d39df59d-74fc-ee47-b9d3-661dc10ad0fb"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"68cdc958-2104-1144-b484-63fa26d94c10"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["14. Coordinate and geometric extensions", "Title",ExpressionUUID->"49484bd7-7235-fa44-a476-d7e4a6888484"],
+
+Cell["\<\
+If the stabilized sector is studied in non-Cartesian coordinates, use the \
+built-in vector calculus operators with chart support: \
+\>", "Text",ExpressionUUID->"eabb87ed-4f1a-dd48-b966-a3bad9f08a84"],
+
+Cell[TextData[ButtonBox["Grad",
+ BaseStyle->"Link",
+ ButtonData->"paclet:ref/Grad"]], "Item",ExpressionUUID->"7b62c430-5c54-e04b-\
+a59f-86a179ead7db"],
+
+Cell[TextData[ButtonBox["Div",
+ BaseStyle->"Link",
+ ButtonData->"paclet:ref/Div"]], "Item",ExpressionUUID->"e9f7c4a4-f588-cd48-\
+a3a1-eb6b5acf518c"],
+
+Cell[TextData[ButtonBox["Laplacian",
+ BaseStyle->"Link",
+ ButtonData->"paclet:ref/Laplacian"]], "Item",ExpressionUUID->"e5951aa9-0f5f-\
+2b45-b438-84a28d5fbc87"],
+
+Cell[TextData[ButtonBox["Curl",
+ BaseStyle->"Link",
+ ButtonData->"paclet:ref/Curl"]], "Item",ExpressionUUID->"df3d4bed-ac5b-ba4e-\
+9961-14f0ccf40ab6"],
+
+Cell[TextData[{
+ "The classical scale-factor relations for orthogonal coordinates are \
+described in ",
+ ButtonBox["Vector Analysis",
+  BaseStyle->"Link",
+  ButtonData->"paclet:tutorial/VectorAnalysis#33330496"],
+ "."
+}], "Text",ExpressionUUID->"a74dc542-de0d-8a44-a5d5-84f9d1dad14f"],
+
+Cell["\<\
+This matters if one studies radial emergence, spherical defects, or \
+cosmological symmetry reductions. \
+\>", "Text",ExpressionUUID->"871ae10b-fdf2-5547-b86d-c7463779325e"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"05e0904e-df48-104a-8f76-a6714b38dae2"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["15. Dimensional consistency", "Title",ExpressionUUID->"6777fd88-1151-4f49-ac01-c461a4485a28"],
+
+Cell["Before interpreting any equation physically, validate units.", "Text",ExpressionUUID->"b6f8bad3-8eb5-f54a-bc0e-b6957e8747ae"],
+
+Cell[TextData[{
+ "The Function Repository tool ",
+ Cell[BoxData[
+  InterpretationBox[
+   TagBox[
+    TagBox[
+     DynamicModuleBox[{Typeset`open = False}, 
+      FrameBox[
+       PaneSelectorBox[{False->GridBox[{
+          {
+           PaneBox[GridBox[{
+              {
+               StyleBox[
+                StyleBox[
+                 AdjustmentBox["\<\"[\[FilledSmallSquare]]\"\>",
+                  BoxBaselineShift->-0.25,
+                  BoxMargins->{{0, 0}, {-1, -1}}], "ResourceFunctionIcon",
+                 
+                 FontColor->RGBColor[
+                  0.8745098039215686, 0.2784313725490196, 
+                   0.03137254901960784]],
+                ShowStringCharacters->False,
+                FontFamily->"Source Sans Pro Black",
+                FontSize->0.6538461538461539 Inherited,
+                FontWeight->"Heavy",
+                PrivateFontOptions->{"OperatorSubstitution"->False}], 
+               StyleBox[
+                RowBox[{
+                 StyleBox["UnitDimensionValidate", "ResourceFunctionLabel"], 
+                 " "}],
+                ShowAutoStyles->False,
+                ShowStringCharacters->False,
+                FontSize->Rational[12, 13] Inherited,
+                FontColor->GrayLevel[0.09999084492227013]]}
+             },
+             GridBoxSpacings->{"Columns" -> {{0.25}}}],
+            Alignment->Left,
+            BaseStyle->{LineSpacing -> {0, 0}, LineBreakWithin -> False},
+            BaselinePosition->Baseline,
+            FrameMargins->{{3, 0}, {0, 0}}], 
+           ItemBox[
+            PaneBox[
+             TogglerBox[Dynamic[Typeset`open], {True->
+              
+              DynamicBox[FEPrivate`FrontEndResource[
+               "FEBitmaps", "IconizeCloser"],
+               ImageSizeCache->{11., {1.231201171875, 9.768798828125}}], 
+              False->
+              
+              DynamicBox[FEPrivate`FrontEndResource[
+               "FEBitmaps", "IconizeOpener"],
+               ImageSizeCache->{11., {1.231201171875, 9.768798828125}}]},
+              Appearance->None,
+              BaselinePosition->Baseline,
+              ContentPadding->False,
+              FrameMargins->0],
+             Alignment->Left,
+             BaselinePosition->Baseline,
+             FrameMargins->{{1, 1}, {0, 0}}],
+            Frame->{{
+               Directive[
+                Opacity[0.5], 
+                RGBColor[
+                0.831298829690661, 0.847045900003161, 0.850952150003161]], 
+               False}, {False, False}}]}
+         },
+         BaselinePosition->{1, 1},
+         GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+         GridBoxItemSize->{
+          "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+         GridBoxSpacings->{"Columns" -> {{0}}, "Rows" -> {{0}}}], True->
+        GridBox[{
+          {GridBox[{
+             {
+              PaneBox[GridBox[{
+                 {
+                  StyleBox[
+                   AdjustmentBox[
+                    
+                    StyleBox["\<\"[\[FilledSmallSquare]]\"\>", 
+                    "ResourceFunctionIcon",
+                    
+                    FontColor->RGBColor[
+                    0.8745098039215686, 0.2784313725490196, 
+                    0.03137254901960784]],
+                    BoxBaselineShift->-0.25,
+                    BoxMargins->{{0, 0}, {-1, -1}}],
+                   ShowStringCharacters->False,
+                   FontFamily->"Source Sans Pro Black",
+                   FontSize->0.6538461538461539 Inherited,
+                   FontWeight->"Heavy",
+                   PrivateFontOptions->{"OperatorSubstitution"->False}], 
+                  StyleBox[
+                   RowBox[{
+                    StyleBox["UnitDimensionValidate", "ResourceFunctionLabel"],
+                     " "}],
+                   ShowAutoStyles->False,
+                   ShowStringCharacters->False,
+                   FontSize->Rational[12, 13] Inherited,
+                   FontColor->GrayLevel[0.09999084492227013]]}
+                },
+                GridBoxSpacings->{"Columns" -> {{0.25}}}],
+               Alignment->Left,
+               BaseStyle->{LineSpacing -> {0, 0}, LineBreakWithin -> False},
+               BaselinePosition->Baseline,
+               FrameMargins->{{3, 0}, {0, 0}}], 
+              ItemBox[
+               PaneBox[
+                TogglerBox[Dynamic[Typeset`open], {True->
+                 
+                 DynamicBox[FEPrivate`FrontEndResource[
+                  "FEBitmaps", "IconizeCloser"]], False->
+                 
+                 DynamicBox[FEPrivate`FrontEndResource[
+                  "FEBitmaps", "IconizeOpener"]]},
+                 Appearance->None,
+                 BaselinePosition->Baseline,
+                 ContentPadding->False,
+                 FrameMargins->0],
+                Alignment->Left,
+                BaselinePosition->Baseline,
+                FrameMargins->{{1, 1}, {0, 0}}],
+               Frame->{{
+                  Directive[
+                   Opacity[0.5], 
+                   RGBColor[
+                   0.831298829690661, 0.847045900003161, 0.850952150003161]], 
+                  False}, {False, False}}]}
+            },
+            BaselinePosition->{1, 1},
+            GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+            
+            GridBoxItemSize->{
+             "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+            GridBoxSpacings->{"Columns" -> {{0}}, "Rows" -> {{0}}}]},
+          {
+           StyleBox[
+            PaneBox[GridBox[{
+               {
+                RowBox[{
+                 TagBox["\<\"Version (latest): \"\>",
+                  "IconizedLabel"], " ", 
+                 TagBox["\<\"1.0.0\"\>",
+                  "IconizedItem"]}]},
+               {
+                TagBox[
+                 
+                 TemplateBox[{
+                  "\"Documentation \[RightGuillemet]\"", 
+                   "https://resources.wolframcloud.com/FunctionRepository/\
+resources/541238ca-47e0-4222-8843-aab352831a20/"},
+                  "HyperlinkURL"],
+                 "IconizedItem"]}
+              },
+              DefaultBaseStyle->"Column",
+              GridBoxAlignment->{"Columns" -> {{Left}}},
+              
+              GridBoxItemSize->{
+               "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}],
+             Alignment->Left,
+             BaselinePosition->Baseline,
+             FrameMargins->{{5, 4}, {0, 4}}], "DialogStyle",
+            FontFamily->"Roboto",
+            FontSize->11]}
+         },
+         BaselinePosition->{1, 1},
+         GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+         GridBoxDividers->{"Columns" -> {{None}}, "Rows" -> {False, {
+              GrayLevel[0.8]}, False}},
+         GridBoxItemSize->{
+          "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}]}, Dynamic[
+        Typeset`open],
+        BaselinePosition->Baseline,
+        ImageSize->Automatic],
+       Background->RGBColor[
+        0.968505860940661, 0.976440431253161, 0.984252931253161],
+       BaselinePosition->Baseline,
+       DefaultBaseStyle->{
+        LightDarkAutoColorRules -> <|"MarkedColors" -> True|>},
+       FrameMargins->{{0, 0}, {1, 0}},
+       FrameStyle->RGBColor[
+        0.831298829690661, 0.847045900003161, 0.850952150003161],
+       RoundingRadius->4]],
+     #& ,
+     TagBoxNote->" "],
+    {"FunctionResourceBox", 
+     RGBColor[0.8745098039215686, 0.2784313725490196, 0.03137254901960784], 
+     "UnitDimensionValidate"},
+    TagBoxNote->"FunctionResourceBox"],
+   ResourceFunction["UnitDimensionValidate"],
+   Selectable->False]], "InlineWL", "Input",
+  ShowAutoStyles->True,
+  ShowSyntaxStyles->True,
+  LanguageCategory->"Input",
+  ShowStringCharacters->True,ExpressionUUID->
+  "309f2b02-a977-f24f-8f4b-ee87b6896774"],
+ " is appropriate for candidate physical equations."
+}], "Text",ExpressionUUID->"89a358f5-e9dc-f74c-b299-572f5873978a"],
+
+Cell["This is especially important if: ", "Text",ExpressionUUID->"3a04afd0-3c67-2f42-a110-155e45014c0c"],
+
+Cell[TextData[{
+ StyleBox["\[Rho]", "TI"],
+ " is assigned information-like units,"
+}], "Item",ExpressionUUID->"5a263482-5382-be42-b0a9-2dfca91b66ec"],
+
+Cell[TextData[{
+ StyleBox["\[Chi]", "TI"],
+ " is dimensionless because of ",
+ Cell[BoxData[
+  RowBox[{"Log", "[", "\[Chi]", "]"}]], "InlineWL", "Input",
+  ShowAutoStyles->True,
+  ShowSyntaxStyles->True,
+  LanguageCategory->"Input",
+  ShowStringCharacters->True,ExpressionUUID->
+  "8534022f-f9d7-f14d-8890-43a69a6b0270"],
+ ","
+}], "Item",ExpressionUUID->"f61f18cf-0b99-a54a-964f-2e0b305764a2"],
+
+Cell[TextData[{
+ "and ",
+ StyleBox["r", "TI"],
+ " is interpreted as a resolution scale or coupling amplitude."
+}], "Item",ExpressionUUID->"acb95434-4692-9648-8bed-d5e3d2c80674"],
+
+Cell["A safe minimal choice is: ", "Text",ExpressionUUID->"57780ab0-be48-d047-9968-e9ae7e1664b7"],
+
+Cell[TextData[{
+ StyleBox["\[Chi]", "TI"],
+ " dimensionless,"
+}], "Item",ExpressionUUID->"502f0cf3-fc17-2544-9440-0f7682ed502a"],
+
+Cell[TextData[{
+ StyleBox["r", "TI"],
+ " carrying whatever unit makes ",
+ Cell[BoxData[Cell["\[Chi] r^2",
+   Background->None,ExpressionUUID->"c24b3b40-e5ef-5442-b454-f1f0a44b9cc1"]], 
+  "InlineCode",ExpressionUUID->"91635fcd-6e57-d64c-bc41-cd2b7c17f047"],
+ " match the potential density,"
+}], "Item",ExpressionUUID->"c3607adf-8e17-bf45-a409-b0250673f68b"],
+
+Cell[TextData[{
+ StyleBox["\[Rho]", "TI"],
+ " carrying the same unit as the potential density if multiplied by \
+dimensionless ",
+ Cell[BoxData[
+  RowBox[{"Log", "[", "\[Chi]", "]"}]], "InlineWL", "Input",
+  ShowAutoStyles->True,
+  ShowSyntaxStyles->True,
+  LanguageCategory->"Input",
+  ShowStringCharacters->True,ExpressionUUID->
+  "2e14461c-8b6e-4d4d-a470-4b1c58ab8f24"],
+ "."
+}], "Item",ExpressionUUID->"eb320735-71fd-2b43-a7fe-033affade6f9"],
+
+Cell["\<\
+These choices must be fixed explicitly before empirical interpretation. \
+\>", "Text",ExpressionUUID->"e340d41d-cca9-d449-9c7b-154f413341c3"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"6acce886-d535-ad4d-9525-73d0f08851c7"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["16. What is corrected relative to earlier drafts", "Title",ExpressionUUID->"7ae2a447-08c4-d449-b9eb-63df6fcdabb4"],
+
+Cell[CellGroupData[{
+
+Cell["16.1 Supported corrections", "Section",ExpressionUUID->"5541d63f-2550-094d-9f0a-915463858210"],
+
+Cell[TextData[{
+ "The raw algebraic ",
+ Cell[BoxData[Cell["\[Rho] Log[\[Chi]] + \[Chi] r^2",
+   Background->None,ExpressionUUID->"9dd12be8-33f2-e047-a71d-6d32c1b6282e"]], 
+  "InlineCode",ExpressionUUID->"fb2acd9c-6de5-b043-b796-951112c7154a"],
+ " stationarity sector alone is ",
+ StyleBox["not",
+  FontWeight->Bold],
+ " a positive-definite stable minimum. [M]"
+}], "Item",ExpressionUUID->"44a614eb-9705-d645-b8cb-8bc928ac19f0"],
+
+Cell["\<\
+Therefore, claims of automatic stabilized emergence from that raw form are \
+unsupported. [R]\
+\>", "Item",ExpressionUUID->"261f31bc-ff4d-3446-b198-e9c87353ca2f"],
+
+Cell[TextData[{
+ "Euclidean-sign derivative terms do ",
+ StyleBox["not",
+  FontWeight->Bold],
+ " define relativistic propagation. [M]"
+}], "Item",ExpressionUUID->"6d4558ea-59d1-ea42-b9e0-f59e92639bb0"],
+
+Cell["\<\
+Wave, frequency, and resonance claims require a Lorentzian kinetic structure. \
+[M]\
+\>", "Item",ExpressionUUID->"52b99755-70e3-b54f-969f-871636e85d1b"],
+
+Cell["\<\
+Measurement should be represented by explicit readout functionals or coupling \
+operators, not by vague declaration. [M]\
+\>", "Item",ExpressionUUID->"d2b42413-8379-3948-ad27-c098d841537a"],
+
+Cell["\<\
+Emergent spacetime remains conjectural unless an effective metric and \
+observable propagation law are derived. [OPEN]\
+\>", "Item",ExpressionUUID->"7b134d48-d3f3-d543-b40f-6c5256faa95f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["16.2 Preserved interpretive core", "Section",ExpressionUUID->"1269c764-cd45-6e4b-8d47-746a123d4c5b"],
+
+Cell["The following can be preserved as ontology, not theorem: ", "Text",ExpressionUUID->"ee377e76-9c99-2d46-9542-6233905581d6"],
+
+Cell["unmeasured potential precedes measured distinction,", "Item",ExpressionUUID->"ea5ac314-4f9e-7949-a351-6882c242a28f"],
+
+Cell["measurement acts as a stabilizing/selective process,", "Item",ExpressionUUID->"3674b8ce-4615-254a-bcc2-9e16265f2f97"],
+
+Cell["\<\
+realized reality corresponds to persistent readout-stable sectors,\
+\>", "Item",ExpressionUUID->"1de7f74a-4c99-414f-a7dc-baf5aaba366b"],
+
+Cell["\<\
+recursive self-reference can be represented mathematically by nonlinear \
+reflective coupling.\
+\>", "Item",ExpressionUUID->"2f0d73cf-1cbf-f147-b1f3-b903c2b6cc53"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"6c1337a5-4512-bc4f-98c5-83005d9eaad6"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["17. Recommended full research notebook structure", "Title",ExpressionUUID->"cbb98c9a-f72c-b542-9dcd-3defc54a57f8"],
+
+Cell[CellGroupData[{
+
+Cell["Section A. Definitions", "Section",ExpressionUUID->"9fcf585e-1d76-5b40-8f88-6f2b43336f65"],
+
+Cell[TextData[{
+ "fields ",
+ Cell[BoxData[Cell["\[Rho], \[Chi], r",
+   Background->None,ExpressionUUID->"1e4a09cc-426a-2e48-84ea-85e4ad3b9a7a"]], 
+  "InlineCode",ExpressionUUID->"6df79dd4-5a05-c142-ae91-38dbb8d17b7d"]
+}], "Item",ExpressionUUID->"7c7cb386-57d5-e346-991c-bee8cee2f4ab"],
+
+Cell["domains and units", "Item",ExpressionUUID->"359c14cd-aab8-5c48-8843-d2bd44218230"],
+
+Cell["Euclidean vs Lorentzian convention", "Item",ExpressionUUID->"012479b2-6234-b149-89d3-724fba33d099"],
+
+Cell["admissible parameter region", "Item",ExpressionUUID->"cbf2ae6f-ee01-a44c-8b1e-a835155f9a83"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Section B. Algebraic sector", "Section",ExpressionUUID->"62d9a071-e942-4849-a499-caf106fe3958"],
+
+Cell["stationary points", "Item",ExpressionUUID->"7e857837-0252-1f44-8f5f-a43ae0216b05"],
+
+Cell["Hessian classification", "Item",ExpressionUUID->"ca663fc2-9cad-574b-92e9-19e98fbb64e0"],
+
+Cell["bifurcation structure", "Item",ExpressionUUID->"ab88a711-ca16-d243-a3cf-fbfc077b0f23"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Section C. Field equations", "Section",ExpressionUUID->"83deea7d-e6bc-1d49-9f5f-351fd6cd6b6e"],
+
+Cell["Euler\[Dash]Lagrange derivation", "Item",ExpressionUUID->"3adcba31-e99b-df47-93ad-ded63845c8b5"],
+
+Cell["homogeneous reductions", "Item",ExpressionUUID->"d4fdd87a-3f10-8a46-b8ab-b44c62274220"],
+
+Cell["1D static reductions", "Item",ExpressionUUID->"e3b6c473-1bfd-9640-a4e3-f19a222ba3f8"],
+
+Cell["symmetry-reduced radial reductions", "Item",ExpressionUUID->"500e975a-db6d-2841-980d-b5698131eb7c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Section D. Linearized dynamics", "Section",ExpressionUUID->"7899b2e7-3173-b64f-814a-1d99bedcc80a"],
+
+Cell["mass/stiffness matrix", "Item",ExpressionUUID->"6f594ae5-adbf-b14b-81a0-4bf0d997eacc"],
+
+Cell["eigenmodes", "Item",ExpressionUUID->"5d4f2d52-3166-7149-92fe-72bd50e66258"],
+
+Cell["dispersion relations", "Item",ExpressionUUID->"eded36fe-0c6d-d747-951b-cf1bab6c3e62"],
+
+Cell["hyperbolic/elliptic classification", "Item",ExpressionUUID->"73ed2b8f-2d76-ec40-9fe4-483258da326b"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Section E. Multiscale sector", "Section",ExpressionUUID->"c3533c75-82d0-6149-81b7-cfd1d7f3f553"],
+
+Cell["nondimensionalization", "Item",ExpressionUUID->"be9e8432-2344-0343-a391-1800071ccde0"],
+
+Cell["coarse-graining", "Item",ExpressionUUID->"6b674066-6c80-9144-b66a-70ae6925d957"],
+
+Cell["effective action / scale flow", "Item",ExpressionUUID->"33c72648-de21-d044-be99-98e2143ca38c"],
+
+Cell["fixed-point analysis", "Item",ExpressionUUID->"94e32023-73a5-cb41-99dd-ed05dd8307f9"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Section F. Readout / measurement sector", "Section",ExpressionUUID->"c0c44003-f2e3-d945-8684-53b34de17654"],
+
+Cell["observable functionals", "Item",ExpressionUUID->"2fe1fda0-ff32-5d40-b126-ed2ad34dd74b"],
+
+Cell["readout source terms", "Item",ExpressionUUID->"ba3d0355-6e11-1640-a436-bd901c3eeb8b"],
+
+Cell["stability under repeated coupling", "Item",ExpressionUUID->"bb206f74-3793-5743-8a27-e91e9e9e4729"],
+
+Cell["decoherence surrogates", "Item",ExpressionUUID->"85bccde9-f5e9-684f-b170-743db210f5f5"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Section G. Test structures", "Section",ExpressionUUID->"92c3af5b-1cc2-3a41-b928-a61eec579d11"],
+
+Cell["double-slit-inspired surrogate visibility law", "Item",ExpressionUUID->"09c7b1bc-0da9-8a48-8da5-ca5ee7e2b6a7"],
+
+Cell["scale-dependent decoherence law", "Item",ExpressionUUID->"1d42fd64-b55f-6243-9f64-dba83b626b60"],
+
+Cell["analogue-metric propagation shifts", "Item",ExpressionUUID->"3294e044-0b88-c24a-9af8-2e23a25ca2d7"],
+
+Cell["parameter-estimation workflow", "Item",ExpressionUUID->"93b717dc-f74f-684c-99d8-e48bfa788891"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Section H. Open problems", "Section",ExpressionUUID->"5e36865f-63cc-5946-9c33-d70ec7711277"],
+
+Cell["derive readout operator from first principles", "Item",ExpressionUUID->"47109928-a5a7-8f4f-afae-5ba36fdd0b97"],
+
+Cell["derive effective metric rather than postulate it", "Item",ExpressionUUID->"0d6b3a35-e384-3741-a2f8-d828c38697a0"],
+
+Cell["connect to actual experimental observables", "Item",ExpressionUUID->"2d1dda6a-3b6e-4a43-9b4b-e44599fbaed4"],
+
+Cell["\<\
+determine whether any unique prediction differs from standard EFT/open-system \
+models\
+\>", "Item",ExpressionUUID->"c898fd64-aea2-6542-9857-8506d62f22c1"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"97c311f1-dbea-e940-ba40-d1f6419e78aa"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["18. A compact corrected statement of the framework", "Title",ExpressionUUID->"fefbfb8e-0774-9a43-868a-e5d4d1667b22"],
+
+Cell[CellGroupData[{
+
+Cell["18.1 Interpretive statement [I]", "Section",ExpressionUUID->"9dc7e684-6070-0e4a-bc49-6651ea89406d"],
+
+Cell["\<\
+Reality is modeled not as a primitive given, but as a stabilized subset of a \
+broader admissible potential domain. Measurement is interpreted as reflective \
+selection and persistence-enabling constraint rather than mere passive \
+observation. \
+\>", "Text",ExpressionUUID->"7ce92ed7-5903-4946-a689-ad79cd450199"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["18.2 Mathematical core [M]", "Section",ExpressionUUID->"a1aaff2c-59d9-da43-9c39-d9e66a7262fc"],
+
+Cell["\<\
+A minimally rigorous OPF-style realization is a three-scalar field theory \
+with: \
+\>", "Text",ExpressionUUID->"e04da68b-4868-5944-9449-9313cd5e31a3"],
+
+Cell[TextData[{
+ "one information-like field ",
+ StyleBox["\[Rho]", "TI"],
+ ","
+}], "Item",ExpressionUUID->"23816dea-ab14-0e4c-8d1b-bad6e6ee2afb"],
+
+Cell[TextData[{
+ "one admissibility/complexity field ",
+ Cell[BoxData[Cell["\[Chi] > 0",
+   Background->None,ExpressionUUID->"5e8d1a9d-5e36-544b-830e-ac0be3802bd7"]], 
+  "InlineCode",ExpressionUUID->"1b7b8c2f-9d7b-0344-8a90-971c258ba182"],
+ ","
+}], "Item",ExpressionUUID->"2c453e92-111c-1f45-b185-652c4d67d02e"],
+
+Cell[TextData[{
+ "one reflective coupling field ",
+ StyleBox["r", "TI"],
+ ","
+}], "Item",ExpressionUUID->"86ead29a-fea4-5940-9d90-6cb84cbd5bb7"],
+
+Cell["a stabilizing potential,", "Item",ExpressionUUID->"dccaa722-13c6-6348-952d-d285ae924dbb"],
+
+Cell["and explicit observable functionals defining readout.", "Item",ExpressionUUID->"803a539d-f25d-0442-98c1-2df11a4b4101"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["18.3 What remains open [OPEN]", "Section",ExpressionUUID->"177a896a-3e28-0547-9638-c66027407d47"],
+
+Cell["It is not yet derived that: ", "Text",ExpressionUUID->"5d244f45-f9f1-ef44-84cf-591395f136c6"],
+
+Cell["spacetime genuinely emerges from this model,", "Item",ExpressionUUID->"58d1cdf3-a586-e74b-9453-7138fff0413e"],
+
+Cell["\<\
+consciousness is mathematically identified with reflective coupling,\
+\>", "Item",ExpressionUUID->"8fe7067d-5eb0-7842-949c-5c7cfe1903a3"],
+
+Cell["\<\
+or the framework reproduces known particle physics or gravity.\
+\>", "Item",ExpressionUUID->"8b1fd8c6-500e-a948-8c93-a8a20e980b39"],
+
+Cell["\<\
+Those remain research objectives, not established consequences. \
+\>", "Text",ExpressionUUID->"c15b8d7f-3ac2-b04b-b159-fdd648550c10"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"dbf5e7f8-d75f-f145-9ae7-06dea9b9e98f"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["19. Suggested Wolfram Language implementation checklist", "Title",ExpressionUUID->"e693a56d-d7d0-8e44-b659-18184736307a"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+    "1.", " ", "Define", " ", "potential", " ", "and", " ", "admissible", " ",
+      "domain", " ", "\[Chi]"}], " ", ">", " ", "0"}], " ", "*)"}], 
+  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "2.", " ", "Solve", " ", "homogeneous", " ", "stationary", " ", 
+    "equations"}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Reduce", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Thread", "[", 
+       RowBox[{"gradV", "==", "0"}], "]"}], "&&", 
+      RowBox[{"\[Chi]b", ">", "0"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"\[Rho]b", ",", "\[Chi]b", ",", "rb"}], "}"}], ",", "Reals", ",", 
+     RowBox[{"MaxExtraConditions", "->", "All"}]}], "]"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"3.", " ", "Classify", " ", "candidate", " ", "vacua"}], " ", 
+    "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"PositiveDefiniteMatrixQ", "[", 
+    RowBox[{"hessianV", " ", "/.", " ", "candidate"}], "]"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"4.", " ", "Derive", " ", "Euler"}], "\[Dash]", 
+     RowBox[{"Lagrange", " ", "equations"}]}], " ", "*)"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "5.", " ", "Linearize", " ", "about", " ", "a", " ", "stable", " ", 
+     "background"}], " ", "*)"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"6.", " ", "Extract", " ", 
+     RowBox[{"Hessian", " ", "/", " ", "stiffness"}], " ", "matrix"}], " ", 
+    "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "7.", " ", "Compute", " ", "eigenmodes", " ", "and", " ", "dispersion", " ",
+      "laws"}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"Eigensystem", "[", 
+    RowBox[{"hessianV", " ", "/.", " ", "candidate"}], "]"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"8.", " ", "Build", " ", "observable", " ", "functionals"}], " ", 
+    "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"9.", " ", "Nondimensionalize"}], " ", "*)"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "10.", " ", "Compare", " ", "surrogate", " ", "predictions", " ", "with", 
+     " ", "candidate", " ", "experiments"}], " ", "*)"}]}]}]], "Input",Express\
+ionUUID->"e82be92f-1c0a-ef46-a476-58d4b50c0735"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TemplateBox[{0},
+      "Spacer1"]},
+    {
+     TemplateBox[{0},
+      "Spacer1"]}
+   },
+   AutoDelete->False,
+   FrameStyle->Directive[
+     LightDarkSwitched[
+      GrayLevel[0.8], 
+      GrayLevel[0.4867756]], 
+     AbsoluteThickness[1]],
+   GridBoxDividers->{
+    "Columns" -> {False, {True}, False}, "Rows" -> {False, {True}, False}},
+   GridBoxItemSize->{"Columns" -> {{Fit}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Text", "MarkdownDelimiter",
+ ShowStringCharacters->False,
+ Background->None,ExpressionUUID->"063329d6-833b-644e-b48b-b7776dbbf7a8"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["20. Final corrected conclusion", "Title",ExpressionUUID->"63bf25a0-cebe-fa45-a29e-e199e8fae879"],
+
+Cell["\<\
+The most accurate complete formulation supported by the supplied material is: \
+\>", "Text",ExpressionUUID->"87d2af0f-1a93-ac46-9c8b-032babdbeaa6"],
+
+Cell[TextData[{
+ StyleBox["Layer 0",
+  FontWeight->Bold],
+ " should be treated as unmeasured admissible potential, not a directly \
+measurable vacuum state."
+}], "Item",ExpressionUUID->"4eba333b-3cff-244f-9d40-28d442cf7980"],
+
+Cell[TextData[{
+ StyleBox["Layer 1",
+  FontWeight->Bold],
+ " can be modeled as a nonlinear multiscalar field system with explicit \
+reflective coupling."
+}], "Item",ExpressionUUID->"5c0d6c72-00e0-9a4b-8aff-93227f8c2201"],
+
+Cell[TextData[{
+ StyleBox["Layer 2",
+  FontWeight->Bold],
+ " should be defined as the subset of stable, persistent, readout-supporting \
+solutions."
+}], "Item",ExpressionUUID->"c9dc1ce6-295b-eb41-bd4d-0fa1f06e53c3"],
+
+Cell["\<\
+The original raw algebraic model is insufficient for stability and must be \
+regularized.\
+\>", "Item",ExpressionUUID->"3893bd9e-e117-594a-9105-3f4a747a917f"],
+
+Cell["\<\
+Any claims about frequencies, propagation, or emergence of spacetime require \
+a Lorentzian action and explicit observable maps.\
+\>", "Item",ExpressionUUID->"4427c58c-fcc6-7841-be04-dc1c1e420ac2"],
+
+Cell["\<\
+The mirrored / recursive self-measurement idea can be represented \
+mathematically as nonlinear backreaction and readout coupling, but its \
+stronger consciousness claims remain interpretive or conjectural.\
+\>", "Item",ExpressionUUID->"d55f12e2-b54c-c148-b1d5-89582fd1a51a"],
+
+Cell[TextData[{
+ "If you want, the next step can be a ",
+ StyleBox["fully executable Wolfram Language notebook",
+  FontWeight->Bold],
+ " that includes:"
+}], "Text",ExpressionUUID->"5142517d-e1c6-4240-9b1d-98c5d348b1ee"],
+
+Cell["\<\
+1. symbolic derivation of the corrected Euler\[Dash]Lagrange equations,\
+\>", "Text",ExpressionUUID->"ac348070-d480-d048-8d43-cf910a14cfd2"],
+
+Cell["2. stationary-point solving,", "Text",ExpressionUUID->"a4298bab-388e-cf4c-b1ce-d0e696382c36"],
+
+Cell["3. Hessian stability analysis,", "Text",ExpressionUUID->"d671c9c5-f6ec-4642-920e-8a61ba1fb90e"],
+
+Cell["4. linearized mode extraction,", "Text",ExpressionUUID->"f192d920-c7d8-0448-adb2-1961a5760f87"],
+
+Cell["5. nondimensionalization,", "Text",ExpressionUUID->"64b49b8d-9c8b-d943-9377-841692d6dfd4"],
+
+Cell["\<\
+6. and a test-surrogate section for decoherence/measurement visibility.\
+\>", "Text",ExpressionUUID->"b4d28a21-cac1-f449-89d7-07b7b59b608a"]
+}, Open  ]]
+},
+WindowSize->{788.25, 946.5},
+WindowMargins->{{Automatic, 936.75}, {153.75, Automatic}},
+Magnification:>0.8 Inherited,
+FrontEndVersion->"15.0 for Microsoft Windows (64-bit) (May 19, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"61081884-dc4d-3140-b695-b372236ee4b5"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 94, 0, 77, "Title",ExpressionUUID->"673c8972-228d-c442-b71c-db527fa267de"],
+Cell[CellGroupData[{
+Cell[695, 26, 121, 0, 82, "Section",ExpressionUUID->"9dd84237-318d-b446-92d0-19e2182dc4de"],
+Cell[819, 28, 211, 5, 44, "Text",ExpressionUUID->"61e5ba9f-126c-1241-bdfb-377516bfc3ca"],
+Cell[1033, 35, 655, 20, 97, "Text",ExpressionUUID->"e92115a5-b7ae-174e-a272-4890886cd123"],
+Cell[1691, 57, 596, 20, 39, "Text",ExpressionUUID->"e2949012-9d5e-bc40-b4cd-3478100180d2"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2336, 83, 91, 0, 77, "Title",ExpressionUUID->"4d9a4c38-be89-8e4e-9e84-74e2fcadcc25"],
+Cell[CellGroupData[{
+Cell[2452, 87, 94, 0, 52, "Section",ExpressionUUID->"ac4f104a-bbe1-2642-81f4-6b5b23ea5d15"],
+Cell[2549, 89, 118, 0, 27, "Text",ExpressionUUID->"881a7519-945f-6846-96ec-5a58d80fb89c"],
+Cell[2670, 91, 166, 4, 24, "Item",ExpressionUUID->"a016c9b6-5bdf-cb4a-b536-221aac14b851"],
+Cell[2839, 97, 162, 4, 24, "Item",ExpressionUUID->"b781c620-0db0-ce42-8057-e92ee460ad34"],
+Cell[3004, 103, 156, 4, 24, "Item",ExpressionUUID->"a06fb933-280d-5941-b846-6bffb0fd4c0d"],
+Cell[3163, 109, 158, 4, 24, "Item",ExpressionUUID->"675307a0-d9da-a044-bafc-235840dc2228"],
+Cell[3324, 115, 169, 4, 24, "Item",ExpressionUUID->"f86f22b6-2050-1a43-a320-2e5dbd8d5173"],
+Cell[3496, 121, 173, 4, 24, "Item",ExpressionUUID->"a16dc333-efd1-f646-ade7-0a7b94e20b64"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3706, 130, 102, 0, 52, "Section",ExpressionUUID->"044ff154-9d99-c34e-bc97-054880de0677"],
+Cell[3811, 132, 212, 5, 27, "Text",ExpressionUUID->"21b97d11-fc25-114b-b376-3940b9afb738"],
+Cell[4026, 139, 238, 6, 44, "Text",ExpressionUUID->"676c1d73-626d-3847-b89c-e882f825dffd"],
+Cell[4267, 147, 96, 0, 27, "Text",ExpressionUUID->"80c41b89-ae3f-044a-9086-0d1d05d4080d"],
+Cell[4366, 149, 96, 0, 24, "Item",ExpressionUUID->"a596a243-d3b7-7340-82de-1a0716e136d2"],
+Cell[4465, 151, 89, 0, 24, "Item",ExpressionUUID->"6d103d95-3017-1b4b-b93e-d6351f748dc0"],
+Cell[4557, 153, 92, 0, 24, "Item",ExpressionUUID->"c923367a-cd19-1947-b301-46caafd38392"],
+Cell[4652, 155, 96, 0, 24, "Item",ExpressionUUID->"3c2e0c9a-a2ac-2849-bf0a-f5c64e13f58d"],
+Cell[4751, 157, 100, 0, 24, "Item",ExpressionUUID->"531e2080-9ceb-1f44-ba26-b26a2b88efef"],
+Cell[4854, 159, 596, 20, 39, "Text",ExpressionUUID->"0277fc5d-83b7-014c-9122-3686aae88998"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5499, 185, 103, 0, 77, "Title",ExpressionUUID->"b72934ec-e15b-9d45-b10e-7844a9c717d0"],
+Cell[CellGroupData[{
+Cell[5627, 189, 111, 0, 52, "Section",ExpressionUUID->"db8fea87-caf2-7e4e-afcc-a93ec476bb94"],
+Cell[5741, 191, 100, 0, 27, "Text",ExpressionUUID->"b0a4cfb6-5c9c-114c-b169-97e12538ad4b"],
+Cell[5844, 193, 328, 8, 24, "Item",ExpressionUUID->"50eb1720-cfc1-ff4e-bde4-e6eed6845f31"],
+Cell[6175, 203, 162, 5, 24, "Item",ExpressionUUID->"37559458-e6d3-3e42-bfd1-c592692b5198"],
+Cell[6340, 210, 103, 0, 24, "Item",ExpressionUUID->"e0371b76-3886-4640-a825-ae2d29d62d4f"],
+Cell[6446, 212, 128, 0, 24, "Item",ExpressionUUID->"ea01f68b-8a72-a040-ada2-9f93a2be8694"],
+Cell[6577, 214, 108, 0, 27, "Text",ExpressionUUID->"390e55f0-b3df-b342-a1bb-4eeeb136c9a3"],
+Cell[6688, 216, 189, 5, 24, "Item",ExpressionUUID->"c04ca122-87eb-f143-a3b9-7ece37a3a2f7"],
+Cell[6880, 223, 223, 5, 24, "Item",ExpressionUUID->"6b440342-7416-0d4d-95bd-4d0386abc443"],
+Cell[7106, 230, 93, 0, 27, "Text",ExpressionUUID->"45efad07-a16b-6045-be9f-422e1822d5a1"],
+Cell[7202, 232, 875, 23, 35, "Text",ExpressionUUID->"d764e16b-9ea1-0b45-a5d7-af5602dcb2e9"],
+Cell[8080, 257, 193, 3, 27, "Text",ExpressionUUID->"790fa962-3522-d24d-aedb-71e4d85ab891"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8310, 265, 121, 0, 52, "Section",ExpressionUUID->"4aaa111d-3098-6d4c-977e-d7b7a4d12c50"],
+Cell[8434, 267, 142, 2, 27, "Text",ExpressionUUID->"af430af9-84ed-cf46-a02c-1fdbe7538060"],
+Cell[8579, 271, 147, 3, 24, "Item",ExpressionUUID->"432059af-2e97-6d4d-9d97-b18c330925e7"],
+Cell[8729, 276, 607, 14, 24, "Item",ExpressionUUID->"fdfcf557-876f-ea4e-a2be-c4acf6c8af3a"],
+Cell[9339, 292, 150, 3, 24, "Item",ExpressionUUID->"e2ee6ec8-6371-334b-a013-50187c35dfea"],
+Cell[9492, 297, 87, 0, 27, "Text",ExpressionUUID->"a4748057-5c1b-4f42-b18d-c8632d05001d"],
+Cell[9582, 299, 157, 3, 24, "Item",ExpressionUUID->"9576aea9-a160-534e-9f15-da6b11ab5764"],
+Cell[9742, 304, 160, 3, 24, "Item",ExpressionUUID->"f41b78ec-384a-2b48-817f-95803a4996b3"],
+Cell[9905, 309, 167, 3, 24, "Item",ExpressionUUID->"8bce68f6-59d1-664c-9d93-43ad62276cab"],
+Cell[10075, 314, 171, 3, 27, "Text",ExpressionUUID->"472902fe-e43b-ed46-8cbf-06733d318df4"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[10283, 322, 122, 0, 52, "Section",ExpressionUUID->"2c7a5c76-69b9-7b47-ae59-9c673477075b"],
+Cell[10408, 324, 293, 6, 27, "Text",ExpressionUUID->"fec6cb2f-579a-5446-bcd9-30f66e7b1e99"],
+Cell[10704, 332, 109, 0, 24, "Item",ExpressionUUID->"edc88d6f-083d-d540-87cb-7251f1e18f38"],
+Cell[10816, 334, 99, 0, 24, "Item",ExpressionUUID->"16119367-717b-1942-82e2-dcda6e571fea"],
+Cell[10918, 336, 116, 0, 24, "Item",ExpressionUUID->"a656deec-f1a8-ec44-98e5-75e3d1a12e99"],
+Cell[11037, 338, 106, 0, 27, "Text",ExpressionUUID->"c2a34ca0-3098-e043-a57f-4bd208904155"],
+Cell[11146, 340, 95, 0, 24, "Item",ExpressionUUID->"4ee73bc9-94a1-4b40-a0ad-4269feb4f606"],
+Cell[11244, 342, 142, 2, 24, "Item",ExpressionUUID->"c52a9223-59c5-bf42-82b3-df6be7838c21"],
+Cell[11389, 346, 117, 0, 24, "Item",ExpressionUUID->"c4c72723-f5c0-7e4e-9f40-beda4380a5bd"],
+Cell[11509, 348, 596, 20, 39, "Text",ExpressionUUID->"fb0786c7-9fc8-ad44-856b-2409952f8e51"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[12154, 374, 106, 0, 77, "Title",ExpressionUUID->"f710bac1-eb22-0b4c-9105-a7769e014845"],
+Cell[CellGroupData[{
+Cell[12285, 378, 95, 0, 52, "Section",ExpressionUUID->"a00ec3a8-b527-2240-8b37-cd9ac54cd9f4"],
+Cell[12383, 380, 167, 3, 27, "Text",ExpressionUUID->"f4d40459-3a53-414d-9f4f-8cc5074c970b"],
+Cell[12553, 385, 445, 9, 27, "Text",ExpressionUUID->"29398954-c75a-b241-814e-5770db5f0b0a"],
+Cell[13001, 396, 117, 0, 27, "Text",ExpressionUUID->"c9ea0eb4-66b7-b04d-b633-c06a20fbc936"],
+Cell[CellGroupData[{
+Cell[13143, 400, 114, 0, 42, "Subsection",ExpressionUUID->"b46bc109-feed-f045-a23e-d8e02039a091"],
+Cell[13260, 402, 83, 0, 27, "Text",ExpressionUUID->"dc7cc271-e07a-6c43-80e2-5834ef5954fe"],
+Cell[13346, 404, 84, 0, 24, "Item",ExpressionUUID->"57d10584-00f8-6640-a511-e687afbb20e9"],
+Cell[13433, 406, 94, 0, 24, "Item",ExpressionUUID->"c2964ca5-07b5-8a4e-97a3-aa65d2779d04"],
+Cell[13530, 408, 95, 0, 24, "Item",ExpressionUUID->"02013583-c775-8f4b-b2b4-55360d50b1d7"],
+Cell[13628, 410, 87, 0, 24, "Item",ExpressionUUID->"694a65b6-a1f1-924e-9753-b958ca63673c"],
+Cell[13718, 412, 114, 0, 24, "Item",ExpressionUUID->"5a4c6fdc-7efa-9e48-aacc-47915d059952"],
+Cell[13835, 414, 532, 10, 27, "Text",ExpressionUUID->"9acbe945-ad56-d341-8ea2-4b44c5a63072"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[14404, 429, 113, 0, 42, "Subsection",ExpressionUUID->"c00c9b56-2717-7048-bd8a-7e1a42f77eba"],
+Cell[14520, 431, 83, 0, 27, "Text",ExpressionUUID->"ffd113ca-63dd-6143-8691-d01a91559c24"],
+Cell[14606, 433, 83, 0, 24, "Item",ExpressionUUID->"b4c2c34b-0107-d943-8e9f-31c4817c3358"],
+Cell[14692, 435, 82, 0, 24, "Item",ExpressionUUID->"f0520982-5fdf-4a4c-af83-a0902b972ff4"],
+Cell[14777, 437, 89, 0, 24, "Item",ExpressionUUID->"b4b35fa9-918b-8e40-a648-03c19e396791"],
+Cell[14869, 439, 97, 0, 24, "Item",ExpressionUUID->"7a2d9110-0cd8-c34a-a6f5-45187c5e6ff0"],
+Cell[14969, 441, 1022, 22, 57, "Text",ExpressionUUID->"0ccace6a-911f-404b-9fe6-8a2bccf6e21b"],
+Cell[15994, 465, 596, 20, 39, "Text",ExpressionUUID->"c0e1cc5e-b184-e849-9bae-1753e7617a04"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[16651, 492, 109, 0, 77, "Title",ExpressionUUID->"76b872b3-e0f0-8242-9591-a3737af34f34"],
+Cell[CellGroupData[{
+Cell[16785, 496, 145, 2, 52, "Section",ExpressionUUID->"a93a575e-06c4-b840-8860-c3d5eef6d13d"],
+Cell[16933, 500, 1443, 33, 62, "Text",ExpressionUUID->"7f7d1d0e-d86f-da44-a565-5285b87846ff"],
+Cell[18379, 535, 2225, 57, 60, "Text",ExpressionUUID->"70bd9374-1543-ee40-8fee-23c010b2fca2"],
+Cell[20607, 594, 195, 3, 27, "Text",ExpressionUUID->"7e940afd-eeb4-5541-a800-41e982e17e91"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[20839, 602, 124, 0, 52, "Section",ExpressionUUID->"5a6ce9a8-2a96-8445-a706-b7b1fd19ed5b"],
+Cell[20966, 604, 229, 4, 27, "Text",ExpressionUUID->"9da3149e-1884-c44a-ab70-a615db5598d6"],
+Cell[21198, 610, 177, 6, 24, "Item",ExpressionUUID->"858e692d-30d2-0a4b-aff0-070b0296681e"],
+Cell[21378, 618, 195, 3, 24, "Item",ExpressionUUID->"419904aa-73ab-f048-8bc0-bb41e3e123fb"],
+Cell[21576, 623, 77, 0, 27, "Text",ExpressionUUID->"a445779f-0d6b-bc44-9389-8bf537d554de"],
+Cell[21656, 625, 311, 5, 24, "Item",ExpressionUUID->"307875e1-3b5c-4c4f-b366-9800170b7612"],
+Cell[21970, 632, 320, 5, 24, "Item",ExpressionUUID->"5b01a4ab-2670-414c-aeb2-0a3c4137c133"],
+Cell[22293, 639, 258, 8, 24, "Item",ExpressionUUID->"63c1305f-acb1-744e-a5ed-7e4276cb61bd"],
+Cell[22554, 649, 190, 3, 27, "Text",ExpressionUUID->"8e779d1e-db47-fa49-b74b-38f495a16c9b"],
+Cell[22747, 654, 596, 20, 39, "Text",ExpressionUUID->"e4786279-fc7f-934e-8e03-4806b378fbfc"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[23392, 680, 107, 0, 77, "Title",ExpressionUUID->"48fef207-6830-5a44-90b5-d8dff065f8f4"],
+Cell[CellGroupData[{
+Cell[23524, 684, 98, 0, 52, "Section",ExpressionUUID->"89cbcc4e-fa5b-8143-a67d-3d9176010172"],
+Cell[23625, 686, 101, 0, 29, "CodeText",ExpressionUUID->"618752bd-1829-7840-bf97-9a69c5ca73ad"],
+Cell[23729, 688, 4551, 127, 250, "Input",ExpressionUUID->"3f4e60d2-9a13-744b-a31b-b91d3f14402f"],
+Cell[28283, 817, 173, 3, 27, "Text",ExpressionUUID->"e4d9c999-8a86-884b-8907-171cfdff6eb7"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[28493, 825, 99, 0, 52, "Section",ExpressionUUID->"da1ce8d2-4681-794c-9d46-9f4b6b39e47e"],
+Cell[28595, 827, 157, 2, 29, "CodeText",ExpressionUUID->"6be90aef-71e2-ba40-8d0d-4db86c48f5ff"],
+Cell[28755, 831, 1745, 52, 129, "Input",ExpressionUUID->"73a830a4-1be2-4e49-9e0b-4dbe2b41fbd4"],
+Cell[30503, 885, 165, 3, 27, "Text",ExpressionUUID->"090580b3-9c8a-894c-954d-51d0575b7c3f"],
+Cell[30671, 890, 596, 20, 39, "Text",ExpressionUUID->"3c7bb23a-0c36-b241-98b9-6c385d03d69a"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[31316, 916, 105, 0, 77, "Title",ExpressionUUID->"bcc4acf2-68e8-ad4d-b088-541ca571b301"],
+Cell[CellGroupData[{
+Cell[31446, 920, 99, 0, 52, "Section",ExpressionUUID->"a369fc8a-4236-a441-b0a8-c2956ad74e6d"],
+Cell[31548, 922, 308, 7, 44, "Text",ExpressionUUID->"eea82a47-a6d7-6741-94cc-3af6e79223e9"],
+Cell[31859, 931, 4537, 107, 71, "Text",ExpressionUUID->"6f3b97ea-ad6b-fb4d-9836-f565370d5509"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[36433, 1043, 102, 0, 52, "Section",ExpressionUUID->"53cd2214-b5ae-6342-bcf7-e206d12084ac"],
+Cell[36538, 1045, 407, 6, 27, "Text",ExpressionUUID->"de37b162-686e-5f47-9c12-31c3ceb23b97"],
+Cell[36948, 1053, 82, 0, 27, "Text",ExpressionUUID->"cfac969f-f5e2-044e-a9cf-d5442e1378fe"],
+Cell[37033, 1055, 160, 5, 24, "Item",ExpressionUUID->"e281b04d-81b0-3843-bb50-dea78688466c"],
+Cell[37196, 1062, 130, 0, 24, "Item",ExpressionUUID->"b06a7242-6635-cd49-9b1f-c300f70bbc87"],
+Cell[37329, 1064, 170, 3, 24, "Item",ExpressionUUID->"8014e9b1-4438-3c4b-90d0-9028287a2852"],
+Cell[37502, 1069, 596, 20, 39, "Text",ExpressionUUID->"cbedac2b-bc22-8f4b-98ad-9e3dce53ec86"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[38147, 1095, 114, 0, 77, "Title",ExpressionUUID->"d011a3c3-3478-d64b-972b-6ab9b3d050d4"],
+Cell[CellGroupData[{
+Cell[38286, 1099, 102, 0, 52, "Section",ExpressionUUID->"ffa5c601-195a-c642-9ac2-88d43ac0400f"],
+Cell[38391, 1101, 2608, 65, 44, "Text",ExpressionUUID->"bc2cc107-a4c5-4441-9d1f-610510b96e97"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[41036, 1171, 104, 0, 52, "Section",ExpressionUUID->"4793fe75-b299-ff43-85d5-aef2d933aa3e"],
+Cell[41143, 1173, 170, 3, 27, "Text",ExpressionUUID->"55dedb53-39b9-2d4e-9c47-05ff9cb3d501"],
+Cell[41316, 1178, 314, 10, 27, "Text",ExpressionUUID->"9f4a722f-75e6-e243-879b-a5120274cfd3"],
+Cell[41633, 1190, 2317, 67, 144, "Input",ExpressionUUID->"05cf5ed7-a480-6642-88d4-5e1f01408cc3"],
+Cell[43953, 1259, 118, 0, 56, "CodeText",ExpressionUUID->"6a11f325-2e00-4b49-beab-42953cb5a62a"],
+Cell[44074, 1261, 181, 3, 56, "Input",ExpressionUUID->"0226aeee-5fb4-a34d-b202-251737a5216e"],
+Cell[44258, 1266, 87, 0, 56, "Text",ExpressionUUID->"714e888c-838f-1941-9f45-5f2eb3b21d11"],
+Cell[44348, 1268, 188, 3, 56, "Item",ExpressionUUID->"2b9da75a-ad6b-a24c-ab5e-886011ec4c49"],
+Cell[44539, 1273, 176, 3, 56, "Item",ExpressionUUID->"d09f9acf-af11-e94d-aa8e-c6e561c5fa7f"],
+Cell[44718, 1278, 125, 0, 56, "Text",ExpressionUUID->"18d891b7-0863-b14a-9712-3114691b5717"],
+Cell[44846, 1280, 596, 20, 56, "Text",ExpressionUUID->"98f813e4-4bce-8942-912b-64ff114ee35c"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[45491, 1306, 118, 0, 56, "Title",ExpressionUUID->"95a1f15b-fb7a-6643-b2a7-8e97e2a748e2"],
+Cell[CellGroupData[{
+Cell[45634, 1310, 104, 0, 56, "Section",ExpressionUUID->"b52be2b6-9410-2e46-8634-7d5e1d176dca"],
+Cell[45741, 1312, 1471, 33, 56, "Text",ExpressionUUID->"71f0f3de-2c5a-0647-94bb-1c4530ecf88d"],
+Cell[47215, 1347, 324, 5, 56, "Item",ExpressionUUID->"01d96c2c-eee7-6f4d-9d72-1b78e37c48f8"],
+Cell[47542, 1354, 306, 5, 56, "Item",ExpressionUUID->"a9da6bd5-f26a-ae44-be0f-4a5a79568b8d"],
+Cell[47851, 1361, 479, 9, 56, "Item",ExpressionUUID->"5790cf6c-12c3-2a4e-9837-9cd96da726de"],
+Cell[48333, 1372, 244, 4, 56, "Text",ExpressionUUID->"a7591d18-53eb-864e-90fd-073be38e1c3e"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[48614, 1381, 108, 0, 56, "Section",ExpressionUUID->"8f2173f4-fc28-7248-8eea-c16c73eb2d7e"],
+Cell[48725, 1383, 1799, 45, 56, "Text",ExpressionUUID->"c833d3ef-dae4-e446-9aa1-773e6aeff54b"],
+Cell[50527, 1430, 202, 3, 56, "Text",ExpressionUUID->"4046a14b-1738-124b-9b18-4d3913cec28a"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[50766, 1438, 105, 0, 56, "Section",ExpressionUUID->"4eade6b0-46c0-dc46-a1d0-7221b355ea86"],
+Cell[50874, 1440, 181, 3, 56, "Text",ExpressionUUID->"a88bb9c8-1fb7-354e-9ef9-a3ed05d73478"],
+Cell[51058, 1445, 204, 3, 56, "Text",ExpressionUUID->"ccbfffeb-21bd-eb40-8530-428c7c4a08dc"],
+Cell[51265, 1450, 250, 6, 56, "Text",ExpressionUUID->"8cbe4949-52d4-4a4d-affd-cc3c03bc4bf6"],
+Cell[51518, 1458, 596, 20, 56, "Text",ExpressionUUID->"e126990b-149b-814b-88ca-2af68e8a4d55"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[52163, 1484, 115, 0, 56, "Title",ExpressionUUID->"f9a6d39c-fea2-684e-8cf9-ee4915b06ffe"],
+Cell[CellGroupData[{
+Cell[52303, 1488, 107, 0, 56, "Section",ExpressionUUID->"e08fd2f9-a2eb-2240-8fb4-f57ec35929a3"],
+Cell[52413, 1490, 1075, 26, 56, "Text",ExpressionUUID->"34de5433-6ad0-8145-9745-e3822c346572"],
+Cell[53491, 1518, 2214, 52, 56, "Text",ExpressionUUID->"406c1623-7a91-e146-8bbe-2dc9f1c5dd25"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[55742, 1575, 121, 0, 56, "Section",ExpressionUUID->"800b40f8-fc4b-ef47-ae04-95d264c7dbdf"],
+Cell[55866, 1577, 1974, 49, 56, "Text",ExpressionUUID->"7a2df5dc-5512-6b40-b231-b1b484047d22"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[57877, 1631, 117, 0, 56, "Section",ExpressionUUID->"05f71613-e40a-5640-b0b6-325361c46d8d"],
+Cell[57997, 1633, 104, 0, 56, "Text",ExpressionUUID->"771fad7c-4d38-aa41-8316-31f925cb985f"],
+Cell[58104, 1635, 123, 0, 56, "Item",ExpressionUUID->"ccbf759f-3cd4-f547-b5c6-41d8ae88e123"],
+Cell[58230, 1637, 167, 3, 56, "Item",ExpressionUUID->"9fb49629-1fd5-cf47-b857-7b538542bf1c"],
+Cell[58400, 1642, 252, 8, 56, "Item",ExpressionUUID->"5dc0e540-a99d-f94c-a986-3167eb2d2553"],
+Cell[58655, 1652, 153, 2, 56, "Item",ExpressionUUID->"29268402-1848-024a-bc6c-70664e68fcac"],
+Cell[58811, 1656, 157, 2, 56, "Text",ExpressionUUID->"2642d066-0c9b-6241-b40c-64899fd973da"],
+Cell[58971, 1660, 596, 20, 56, "Text",ExpressionUUID->"5cbe71eb-0db9-274c-afdc-a0a0fa6f75f3"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[59616, 1686, 122, 0, 56, "Title",ExpressionUUID->"a5551885-493d-d44a-8e95-6bf11a8041ac"],
+Cell[CellGroupData[{
+Cell[59763, 1690, 107, 0, 56, "Section",ExpressionUUID->"53cace26-bc04-2b42-a871-a773df03a93d"],
+Cell[59873, 1692, 261, 6, 56, "Text",ExpressionUUID->"0c3f726c-290d-724d-b8e5-dbb70b6e7782"],
+Cell[60137, 1700, 1508, 31, 56, "Text",ExpressionUUID->"31c95cab-d9ae-a04c-94ca-033de22ed9f6"],
+Cell[61648, 1733, 155, 2, 56, "Text",ExpressionUUID->"052c9ec1-e5c2-f34c-a97c-f489bee87d21"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[61840, 1740, 103, 0, 56, "Section",ExpressionUUID->"4f1d6f0f-f931-f848-b5cc-761df937b1de"],
+Cell[61946, 1742, 104, 0, 56, "Text",ExpressionUUID->"5ff9e598-73d7-c84d-827a-b64623d9e6dd"],
+Cell[62053, 1744, 110, 0, 56, "Item",ExpressionUUID->"f1f2e75d-613e-aa42-91e5-c92e570f0636"],
+Cell[62166, 1746, 118, 0, 56, "Item",ExpressionUUID->"010a68db-c2fa-664f-9e32-1ad217aaf1e6"],
+Cell[62287, 1748, 204, 6, 56, "Item",ExpressionUUID->"362b172c-2d17-a444-b708-2752cb52daf7"],
+Cell[62494, 1756, 155, 2, 56, "Text",ExpressionUUID->"438b9f80-1aa8-3c43-b3fa-ff5ea494d009"],
+Cell[62652, 1760, 596, 20, 56, "Text",ExpressionUUID->"dc30635d-7779-4949-a1ab-25ae416cb6cf"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[63297, 1786, 118, 0, 56, "Title",ExpressionUUID->"4bccf338-498b-3241-9c86-5569e5f45188"],
+Cell[CellGroupData[{
+Cell[63440, 1790, 115, 0, 56, "Section",ExpressionUUID->"8409df78-6a0b-1e48-bd4b-4fafa54c0223"],
+Cell[63558, 1792, 127, 0, 56, "Text",ExpressionUUID->"205f89f7-7640-a746-bf85-f8346ae0fdbb"],
+Cell[63688, 1794, 165, 3, 56, "Item",ExpressionUUID->"091c75e3-7ac0-a640-9b0c-98571a4d3490"],
+Cell[63856, 1799, 173, 4, 56, "Item",ExpressionUUID->"fe8d439f-245f-da4f-8d91-291bd850b0b3"],
+Cell[64032, 1805, 146, 2, 56, "Item",ExpressionUUID->"7552f962-b5aa-894a-849c-55cb3e9e411e"],
+Cell[64181, 1809, 1289, 30, 56, "Text",ExpressionUUID->"0d131b0a-faaf-d441-acb5-011780f01f8f"],
+Cell[65473, 1841, 164, 3, 56, "Text",ExpressionUUID->"bccee0df-779f-ae41-b5ef-d0c6ee7d9b30"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[65674, 1849, 116, 0, 56, "Section",ExpressionUUID->"8d7fb4bb-a092-0a41-b358-99b2693cb879"],
+Cell[65793, 1851, 1479, 34, 56, "Text",ExpressionUUID->"feb6093b-0b2e-5d40-8fb6-d35af5dafc67"],
+Cell[67275, 1887, 112, 0, 56, "Text",ExpressionUUID->"2b158453-9af1-4c44-bc2e-68608ebc07ab"],
+Cell[67390, 1889, 596, 20, 56, "Text",ExpressionUUID->"817a3d9b-563e-da41-a436-a3b89f6710f7"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[68035, 1915, 104, 0, 56, "Title",ExpressionUUID->"fc8668e8-1ce0-d446-9456-3aac1c67d846"],
+Cell[CellGroupData[{
+Cell[68164, 1919, 104, 0, 56, "Section",ExpressionUUID->"2fc0b45f-2125-ab4f-a037-9626fa469e7a"],
+Cell[68271, 1921, 173, 3, 56, "Text",ExpressionUUID->"93473397-99db-fd4d-9a63-67ffe7730590"],
+Cell[68447, 1926, 268, 6, 56, "Text",ExpressionUUID->"9c3682a3-a267-114b-ad5d-5efeba3aed6d"],
+Cell[68718, 1934, 270, 8, 56, "Text",ExpressionUUID->"c6239418-d43f-5449-9532-6915d6dbcb91"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[69025, 1947, 108, 0, 56, "Section",ExpressionUUID->"8fbb6226-05f3-224d-b0b4-866a840db0e0"],
+Cell[69136, 1949, 1300, 33, 56, "Text",ExpressionUUID->"0ca3c75a-cbd3-4741-b540-932bb6738427"],
+Cell[70439, 1984, 870, 22, 56, "Text",ExpressionUUID->"591b5567-5635-c042-8a9f-1bc4452e93fc"],
+Cell[71312, 2008, 84, 0, 56, "Item",ExpressionUUID->"a3628439-e32e-494d-b5f0-8c0f4bf57206"],
+Cell[71399, 2010, 90, 0, 56, "Item",ExpressionUUID->"43dd56ba-93ed-e34d-b292-675d4d709e23"],
+Cell[71492, 2012, 100, 0, 56, "Item",ExpressionUUID->"272f23c3-58ff-b941-8d08-0b4aef3b6ce3"],
+Cell[71595, 2014, 146, 2, 56, "Item",ExpressionUUID->"968b7b97-09d3-2544-a7b8-6343106e82da"],
+Cell[71744, 2018, 596, 20, 56, "Text",ExpressionUUID->"482c1f4a-a443-8f47-bac5-2b60b36855c0"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[72389, 2044, 114, 0, 56, "Title",ExpressionUUID->"53bb7305-fb89-a949-a115-2de848febb97"],
+Cell[CellGroupData[{
+Cell[72528, 2048, 179, 2, 56, "Section",ExpressionUUID->"655a6d7a-4149-5340-999a-f198d25a40fd"],
+Cell[72710, 2052, 218, 3, 56, "Text",ExpressionUUID->"df899b5c-1998-2a46-b381-52bc383050b3"],
+Cell[72931, 2057, 99, 0, 56, "Text",ExpressionUUID->"38a19b14-cda6-104d-be39-81f49f55e661"],
+Cell[73033, 2059, 115, 0, 56, "Text",ExpressionUUID->"d0f6f7a9-96ae-0c4b-8f61-26d850a6a077"],
+Cell[73151, 2061, 111, 0, 56, "Text",ExpressionUUID->"585db087-1414-d440-a540-4ff62680dd51"],
+Cell[73265, 2063, 108, 0, 56, "Text",ExpressionUUID->"46c961c2-2b47-9149-b3c9-c8145a5d7794"],
+Cell[73376, 2065, 104, 0, 56, "Text",ExpressionUUID->"5b04b777-c87b-ce40-afbd-36dc3cbae4cc"],
+Cell[73483, 2067, 1341, 30, 56, "Text",ExpressionUUID->"d3551169-3f60-654f-91b9-1ca965012c34"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[74861, 2102, 97, 0, 56, "Section",ExpressionUUID->"7070b678-8946-c745-9328-19434f3fd4d5"],
+Cell[74961, 2104, 112, 0, 56, "CodeText",ExpressionUUID->"f622abee-3480-4545-86f2-f5fd2e540505"],
+Cell[75076, 2106, 343, 8, 56, "Input",ExpressionUUID->"80dd82da-913e-5240-b530-c6ebfc294744"],
+Cell[75422, 2116, 130, 0, 56, "Text",ExpressionUUID->"d39df59d-74fc-ee47-b9d3-661dc10ad0fb"],
+Cell[75555, 2118, 596, 20, 56, "Text",ExpressionUUID->"68cdc958-2104-1144-b484-63fa26d94c10"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[76200, 2144, 111, 0, 56, "Title",ExpressionUUID->"49484bd7-7235-fa44-a476-d7e4a6888484"],
+Cell[76314, 2146, 210, 3, 56, "Text",ExpressionUUID->"eabb87ed-4f1a-dd48-b966-a3bad9f08a84"],
+Cell[76527, 2151, 150, 3, 56, "Item",ExpressionUUID->"7b62c430-5c54-e04b-a59f-86a179ead7db"],
+Cell[76680, 2156, 148, 3, 56, "Item",ExpressionUUID->"e9f7c4a4-f588-cd48-a3a1-eb6b5acf518c"],
+Cell[76831, 2161, 160, 3, 56, "Item",ExpressionUUID->"e5951aa9-0f5f-2b45-b438-84a28d5fbc87"],
+Cell[76994, 2166, 150, 3, 56, "Item",ExpressionUUID->"df3d4bed-ac5b-ba4e-9961-14f0ccf40ab6"],
+Cell[77147, 2171, 284, 7, 56, "Text",ExpressionUUID->"a74dc542-de0d-8a44-a5d5-84f9d1dad14f"],
+Cell[77434, 2180, 183, 3, 56, "Text",ExpressionUUID->"871ae10b-fdf2-5547-b86d-c7463779325e"],
+Cell[77620, 2185, 596, 20, 56, "Text",ExpressionUUID->"05e0904e-df48-104a-8f76-a6714b38dae2"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[78253, 2210, 99, 0, 56, "Title",ExpressionUUID->"6777fd88-1151-4f49-ac01-c461a4485a28"],
+Cell[78355, 2212, 131, 0, 56, "Text",ExpressionUUID->"b6f8bad3-8eb5-f54a-bc0e-b6957e8747ae"],
+Cell[78489, 2214, 7932, 197, 56, "Text",ExpressionUUID->"89a358f5-e9dc-f74c-b299-572f5873978a"],
+Cell[86424, 2413, 104, 0, 56, "Text",ExpressionUUID->"3a04afd0-3c67-2f42-a110-155e45014c0c"],
+Cell[86531, 2415, 149, 3, 56, "Item",ExpressionUUID->"5a263482-5382-be42-b0a9-2dfca91b66ec"],
+Cell[86683, 2420, 392, 11, 56, "Item",ExpressionUUID->"f61f18cf-0b99-a54a-964f-2e0b305764a2"],
+Cell[87078, 2433, 177, 4, 56, "Item",ExpressionUUID->"acb95434-4692-9648-8bed-d5e3d2c80674"],
+Cell[87258, 2439, 97, 0, 56, "Text",ExpressionUUID->"57780ab0-be48-d047-9968-e9ae7e1664b7"],
+Cell[87358, 2441, 128, 3, 56, "Item",ExpressionUUID->"502f0cf3-fc17-2544-9440-0f7682ed502a"],
+Cell[87489, 2446, 356, 7, 56, "Item",ExpressionUUID->"c3607adf-8e17-bf45-a409-b0250673f68b"],
+Cell[87848, 2455, 445, 12, 56, "Item",ExpressionUUID->"eb320735-71fd-2b43-a7fe-033affade6f9"],
+Cell[88296, 2469, 151, 2, 56, "Text",ExpressionUUID->"e340d41d-cca9-d449-9c7b-154f413341c3"],
+Cell[88450, 2473, 596, 20, 56, "Text",ExpressionUUID->"6acce886-d535-ad4d-9525-73d0f08851c7"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[89083, 2498, 120, 0, 56, "Title",ExpressionUUID->"7ae2a447-08c4-d449-b9eb-63df6fcdabb4"],
+Cell[CellGroupData[{
+Cell[89228, 2502, 100, 0, 56, "Section",ExpressionUUID->"5541d63f-2550-094d-9f0a-915463858210"],
+Cell[89331, 2504, 427, 9, 56, "Item",ExpressionUUID->"44a614eb-9705-d645-b8cb-8bc928ac19f0"],
+Cell[89761, 2515, 172, 3, 56, "Item",ExpressionUUID->"261f31bc-ff4d-3446-b198-e9c87353ca2f"],
+Cell[89936, 2520, 201, 5, 56, "Item",ExpressionUUID->"6d4558ea-59d1-ea42-b9e0-f59e92639bb0"],
+Cell[90140, 2527, 162, 3, 56, "Item",ExpressionUUID->"52b99755-70e3-b54f-969f-871636e85d1b"],
+Cell[90305, 2532, 199, 3, 56, "Item",ExpressionUUID->"d2b42413-8379-3948-ad27-c098d841537a"],
+Cell[90507, 2537, 197, 3, 56, "Item",ExpressionUUID->"7b134d48-d3f3-d543-b40f-6c5256faa95f"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[90741, 2545, 106, 0, 56, "Section",ExpressionUUID->"1269c764-cd45-6e4b-8d47-746a123d4c5b"],
+Cell[90850, 2547, 128, 0, 56, "Text",ExpressionUUID->"ee377e76-9c99-2d46-9542-6233905581d6"],
+Cell[90981, 2549, 122, 0, 56, "Item",ExpressionUUID->"ea5ac314-4f9e-7949-a351-6882c242a28f"],
+Cell[91106, 2551, 123, 0, 56, "Item",ExpressionUUID->"3674b8ce-4615-254a-bcc2-9e16265f2f97"],
+Cell[91232, 2553, 145, 2, 56, "Item",ExpressionUUID->"1de7f74a-4c99-414f-a7dc-baf5aaba366b"],
+Cell[91380, 2557, 173, 3, 56, "Item",ExpressionUUID->"2f0d73cf-1cbf-f147-b1f3-b903c2b6cc53"],
+Cell[91556, 2562, 596, 20, 56, "Text",ExpressionUUID->"6c1337a5-4512-bc4f-98c5-83005d9eaad6"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[92201, 2588, 120, 0, 56, "Title",ExpressionUUID->"cbb98c9a-f72c-b542-9dcd-3defc54a57f8"],
+Cell[CellGroupData[{
+Cell[92346, 2592, 96, 0, 56, "Section",ExpressionUUID->"9fcf585e-1d76-5b40-8f88-6f2b43336f65"],
+Cell[92445, 2594, 284, 5, 56, "Item",ExpressionUUID->"7c7cb386-57d5-e346-991c-bee8cee2f4ab"],
+Cell[92732, 2601, 88, 0, 56, "Item",ExpressionUUID->"359c14cd-aab8-5c48-8843-d2bd44218230"],
+Cell[92823, 2603, 105, 0, 56, "Item",ExpressionUUID->"012479b2-6234-b149-89d3-724fba33d099"],
+Cell[92931, 2605, 98, 0, 56, "Item",ExpressionUUID->"cbf2ae6f-ee01-a44c-8b1e-a835155f9a83"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[93066, 2610, 101, 0, 56, "Section",ExpressionUUID->"62d9a071-e942-4849-a499-caf106fe3958"],
+Cell[93170, 2612, 88, 0, 56, "Item",ExpressionUUID->"7e857837-0252-1f44-8f5f-a43ae0216b05"],
+Cell[93261, 2614, 93, 0, 56, "Item",ExpressionUUID->"ca663fc2-9cad-574b-92e9-19e98fbb64e0"],
+Cell[93357, 2616, 92, 0, 56, "Item",ExpressionUUID->"ab88a711-ca16-d243-a3cf-fbfc077b0f23"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[93486, 2621, 100, 0, 56, "Section",ExpressionUUID->"83deea7d-e6bc-1d49-9f5f-351fd6cd6b6e"],
+Cell[93589, 2623, 102, 0, 56, "Item",ExpressionUUID->"3adcba31-e99b-df47-93ad-ded63845c8b5"],
+Cell[93694, 2625, 93, 0, 56, "Item",ExpressionUUID->"d4fdd87a-3f10-8a46-b8ab-b44c62274220"],
+Cell[93790, 2627, 91, 0, 56, "Item",ExpressionUUID->"e3b6c473-1bfd-9640-a4e3-f19a222ba3f8"],
+Cell[93884, 2629, 105, 0, 56, "Item",ExpressionUUID->"500e975a-db6d-2841-980d-b5698131eb7c"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[94026, 2634, 104, 0, 56, "Section",ExpressionUUID->"7899b2e7-3173-b64f-814a-1d99bedcc80a"],
+Cell[94133, 2636, 92, 0, 56, "Item",ExpressionUUID->"6f594ae5-adbf-b14b-81a0-4bf0d997eacc"],
+Cell[94228, 2638, 81, 0, 56, "Item",ExpressionUUID->"5d4f2d52-3166-7149-92fe-72bd50e66258"],
+Cell[94312, 2640, 91, 0, 56, "Item",ExpressionUUID->"eded36fe-0c6d-d747-951b-cf1bab6c3e62"],
+Cell[94406, 2642, 105, 0, 56, "Item",ExpressionUUID->"73ed2b8f-2d76-ec40-9fe4-483258da326b"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[94548, 2647, 102, 0, 56, "Section",ExpressionUUID->"c3533c75-82d0-6149-81b7-cfd1d7f3f553"],
+Cell[94653, 2649, 92, 0, 56, "Item",ExpressionUUID->"be9e8432-2344-0343-a391-1800071ccde0"],
+Cell[94748, 2651, 86, 0, 56, "Item",ExpressionUUID->"6b674066-6c80-9144-b66a-70ae6925d957"],
+Cell[94837, 2653, 100, 0, 56, "Item",ExpressionUUID->"33c72648-de21-d044-be99-98e2143ca38c"],
+Cell[94940, 2655, 91, 0, 56, "Item",ExpressionUUID->"94e32023-73a5-cb41-99dd-ed05dd8307f9"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[95068, 2660, 113, 0, 56, "Section",ExpressionUUID->"c0c44003-f2e3-d945-8684-53b34de17654"],
+Cell[95184, 2662, 93, 0, 56, "Item",ExpressionUUID->"2fe1fda0-ff32-5d40-b126-ed2ad34dd74b"],
+Cell[95280, 2664, 91, 0, 56, "Item",ExpressionUUID->"ba3d0355-6e11-1640-a436-bd901c3eeb8b"],
+Cell[95374, 2666, 104, 0, 56, "Item",ExpressionUUID->"bb206f74-3793-5743-8a27-e91e9e9e4729"],
+Cell[95481, 2668, 93, 0, 56, "Item",ExpressionUUID->"85bccde9-f5e9-684f-b170-743db210f5f5"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[95611, 2673, 100, 0, 56, "Section",ExpressionUUID->"92c3af5b-1cc2-3a41-b928-a61eec579d11"],
+Cell[95714, 2675, 116, 0, 56, "Item",ExpressionUUID->"09c7b1bc-0da9-8a48-8da5-ca5ee7e2b6a7"],
+Cell[95833, 2677, 102, 0, 56, "Item",ExpressionUUID->"1d42fd64-b55f-6243-9f64-dba83b626b60"],
+Cell[95938, 2679, 105, 0, 56, "Item",ExpressionUUID->"3294e044-0b88-c24a-9af8-2e23a25ca2d7"],
+Cell[96046, 2681, 100, 0, 56, "Item",ExpressionUUID->"93b717dc-f74f-684c-99d8-e48bfa788891"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[96183, 2686, 98, 0, 56, "Section",ExpressionUUID->"5e36865f-63cc-5946-9c33-d70ec7711277"],
+Cell[96284, 2688, 116, 0, 56, "Item",ExpressionUUID->"47109928-a5a7-8f4f-afae-5ba36fdd0b97"],
+Cell[96403, 2690, 119, 0, 56, "Item",ExpressionUUID->"0d6b3a35-e384-3741-a2f8-d828c38697a0"],
+Cell[96525, 2692, 113, 0, 56, "Item",ExpressionUUID->"2d1dda6a-3b6e-4a43-9b4b-e44599fbaed4"],
+Cell[96641, 2694, 165, 3, 56, "Item",ExpressionUUID->"c898fd64-aea2-6542-9857-8506d62f22c1"],
+Cell[96809, 2699, 596, 20, 56, "Text",ExpressionUUID->"97c311f1-dbea-e940-ba40-d1f6419e78aa"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[97454, 2725, 122, 0, 56, "Title",ExpressionUUID->"fefbfb8e-0774-9a43-868a-e5d4d1667b22"],
+Cell[CellGroupData[{
+Cell[97601, 2729, 105, 0, 56, "Section",ExpressionUUID->"9dc7e684-6070-0e4a-bc49-6651ea89406d"],
+Cell[97709, 2731, 324, 5, 56, "Text",ExpressionUUID->"7ce92ed7-5903-4946-a689-ad79cd450199"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[98070, 2741, 100, 0, 56, "Section",ExpressionUUID->"a1aaff2c-59d9-da43-9c39-d9e66a7262fc"],
+Cell[98173, 2743, 161, 3, 56, "Text",ExpressionUUID->"e04da68b-4868-5944-9449-9313cd5e31a3"],
+Cell[98337, 2748, 146, 4, 56, "Item",ExpressionUUID->"23816dea-ab14-0e4c-8d1b-bad6e6ee2afb"],
+Cell[98486, 2754, 311, 6, 56, "Item",ExpressionUUID->"2c453e92-111c-1f45-b185-652c4d67d02e"],
+Cell[98800, 2762, 144, 4, 56, "Item",ExpressionUUID->"86ead29a-fea4-5940-9d90-6cb84cbd5bb7"],
+Cell[98947, 2768, 95, 0, 56, "Item",ExpressionUUID->"dccaa722-13c6-6348-952d-d285ae924dbb"],
+Cell[99045, 2770, 124, 0, 56, "Item",ExpressionUUID->"803a539d-f25d-0442-98c1-2df11a4b4101"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[99206, 2775, 103, 0, 56, "Section",ExpressionUUID->"177a896a-3e28-0547-9638-c66027407d47"],
+Cell[99312, 2777, 99, 0, 56, "Text",ExpressionUUID->"5d244f45-f9f1-ef44-84cf-591395f136c6"],
+Cell[99414, 2779, 115, 0, 56, "Item",ExpressionUUID->"58d1cdf3-a586-e74b-9453-7138fff0413e"],
+Cell[99532, 2781, 147, 2, 56, "Item",ExpressionUUID->"8fe7067d-5eb0-7842-949c-5c7cfe1903a3"],
+Cell[99682, 2785, 141, 2, 56, "Item",ExpressionUUID->"8b1fd8c6-500e-a948-8c93-a8a20e980b39"],
+Cell[99826, 2789, 143, 2, 56, "Text",ExpressionUUID->"c15b8d7f-3ac2-b04b-b159-fdd648550c10"],
+Cell[99972, 2793, 596, 20, 56, "Text",ExpressionUUID->"dbf5e7f8-d75f-f145-9ae7-06dea9b9e98f"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[100617, 2819, 127, 0, 56, "Title",ExpressionUUID->"e693a56d-d7d0-8e44-b659-18184736307a"],
+Cell[100747, 2821, 2572, 60, 56, "Input",ExpressionUUID->"e82be92f-1c0a-ef46-a476-58d4b50c0735"],
+Cell[103322, 2883, 596, 20, 56, "Text",ExpressionUUID->"063329d6-833b-644e-b48b-b7776dbbf7a8"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[103955, 2908, 102, 0, 56, "Title",ExpressionUUID->"63bf25a0-cebe-fa45-a29e-e199e8fae879"],
+Cell[104060, 2910, 157, 2, 56, "Text",ExpressionUUID->"87d2af0f-1a93-ac46-9c8b-032babdbeaa6"],
+Cell[104220, 2914, 224, 5, 56, "Item",ExpressionUUID->"4eba333b-3cff-244f-9d40-28d442cf7980"],
+Cell[104447, 2921, 220, 5, 56, "Item",ExpressionUUID->"5c0d6c72-00e0-9a4b-8aff-93227f8c2201"],
+Cell[104670, 2928, 215, 5, 56, "Item",ExpressionUUID->"c9dc1ce6-295b-eb41-bd4d-0fa1f06e53c3"],
+Cell[104888, 2935, 168, 3, 56, "Item",ExpressionUUID->"3893bd9e-e117-594a-9105-3f4a747a917f"],
+Cell[105059, 2940, 207, 3, 56, "Item",ExpressionUUID->"4427c58c-fcc6-7841-be04-dc1c1e420ac2"],
+Cell[105269, 2945, 285, 4, 56, "Item",ExpressionUUID->"d55f12e2-b54c-c148-b1d5-89582fd1a51a"],
+Cell[105557, 2951, 219, 5, 56, "Text",ExpressionUUID->"5142517d-e1c6-4240-9b1d-98c5d348b1ee"],
+Cell[105779, 2958, 150, 2, 56, "Text",ExpressionUUID->"ac348070-d480-d048-8d43-cf910a14cfd2"],
+Cell[105932, 2962, 99, 0, 56, "Text",ExpressionUUID->"a4298bab-388e-cf4c-b1ce-d0e696382c36"],
+Cell[106034, 2964, 101, 0, 56, "Text",ExpressionUUID->"d671c9c5-f6ec-4642-920e-8a61ba1fb90e"],
+Cell[106138, 2966, 101, 0, 56, "Text",ExpressionUUID->"f192d920-c7d8-0448-adb2-1961a5760f87"],
+Cell[106242, 2968, 96, 0, 56, "Text",ExpressionUUID->"64b49b8d-9c8b-d943-9377-841692d6dfd4"],
+Cell[106341, 2970, 150, 2, 56, "Text",ExpressionUUID->"b4d28a21-cac1-f449-89d7-07b7b59b608a"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

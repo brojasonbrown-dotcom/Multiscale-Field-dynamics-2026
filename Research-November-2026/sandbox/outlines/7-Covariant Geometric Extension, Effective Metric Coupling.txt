@@ -1,0 +1,17 @@
+# 7-Covariant Geometric Extension, Effective Metric Coupling.nb  (13 cells)
+   1 [Title] OPF Prediction Test 7  --  Covariant Geometric Extension, Effective 
+Metric Coupling, and Local Curved-Background Spectrum
+   2 [Text] This notebook is a fully rewrit4ten, self-consistent, and runnable Notebook 7. It extends the corrected OPF sequence to a fixed curved 
+background in the most conservative mathematically valid way:
+   3 [Item] the background geometry is fixed, not dynamical,
+   4 [Item] the scalar sector is minimally coupled to the metric,
+   5 [Item] the equations are derived variationally,
+   6 [Item] the local vacuum Hessian is identified exactly,
+   7 [Item] the local plane-wave / eikonal spectrum is extracted correctly,
+   8 [Item] and the symmetric all-to-all five-field sector is solved exactly.
+   9 [Text] The notebook is deliberately careful about what can and cannot be claimed.
+  10 [Text] Spacer1Spacer1ColumnsRowsColumnsRowsGrid
+  11 [Section] Main result tested
+  12 [unknown] For a five-field scalar sector minimally coupled to a smooth Lorentzian 
+background metric, the leading local high-frequency / local inertial spectrum is governed by the same generalized eigenvalue pr ...
+  13 [unknown] 

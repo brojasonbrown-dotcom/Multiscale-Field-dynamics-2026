@@ -1,0 +1,40 @@
+# 6 -Five-Field Effective Model, Persistence Functional.nb  (35 cells)
+   1 [Title] OPF Prediction Test 6  --  Five-Field Effective Model, Persistence 
+Functional, Readout Separation, and Exact Linear Spectrum
+   2 [Text] This notebook presents a fully structured, runnable, and internally consistent five-field OPF effective model. It is designed to extend the earlier 
+reduced-field analyses into a mathematically cleane ...
+   3 [Text] 1. Ontic dynamics  --  the actual propagating effective fields,
+   4 [Text] 2. Persistence functional  --  an internal admissibility / self-consistency score,
+   5 [Text] 3. Readout operator  --  a separate map from ontic state to observable output.
+   6 [Text] The notebook is organized to maximize rigor and explicit verification. It 
+derives:
+   7 [Item] the five-field quadratic action,
+   8 [Item] Euler\[Dash]Lagrange equations,
+   9 [Item] exact homogeneous vacuum conditions,
+  10 [Item] the quadratic mass matrix,
+  11 [Item] the exact plane-wave stiffness matrix,
+  12 [Item] the full dispersion determinant,
+  13 [Item] a symmetric parameter reduction,
+  14 [Item] explicit exact and numerical spectral roots,
+  15 [Item] persistence optimization,
+  16 [Item] optimized readout,
+  17 [Item] canonical momenta and Hamiltonian density,
+  18 [Item] local vacuum stability criteria,
+  19 [Item] dimensional-consistency relations,
+  20 [Item] and a concrete example parameter regime.
+  21 [Text] All printed claims are either computed identities or clearly labeled interpretations.
+  22 [Text] Spacer1Spacer1ColumnsRowsColumnsRowsGrid
+  23 [Input] (* ===================================================================== *)\[IndentingNewLine](* OPF Prediction Test 6 -- Five-Field Effective Model                    *)\[IndentingNewLine](* Persiste ...
+  24 [Text] Spacer1Spacer1ColumnsRowsColumnsRowsGrid
+  25 [Section] Notes on structure
+  26 [Text] This notebook uses a strictly quadratic five-field ontic sector so that:
+  27 [Item] the homogeneous vacuum equations are linear,
+  28 [Item] the Hessian is exact,
+  29 [Item] the plane-wave spectrum is exact,
+  30 [Item] the persistence optimization can be solved analytically,
+  31 [Item] and the readout map remains algebraically transparent.
+  32 [Text] That makes it a good first bridge model between the reduced OPF field program 
+and a broader OPF architecture.
+  33 [Section] What this notebook predicts explicitly
+  34 [unknown] Under the persistence functional
+  35 [unknown] 

@@ -1,0 +1,21 @@
+# 5B-Stabilised vacuum.nb  (17 cells)
+   1 [Title] OPF Prediction Test 5B  --  Corrected Spectrum, Dimensional Analysis, 
+and Domain-Wall Audit
+   2 [Text] This notebook is a complete, corrected, and runnable continuation of the OPF analysis. It uses a stabilized potential with a 
+genuinely stationary vacuum, derives the local quadratic structure from th ...
+   3 [Text] It is organized to produce only results that are either:
+   4 [Item] Computed symbolically from the implemented theory,
+   5 [Item] Conditional on explicit parameter choices, or
+   6 [Item] Exploratory numerical outputs from well-posed boundary-value problems.
+   7 [Text] The notebook proceeds in six stages:
+   8 [Text] 1. define the corrected stabilized theory,
+   9 [Text] 2. identify exact stationary vacua,
+  10 [Text] 3. derive the quadratic fluctuation operator and linear dispersion,
+  11 [Text] 4. perform a dimensional audit,
+  12 [Text] 5. derive the 1D static energy and Euler\[Dash]Lagrange equations,
+  13 [Text] 6. solve the domain-wall problem numerically and compare with the exact 
+one-field kink limit.
+  14 [Text] Spacer1Spacer1ColumnsRowsColumnsRowsGrid
+  15 [Input] (* ===================================================================== *)\[IndentingNewLine](* OPF Prediction Test 5B -- Corrected Spectrum, Dimensions, Domain Wall  *)\[IndentingNewLine](* ======== ...
+  16 [Print] "[S1] Setup complete."
+  17 [unknown] "[S2] V(\[Rho],\[Sigma],r) = "\[InvisibleSpace]\[Lambda]c \[Rho]2 \[Sigma]2+\[Lambda]\[Sigma] \[Sigma]2+r2 \[ExponentialE]\[Sigma]+\[Lambda]r (r2-vr2)2+\[Lambda]\[Rho] (\[Rho]2-v\[Rho]2)2+\[Sigma] (\[ ...

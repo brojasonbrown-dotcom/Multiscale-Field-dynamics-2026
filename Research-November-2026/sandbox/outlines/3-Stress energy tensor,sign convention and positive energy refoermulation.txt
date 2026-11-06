@@ -1,0 +1,13 @@
+# 3-Stress energy tensor,sign convention and positive energy refoermulation.nb  (11 cells)
+   1 [Title] OPF Prediction Test 3  --  Official Refined Structural Audit
+   2 [Section] Purpose
+   3 [Text] This notebook is a fully runnable, symbolic-first, audit-grade refinement of Prediction Test 3. It preserves the verified OPF structure, removes 
+unsupported claims, and extends the analysis to a modi ...
+   4 [Text] 1. positive semidefinite with only symmetry-protected zero modes, or
+   5 [Text] 2. strictly positive definite when the symmetry is lifted.
+   6 [Text] All outputs are computed from executable Wolfram Language code. There are no mock print statements and no placeholder claims.
+   7 [Text] Spacer1Spacer1ColumnsRowsColumnsRowsGrid
+   8 [Section] Executive summary of what this notebook proves
+   9 [Subsection] Original OPF potential
+  10 [unknown] For
+  11 [unknown] 
